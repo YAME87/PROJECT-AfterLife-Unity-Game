@@ -1,0 +1,25 @@
+{
+  "teamName": "Kings",
+  "teamMembers": [
+    {
+      "name": "Jia-Ying Lee",
+      "github": "YAME87",
+      "email": "jiaying.lee.1@student.unimelb.edu.au"
+    },
+    {
+      "name": "Chenqian Zhao",
+      "github": "Charlesinthewind",
+      "email": "chenqianz@student.unimelb.edu.au"
+    },
+    {
+      "name": "Junlin Yang",
+      "github": "JolinnnY",
+      "email": "junlyang2@student.unimelb.edu.au"
+    },
+    {
+      "name": "Joey Sun",
+      "github": "Joey-sun1206",
+      "email": "joey.sun1@student.unimelb.edu.au"
+    }
+  ]
+}

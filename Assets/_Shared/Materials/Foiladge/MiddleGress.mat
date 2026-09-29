@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MiddleGress
+  m_Shader: {fileID: 4800000, guid: 67734880b86a15048a3c938e704084d3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _BREATHING_ON
+  - _RECEVINGSHADOW
+  m_InvalidKeywords:
+  - _MODE_BRANCH
+  - _MODE_WINDMODE
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: fcb0d212d70aa684dad849af2b011888, type: 3}
+        m_Scale: {x: 0.5, y: 0.5}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BreathAmount: 0.1
+    - _BreathSpeed: 2.18
+    - _CutOfThreshold: 0.1
+    - _NoiseScale: 20.5
+    - _NoiseSpeed: 1.29
+    - _NoiseStrength: 0.115
+    - _ObjectHeight: 10.35
+    - _PlaceHolder: 0.475
+    - _RecevingShadow: 1
+    - _UseBreathing: 1
+    - _UseHeightSway: 0
+    - _WindHeightThreshold: 1.11
+    - _WindSpeed: 3.1
+    - _WindStrength: 16.7
+    m_Colors:
+    - _BaseColor: {r: 0.23141275, g: 0.47798735, b: 0.109726585, a: 1}
+    - _BreathDirection: {r: 0, g: 1, b: 0, a: 0}
+    - _TipColor: {r: 0.29559743, g: 0.012084118, b: 0.039520863, a: 1}
+    - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
