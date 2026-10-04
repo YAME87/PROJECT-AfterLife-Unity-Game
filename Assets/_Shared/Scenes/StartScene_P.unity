@@ -1584,7 +1584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea005a5711d9e447c9bc837777503e83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
-  gameplaySceneName: scene_forest_0911
+  gameplaySceneName: scene_forest
   settingsPanel: {fileID: 1035792236}
 --- !u!4 &1126646538
 Transform:

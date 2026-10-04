@@ -766,9 +766,9 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 
 ### To Discuss with Junlin (Game Systems)
 
-> Raised while laying out the forest level (`scene_forest_0930`). Needed before collectables and hazards can be balanced.
+> Raised while laying out the forest level (`scene_forest`). Needed before collectables and hazards can be balanced.
 
-- [x] **Max oxygen:** decided 60s (matches the GDD). Note: the saved `GameManager` in `scene_forest_0911` and `scene_forest_0930` still overrides it to 30; update the scenes.
+- [x] **Max oxygen:** decided 60s (matches the GDD). Note: the saved `GameManager` in `scene_forest` still overrides it to 30; update the scene.
 - [ ] **Rarity rewards are capped:** `AddOxygen()` clamps oxygen to `maxOxygen` (60s), so an Epic (90s) reward can never give more than a Rare (60s). Raise the cap, or allow rewards to go over it?
 - [ ] **Extra oxygen pickups:** a small component that only calls `GameManager.AddOxygen(amount)` with a configurable amount (e.g. 10–15s) and does not count towards the mission quota. These optional pickups need their own "small and frequent" label so players can tell them apart from required resources. Used along the river path.
 - [x] **Oxygen on level change:** decided: oxygen carries over from forest to desert. → A refill is needed near the cave exit (Scene).
