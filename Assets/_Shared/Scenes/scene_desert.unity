@@ -128,7 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5731091}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fossils
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +291,7 @@ GameObject:
   - component: {fileID: 44215036}
   - component: {fileID: 44215035}
   - component: {fileID: 44215034}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Collectable environmental data
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2316,7 +2316,7 @@ GameObject:
   - component: {fileID: 967520029}
   - component: {fileID: 967520031}
   - component: {fileID: 967520030}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Case001 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2593,7 +2593,7 @@ GameObject:
   - component: {fileID: 1004046853}
   - component: {fileID: 1004046852}
   - component: {fileID: 1004046851}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fossils (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3082,7 +3082,7 @@ GameObject:
   - component: {fileID: 1148998911}
   - component: {fileID: 1148998910}
   - component: {fileID: 1148998909}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Energy generator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4007,7 +4007,7 @@ GameObject:
   - component: {fileID: 1538728559}
   - component: {fileID: 1538728558}
   - component: {fileID: 1538728557}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fossils
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4204,7 +4204,7 @@ GameObject:
   - component: {fileID: 1597855991}
   - component: {fileID: 1597855993}
   - component: {fileID: 1597855992}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4280,8 +4280,8 @@ GameObject:
   - component: {fileID: 1598095595}
   - component: {fileID: 1598095594}
   - component: {fileID: 1598095593}
-  m_Layer: 0
-  m_Name: w
+  m_Layer: 6
+  m_Name: Mineral deposit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4442,7 +4442,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1642475088}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4920,7 +4920,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1871758482}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5106,7 +5106,7 @@ GameObject:
   - component: {fileID: 1918924196}
   - component: {fileID: 1918924195}
   - component: {fileID: 1918924194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Fossils (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5651,7 +5651,7 @@ GameObject:
   - component: {fileID: 7849084830748201810}
   - component: {fileID: 7983076652082989614}
   - component: {fileID: 6003018258803247437}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Handle001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5669,7 +5669,7 @@ GameObject:
   - component: {fileID: 3016814990146704546}
   - component: {fileID: 72471909174058725}
   - component: {fileID: 4870574094935199849}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Case001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5685,7 +5685,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3292984077368017060}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BatteryAnimation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5792,7 +5792,7 @@ GameObject:
   - component: {fileID: 7313500837605434449}
   - component: {fileID: 3193376903687397723}
   - component: {fileID: 381958114501918073}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Battery001
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -228,7 +228,7 @@ GameObject:
   - component: {fileID: 63602690}
   - component: {fileID: 63602689}
   - component: {fileID: 63602688}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -577,7 +577,7 @@ GameObject:
   - component: {fileID: 119912645}
   - component: {fileID: 119912644}
   - component: {fileID: 119912643}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1186,13 +1186,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 419.298
       objectReference: {fileID: 0}
+    - target: {fileID: -5405781419956354444, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -470978407835734526, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 71b0036c9eacb4da7bff033d32f7f7d6, type: 2}
+    - target: {fileID: 633506739121244618, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: m_Name
       value: BatteryAnimation (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3419712122601495094, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2186,7 +2198,7 @@ GameObject:
   - component: {fileID: 685436675}
   - component: {fileID: 685436674}
   - component: {fileID: 685436673}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ancient tech fragment
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3435,13 +3447,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -33.04602
       objectReference: {fileID: 0}
+    - target: {fileID: -5405781419956354444, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -470978407835734526, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 71b0036c9eacb4da7bff033d32f7f7d6, type: 2}
+    - target: {fileID: 633506739121244618, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: m_Name
       value: BatteryAnimation
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3419712122601495094, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -3482,7 +3506,7 @@ GameObject:
   - component: {fileID: 1366318618}
   - component: {fileID: 1366318617}
   - component: {fileID: 1366318616}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AlienFloraSample
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4288,13 +4312,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -108.862
       objectReference: {fileID: 0}
+    - target: {fileID: -5405781419956354444, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -470978407835734526, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 71b0036c9eacb4da7bff033d32f7f7d6, type: 2}
+    - target: {fileID: 633506739121244618, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: m_Name
       value: BatteryAnimation (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3419712122601495094, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -4365,7 +4401,7 @@ GameObject:
   - component: {fileID: 1689455774}
   - component: {fileID: 1689455773}
   - component: {fileID: 1689455772}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5118,7 +5154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1885472789}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Aendended Battery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
