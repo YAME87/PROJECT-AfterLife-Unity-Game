@@ -27,6 +27,10 @@ Shader "Custom/Water"
 
         _SparkleCutoff("Sparkle Cut off", Range(0,1)) = 0.5
         _RefractionStrength("Refraction Strength", Range(0,0.1)) = 0.02
+
+        [Toggle(_UVFLOW_ON)] _UseUVFlow ("Flow along mesh UV (river)", Float) = 0
+        _FlowTiling ("Flow Tiling (x across, y along)", Vector) = (1,4,0,0)
+        _FlowSpeed ("Flow Speed", Float) = 0.1
     }
 
     SubShader
@@ -52,7 +56,8 @@ Shader "Custom/Water"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_fog
-            
+            #pragma shader_feature _UVFLOW_ON
+
             // make fog work
             #include "UnityCG.cginc"
             #include "Lighting.cginc"
@@ -83,6 +88,9 @@ Shader "Custom/Water"
             sampler2D _WaterGrab;
             float _RefractionStrength;
 
+            float4 _FlowTiling;
+            float _FlowSpeed;
+
 
             UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
 
@@ -101,6 +109,7 @@ Shader "Custom/Water"
                 float3 worldPos :TEXCOORD2;
                 float4 grabPos :TEXCOORD3;
                 UNITY_FOG_COORDS(4)
+                float2 meshUV : TEXCOORD5;
             };
 
 
@@ -113,16 +122,27 @@ Shader "Custom/Water"
                 o.uv = TRANSFORM_TEX(v.uv, _FoamNoise);
                 o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
                 o.grabPos = ComputeGrabScreenPos(o.vertex);
+                o.meshUV = v.uv;
                 UNITY_TRANSFER_FOG(o, o.vertex);
                 return o;
             }
 
             fixed4 frag(v2f i) : SV_Target
             {
-                  //Normal waves
+                //Normal waves
+                #if defined(_UVFLOW_ON)
+                //River: follow the mesh UV, scroll along V only
+                float2 flowUV = i.meshUV * _FlowTiling.xy;
+                float2 normalUV1 = flowUV + float2(0, _Time.y * _FlowSpeed);
+                float2 normalUV2 = flowUV * 1.7 + float2(0.3, _Time.y * _FlowSpeed * 0.6);
+                #else
+                //Lake: world space, scroll in a fixed direction
                 float2 standerUV = i.worldPos.xz * _NormalScale;
-                float3 normalVector1 = UnpackNormal(tex2D(_NormalMap, standerUV + _Time.y * _NormalSpeed.xy));
-                float3 normalVector2 = UnpackNormal(tex2D(_NormalMap, standerUV * 1.7 + _Time.y * _NormalSpeed.zw));
+                float2 normalUV1 = standerUV + _Time.y * _NormalSpeed.xy;
+                float2 normalUV2 = standerUV * 1.7 + _Time.y * _NormalSpeed.zw;
+                #endif
+                float3 normalVector1 = UnpackNormal(tex2D(_NormalMap, normalUV1));
+                float3 normalVector2 = UnpackNormal(tex2D(_NormalMap, normalUV2));
                 float2 normalDisplacement = (normalVector1.xy + normalVector2.xy) * _NormalStrength;
                 float3 N = normalize(float3(normalDisplacement.x, 1, normalDisplacement.y));
                 

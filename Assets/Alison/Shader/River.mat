@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Water
+  m_Name: River
   m_Shader: {fileID: 4800000, guid: 73d53320d5aa25740b03c10b36f42ec0, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -71,24 +71,26 @@ Material:
     m_Floats:
     - _BumpScale: 1
     - _Cutoff: 0.5
-    - _Density: 0.1
+    - _Density: 0.17
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _FadeEnd: 96.9
-    - _FadeStart: 0
-    - _FoamCutoff: 0.925
-    - _FoamDistance: 1.71
+    - _FadeEnd: 92.87
+    - _FadeStart: 0.78
+    - _FoamCutoff: 1
+    - _FoamDistance: 0.44
     - _GlossMapScale: 1
     - _Glossiness: 0.5
     - _GlossyReflections: 1
     - _Metallic: 0
     - _Mode: 0
-    - _NormalScale: -0.1
-    - _NormalStrength: 0.71
+    - _NormalScale: 0.1
+    - _NormalStrength: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _Shininess: 200
+    - _RefractionStrength: 0
+    - _Shininess: 247
     - _SmoothnessTextureChannel: 0
+    - _SparkleCutoff: 1
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
@@ -99,8 +101,8 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FarColor: {r: 0.26352793, g: 0.3962264, b: 0.35641688, a: 1}
     - _FoamColor: {r: 0.8805031, g: 0.8805031, b: 0.8805031, a: 1}
-    - _FoamSpeed: {r: 0.1, g: 0.1, b: 0, a: 0}
-    - _NormalSpeed: {r: 0.03, g: 0.02, b: -0.02, a: 0.03}
+    - _FoamSpeed: {r: 0, g: 0.001, b: 0, a: 0}
+    - _NormalSpeed: {r: 0.003, g: 0.002, b: -0.02, a: 0.03}
     - _ShallowColor: {r: 0.09803922, g: 0.5394362, b: 0.76862746, a: 1}
     - _SparkleColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
