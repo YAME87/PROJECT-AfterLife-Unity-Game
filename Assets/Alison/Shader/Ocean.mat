@@ -88,10 +88,10 @@ Material:
     - _NormalStrength: 2
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RefractionStrength: 0.0478
-    - _Shininess: 35
+    - _RefractionStrength: 0.0652
+    - _Shininess: 15
     - _SmoothnessTextureChannel: 0
-    - _SparkleCutoff: 0.345
+    - _SparkleCutoff: 0.161
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _UVSec: 0
