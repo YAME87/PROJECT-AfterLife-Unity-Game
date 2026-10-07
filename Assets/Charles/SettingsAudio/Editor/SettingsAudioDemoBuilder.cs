@@ -132,28 +132,20 @@ namespace Charles.SettingsAudio.Editor
             Image("Green background",content,0,0,1920,1080,Green);
             var message=Text("Mission message",content,"Welcome Aboard, James_\nMission: Project AFTERLIFE_\n© 2100 UECA_\nALL RIGHTS RESERVED_",72,59,310,100,16,false);message.alignment=TextAlignmentOptions.TopLeft;
             var title=Text("Settings title",content,"Settings",410,69,500,66,48,false);title.alignment=TextAlignmentOptions.Left;
-            panel.tabs=new Button[4];panel.tabLabels=new TMP_Text[4];panel.pages=new GameObject[4];string[] names={"Control","Graphics","Audio","Language"};
-            for(int i=0;i<4;i++)
+            panel.tabs=new Button[3];panel.tabLabels=new TMP_Text[3];panel.pages=new GameObject[3];string[] names={"Control","Audio","Language"};
+            for(int i=0;i<3;i++)
             {
-                panel.tabs[i]=Button(names[i]+" tab",content,names[i],22+i*469.75f,203,469.75f,66);panel.tabLabels[i]=panel.tabs[i].GetComponentInChildren<TMP_Text>();
-                if(i>0)Image("Tab separator",content,22+i*469.75f,203,1,66,Color.white);
+                panel.tabs[i]=Button(names[i]+" tab",content,names[i],22+i*(1879f/3),203,1879f/3,66);panel.tabLabels[i]=panel.tabs[i].GetComponentInChildren<TMP_Text>();
+                if(i>0)Image("Tab separator",content,22+i*(1879f/3),203,1,66,Color.white);
                 panel.pages[i]=Rect(names[i]+" page",content,22,296,1879,660).gameObject;
             }
             Border(content,22,203,1879,66,3);Border(content,22,296,1879,660,1);
             string[] controls={"Forward","Back","Left","Right","Jump","Activate Scan Mode","Scan","Run","Interact","Pause"};
             string[] keys={"W","S","A","D","Space","Q","Left mouse button","Shift","F","ESC"};
             for(int i=0;i<10;i++){Text(controls[i],panel.pages[0].transform,controls[i],0,i*66,939.5f,66);Text(controls[i]+" key",panel.pages[0].transform,keys[i],939.5f,i*66,939.5f,66);}
-            var graphics=panel.pages[1].transform;
-            Text("Frame Rate Limit",graphics,"Frame Rate Limit",0,0,939.5f,66);panel.frameRateValue=Text("Frame rate value",graphics,"30 FPS",1495,0,155,66);
-            panel.frameRateSlider=Slider(graphics,"FrameRateSlider",0,15,120,30,true,panel.frameRateValue);
-            Text("Vertical Sync",graphics,"Vertical Sync",0,66,939.5f,66);panel.verticalSyncButton=Button("VerticalSync",graphics,"ON",1250,66,320,66);panel.verticalSyncValue=panel.verticalSyncButton.GetComponentInChildren<TMP_Text>();
-            Text("Brightness",graphics,"Brightness",0,132,939.5f,66);panel.brightnessValue=Text("Brightness value",graphics,"30%",1495,132,130,66);
-            panel.brightnessSlider=Slider(graphics,"BrightnessSlider",132,0,1,.3f,false,panel.brightnessValue);
-            panel.qualityButtons=new Button[12];panel.qualityLabels=new TMP_Text[12];string[] qualities={"Overall Quality","Texture Quality","Effects Quality","Anti-Aliasing Quality"};string[] levels={"Low","Medium","High"};
-            for(int row=0;row<4;row++){Text(qualities[row],graphics,qualities[row],0,198+row*66,939.5f,66);for(int j=0;j<3;j++){int k=row*3+j;panel.qualityButtons[k]=Button(qualities[row]+" "+levels[j],graphics,levels[j],1188+j*147,198+row*66,147,66);panel.qualityLabels[k]=panel.qualityButtons[k].GetComponentInChildren<TMP_Text>();}}
             panel.volumeSliders=new Slider[4];panel.volumeValues=new TMP_Text[4];string[] volumes={"Master Volume","Music Volume","Sound Effects Volume","Dialogue Volume"};
-            for(int i=0;i<4;i++){var p=panel.pages[2].transform;Text(volumes[i],p,volumes[i],0,i*66,939.5f,66);panel.volumeValues[i]=Text(volumes[i]+" value",p,"30%",1495,i*66,130,66);panel.volumeSliders[i]=Slider(p,volumes[i]+" slider",i*66,0,1,.3f,false,panel.volumeValues[i]);}
-            Text("Language",panel.pages[3].transform,"Language",0,0,939.5f,66);Text("English",panel.pages[3].transform,"English",939.5f,0,939.5f,66);
+            for(int i=0;i<4;i++){var p=panel.pages[1].transform;Text(volumes[i],p,volumes[i],0,i*66,939.5f,66);panel.volumeValues[i]=Text(volumes[i]+" value",p,"30%",1495,i*66,130,66);panel.volumeSliders[i]=Slider(p,volumes[i]+" slider",i*66,0,1,.3f,false,panel.volumeValues[i]);}
+            Text("Language",panel.pages[2].transform,"Language",0,0,939.5f,66);Text("English",panel.pages[2].transform,"English",939.5f,0,939.5f,66);
             panel.cancelButton=Button("Cancel",content,"Cancel",1384,983,257,66,true);panel.confirmButton=Button("Confirm",content,"Confirm",1641,983,257,66);
             // Explicit initialization makes the saved scene editable and screenshot-ready.
             panel.Initialize();return panel;
@@ -188,17 +180,17 @@ namespace Charles.SettingsAudio.Editor
         static void ValidateAndCapture(SettingsPanel settings,GameAudio audio)
         {
             settings.Initialize();
-            if(settings.pages.Length!=4 || settings.volumeSliders.Length!=4 || settings.qualityButtons.Length!=12)throw new Exception("UI structural check failed.");
+            if(settings.pages.Length!=3 || settings.volumeSliders.Length!=4)throw new Exception("UI structural check failed.");
             var initial=settings.GetDraft();float oldScale=Time.timeScale;
             settings.volumeSliders[0].value=.76f;
             if(Mathf.Abs(settings.GetDraft().masterVolume-.76f)>.001f || settings.volumeValues[0].text!="76%")throw new Exception("Volume UI interaction failed.");
             settings.Cancel();if(Mathf.Abs(settings.GetDraft().masterVolume-initial.masterVolume)>.001f)throw new Exception("Cancel did not restore draft.");
-            settings.Open();settings.qualityButtons[2].onClick.Invoke();if(settings.GetDraft().overallQuality!=2)throw new Exception("Quality selection failed.");
+            settings.Open();
             settings.SetDraft(initial);
             if(Time.timeScale!=oldScale)throw new Exception("UI changed gameplay time.");
             Directory.CreateDirectory(Root+"/Verification");
             var camera=settings.GetComponentInChildren<Camera>(true);
-            for(int i=0;i<4;i++)
+            for(int i=0;i<3;i++)
             {
                 settings.SelectTab(i);Canvas.ForceUpdateCanvases();
                 foreach(var t in settings.pages[i].GetComponentsInChildren<TMP_Text>())t.ForceMeshUpdate(true);
@@ -206,11 +198,11 @@ namespace Charles.SettingsAudio.Editor
                 var temp=RenderTexture.GetTemporary(1920,1080,0,RenderTextureFormat.ARGB32);
                 Graphics.Blit(camera.targetTexture,temp,settings.display.material);
                 var previous=RenderTexture.active;RenderTexture.active=temp;var image=new Texture2D(1920,1080,TextureFormat.RGB24,false);
-                image.ReadPixels(new Rect(0,0,1920,1080),0,0);image.Apply();File.WriteAllBytes(Root+"/Verification/"+new[]{"Control","Graphics","Audio","Language"}[i]+".png",image.EncodeToPNG());
+                image.ReadPixels(new Rect(0,0,1920,1080),0,0);image.Apply();File.WriteAllBytes(Root+"/Verification/"+new[]{"Control","Audio","Language"}[i]+".png",image.EncodeToPNG());
                 RenderTexture.active=previous;RenderTexture.ReleaseTemporary(temp);UnityEngine.Object.DestroyImmediate(image);
             }
             settings.SelectTab(0);
-            File.WriteAllText(Root+"/Verification/Validation.txt","PASS: 4 pages, 4 volume sliders, 12 quality buttons, draft change, Cancel restore, quality selection, no gameplay time mutation, 6 audio references.\nCaptured 4 native Unity UI renders.\n");
+            File.WriteAllText(Root+"/Verification/Validation.txt","PASS: 3 pages, 4 volume sliders, draft change, Cancel restore, no gameplay time mutation, 6 audio references.\nCaptured 3 native Unity UI renders.\n");
         }
         static TMP_FontAsset OwnFont()
         {

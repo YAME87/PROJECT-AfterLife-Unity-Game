@@ -12,10 +12,10 @@ GameAudio is a separate prefab with six assigned AudioClips and four AudioSource
 
 ## Design
 
-Figma file LbcinOA5IsZPOmdOREfg8W, UI page 1:17: Control 2038:234, Graphics 2038:303, Audio 2038:373, Language 2038:443. Reference 1920 × 1080, #22A83C, IBM Plex Mono. The Figma lens mapping (0.03 strength, zero chromatic aberration) is ported to a native Unity shader with corresponding pointer transforms. The visible spelling Brightness corrects the Figma typo Briteness.
+Figma file LbcinOA5IsZPOmdOREfg8W, UI page 1:17: Control 2038:234, Audio 2038:373, Language 2038:443. Reference 1920 × 1080, #22A83C, IBM Plex Mono. The Figma lens mapping (0.03 strength, zero chromatic aberration) is ported to a native Unity shader with corresponding pointer transforms. Graphics settings were removed at the author’s request; current tabs are Control, Audio and Language.
 
 The dynamic SDF font and atlas are copied into Fonts so rendering does not change the shared SDF asset. Source font dependency: Assets/_Shared/StartMenu/Font/IBMPlexMono-Regular.ttf. Keep the source font and all new .meta files when merging.
 
 All work is isolated under Assets/Charles/SettingsAudio. Existing scenes, scripts, build scene list, package manifest and project settings are untouched. Add this scene to a build only if the team wants to ship the demo. Tools > Charles > Build Settings Audio Demo generates the assets only when the demo scene does not already exist, to protect hand edits.
 
-Verification contains four native Unity renders, the editor interaction report, and the Play Mode verification report. Actual mouse clicking selected Graphics, dragging Brightness changed its displayed value from 30% to 80%, and Cancel returned to the audio home. Tools > Charles > Verify Demo in Play Mode reruns the runtime checks explicitly; normal Play Mode does not trigger an automatic audio test. PreviousUntitled.unity preserves the unsaved scene that was open before generation.
+Current settings contain three tabs. Verification/RemoveGraphics.txt records the prefab and scene migration; earlier screenshots/reports describe the initial four-tab version. Tools > Charles > Verify Demo in Play Mode reruns the runtime checks explicitly; normal Play Mode does not trigger an automatic audio test. PreviousUntitled.unity preserves the unsaved scene that was open before generation.

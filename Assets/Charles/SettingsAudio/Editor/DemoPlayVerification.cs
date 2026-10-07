@@ -41,7 +41,7 @@ namespace Charles.SettingsAudio.Editor
                 foreach(var c in p.GetComponentsInChildren<Camera>(true))info+="Camera "+c.name+" active="+c.gameObject.activeInHierarchy+" enabled="+c.enabled+" rect="+c.pixelRect+" target="+c.targetTexture+"\n";
                 File.WriteAllText(root+"PlayDiagnostics.txt",info);
                 // Exercise the runtime listeners rather than editor construction state.
-                for(int i=0;i<4;i++){p.tabs[i].onClick.Invoke();if(!p.pages[i].activeSelf)throw new Exception("Tab "+i+" failed.");}
+                for(int i=0;i<p.tabs.Length;i++){p.tabs[i].onClick.Invoke();if(!p.pages[i].activeSelf)throw new Exception("Tab "+i+" failed.");}
                 p.volumeSliders[0].value=.65f;if(p.volumeValues[0].text!="65%")throw new Exception("Volume listener failed.");
                 p.cancelButton.onClick.Invoke();if(!demo.home.activeSelf || p.presentation.activeSelf)throw new Exception("Cancel/home flow failed.");
                 demo.openSettings.onClick.Invoke();if(!p.presentation.activeSelf || demo.home.activeSelf)throw new Exception("Reopen failed.");
