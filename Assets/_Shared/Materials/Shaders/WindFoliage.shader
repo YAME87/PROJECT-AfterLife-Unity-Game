@@ -74,8 +74,10 @@ Shader "Unlit/Foildge"
             #pragma vertex vert
             #pragma fragment frag
             // make fog work
+            #pragma multi_compile_fog
             #pragma shader_feature _HEIGHTSWAY_ON
             #pragma shader_feature _BREATHING_ON
+            
         
             #include "UnityCG.cginc"
             #include "cgic/WindDisplacement.cginc"
@@ -173,7 +175,6 @@ Shader "Unlit/Foildge"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            // make fog work
             #pragma shader_feature _HEIGHTSWAY_ON
             #pragma shader_feature _BREATHING_ON
             //Shadow caster

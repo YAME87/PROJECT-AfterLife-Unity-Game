@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a79b01ea5641d4aa6daa2e23605641, type: 3}
   m_Name: Bloom
   m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.Bloom
-  active: 1
+  active: 0
   enabled:
     overrideState: 1
     value: 1
@@ -36,7 +36,7 @@ MonoBehaviour:
     value: -0.34
   color:
     overrideState: 1
-    value: {r: 0.33908853, g: 0.7987421, b: 0.5200724, a: 1}
+    value: {r: 0.71820724, g: 0.84276724, b: 0.8071025, a: 1}
   fastMode:
     overrideState: 1
     value: 1
