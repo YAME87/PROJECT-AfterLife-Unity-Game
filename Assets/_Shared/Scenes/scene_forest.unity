@@ -156,10 +156,10 @@ Light:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 0.22
+    m_Strength: 0.57
     m_Bias: 0
     m_NormalBias: 0.89
-    m_NearPlane: 0.2
+    m_NearPlane: 0.1
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -1076,7 +1076,7 @@ Transform:
   m_GameObject: {fileID: 315906954}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -38.50572, y: -11.374081, z: 37.5271}
+  m_LocalPosition: {x: -38.50572, y: -12.74, z: 37.5271}
   m_LocalScale: {x: 10.551379, y: 1.3534, z: 71.28443}
   m_ConstrainProportionsScale: 0
   m_Children: []
