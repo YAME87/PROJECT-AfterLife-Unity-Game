@@ -1,0 +1,1 @@
+PASS: both HUD prefabs updated; original Figma icons; preview at 1920x1080; SetProgress endpoints 0 and 1.

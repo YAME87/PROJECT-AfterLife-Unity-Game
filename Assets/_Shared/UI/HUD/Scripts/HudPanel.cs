@@ -49,8 +49,8 @@ namespace Kings.UI
         [SerializeField, HideInInspector] private TMP_FontAsset fontAssetOverride;
         [SerializeField, HideInInspector] private Sprite panelSprite;
 
-        private RectTransform progressFill;
-        private Image progressGraphic;
+        [SerializeField] private Sprite[] statusIcons;
+        private Charles.UI.HudStatusBarGraphic statusBar;
         private TextMeshProUGUI timerText;
         private TextMeshProUGUI informationText;
         private RectTransform checklistContent;
@@ -162,18 +162,31 @@ namespace Kings.UI
             RefreshAll();
         }
 
+        public void RebuildStatusBar()
+        {
+            Transform old = transform.Find("Status");
+            if (old != null) { if (Application.isPlaying) Destroy(old.gameObject); else DestroyImmediate(old.gameObject); }
+            BuildProgressBar();
+            RefreshProgress();
+        }
+
         private void BuildProgressBar()
         {
-            RectTransform group = CreateRect("Status", transform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(34f, -30f), new Vector2(450f, 64f));
-            RectTransform track = CreateRect("Progress Track", group, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(450f, 42f));
-            Image trackGraphic = track.gameObject.AddComponent<Image>();
-            ConfigureImage(trackGraphic, trackColor, progressCornerRadius);
-
-            progressFill = CreateRect("Progress Fill", track, new Vector2(0f, 0f), new Vector2(progress, 1f), Vector2.zero, Vector2.zero);
-            progressFill.offsetMin = Vector2.zero;
-            progressFill.offsetMax = Vector2.zero;
-            progressGraphic = progressFill.gameObject.AddComponent<Image>();
-            ConfigureImage(progressGraphic, progressColor, progressCornerRadius);
+            var topLeft = new Vector2(0f, 1f);
+            RectTransform group = CreateRect("Status", transform, topLeft, topLeft, new Vector2(78f, -33f), new Vector2(600f, 91f));
+            RectTransform track = CreateRect("Oxygen Bar", group, topLeft, topLeft, new Vector2(0f, -50f), new Vector2(600f, 41f));
+            statusBar = track.gameObject.AddComponent<Charles.UI.HudStatusBarGraphic>();
+            statusBar.raycastTarget = false;
+            Vector2[] positions = { new Vector2(25f,-25f), new Vector2(38f,-5f), new Vector2(46f,-20f), new Vector2(559f,0f) };
+            Vector2[] sizes = { new Vector2(17f,17f), new Vector2(15f,15f), new Vector2(20f,20f), new Vector2(41f,40.305084f) };
+            if (statusIcons != null)
+                for (int i = 0; i < Mathf.Min(4,statusIcons.Length); i++)
+                {
+                    var icon = CreateRect(i == 3 ? "Hazard Icon" : "Oxygen Bubble " + (i+1), group, topLeft, topLeft, positions[i], sizes[i]);
+                    var image = icon.gameObject.AddComponent<Image>();
+                    image.sprite = statusIcons[i];
+                    image.raycastTarget = false;
+                }
         }
 
         private void BuildChecklist()
@@ -271,13 +284,8 @@ namespace Kings.UI
 
         private void RefreshProgress()
         {
-            if (progressFill == null || progressGraphic == null)
-            {
-                return;
-            }
-
-            progressFill.anchorMax = new Vector2(Mathf.Max(0.018f, progress), 1f);
-            progressGraphic.color = progressColor;
+            if (statusBar == null) statusBar = GetComponentInChildren<Charles.UI.HudStatusBarGraphic>(true);
+            if (statusBar != null) statusBar.Progress = progress;
         }
 
         private void RefreshTimer()
