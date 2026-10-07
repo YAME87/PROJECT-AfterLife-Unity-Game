@@ -1,0 +1,2 @@
+PASS: 4 pages, 4 volume sliders, 12 quality buttons, draft change, Cancel restore, quality selection, no gameplay time mutation, 6 audio references.
+Captured 4 native Unity UI renders.
