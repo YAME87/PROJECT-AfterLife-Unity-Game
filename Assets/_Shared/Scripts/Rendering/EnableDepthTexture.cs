@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 [ExecuteAlways]
 
-public class depthTextureMode : MonoBehaviour
+public class EnableDepthTexture : MonoBehaviour
 {
     void OnEnable()
     {
