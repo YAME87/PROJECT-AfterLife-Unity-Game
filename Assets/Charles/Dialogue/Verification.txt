@@ -1,0 +1,2 @@
+PASS: all six sequences; 29 entries; unknown ID rejection; busy rejection; completion callbacks=6; cancel callback=1; cue dispatch; no Time.timeScale changes; text overflow checks; 1920x1080 preview. Cinematic cues are placeholders, not rendered effects.
+Native Play mode: clicked Dead Body I; Space advanced from 1/6 to 2/6; NEXT advanced to 3/6. Free Aspect displays bottom controls after Expand scaling.

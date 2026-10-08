@@ -1,0 +1,4 @@
+Screen=1320x512 presentation=True display=True texture=SettingsUI (UnityEngine.RenderTexture) displayRect=(x:-889.27, y:-500.21, width:1778.54, height:1000.43)
+Canvas Settings display active=True enabled=True mode=ScreenSpaceOverlay size=(x:-889.27, y:-582.95, width:1778.54, height:1165.90)
+Canvas Settings source canvas active=True enabled=True mode=ScreenSpaceCamera size=(x:-960.00, y:-540.00, width:1920.00, height:1080.00)
+Camera Settings UI Camera active=True enabled=True rect=(x:0.00, y:0.00, width:1920.00, height:1080.00) target=SettingsUI (UnityEngine.RenderTexture)

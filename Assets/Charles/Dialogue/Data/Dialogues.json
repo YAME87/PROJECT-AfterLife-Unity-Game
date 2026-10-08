@@ -1,0 +1,214 @@
+{
+  "sequences": [
+    {
+      "id": "landing",
+      "title": "Landing Sequence",
+      "lines": [
+        {
+          "speaker": "UECA NAVIGATION SYSTEM",
+          "text": "DESTINATION REACHED\nPLANET: [PLANET NAME]\nSTATUS: ORBITAL DESCENT COMPLETE\nINITIATING LANDING PROCEDURE...",
+          "cue": "landing.monitor",
+          "voice": ""
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Atmospheric entry complete. Landing procedure initiated. Please remain secured until the spacecraft reaches a stable position.",
+          "cue": "landing.shake_warning",
+          "voice": "Landing Sequence_1"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "Well… that was smooth.",
+          "cue": "landing.crash",
+          "voice": "Landing Sequence_2"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Landing completed successfully. No critical damage detected.",
+          "cue": "",
+          "voice": "Landing Sequence_3"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Please equip your spacesuit and proceed to the airlock.",
+          "cue": "landing.cabin_lights",
+          "voice": "Landing Sequence_4"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "No welcome party, then?",
+          "cue": "",
+          "voice": "Landing Sequence_5"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "No other humans are present on the planet.",
+          "cue": "",
+          "voice": "Landing Sequence_6"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "Yeah. I was joking.",
+          "cue": "",
+          "voice": "Landing Sequence_7"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "James, your mission is to explore the surrounding area and investigate the objects designated by the UECA. Find each listed object, activate scan mode, and record all available biological, chemical, and structural data. Your findings will determine whether this planet can support future human operations. And, of course, you are the first human ever sent to this planet. Congratulations.",
+          "cue": "",
+          "voice": "Landing Sequence_8"
+        }
+      ]
+    },
+    {
+      "id": "dead_body_1",
+      "title": "Dead Body I",
+      "lines": [
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "That's strange. I thought I was the first human here.",
+          "cue": "body_1.reveal",
+          "voice": "Dead Body I_1"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "Agent 33, I found a UECA spacesuit. There might be someone inside.",
+          "cue": "",
+          "voice": "Dead Body I_2"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "No comment.",
+          "cue": "",
+          "voice": "Dead Body I_3"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "No comment? Is this normal?",
+          "cue": "",
+          "voice": "Dead Body I_4"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "As previously stated, you are the only human on this planet.",
+          "cue": "",
+          "voice": "Dead Body I_5"
+        },
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "Fine. Very helpful.",
+          "cue": "",
+          "voice": "Dead Body I_6"
+        }
+      ]
+    },
+    {
+      "id": "shining_device",
+      "title": "The Shining Device",
+      "lines": [
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "Okay… something definitely left their fancy gadget behind.",
+          "cue": "device.blue_glow",
+          "voice": "Shining device"
+        }
+      ]
+    },
+    {
+      "id": "dead_body_2",
+      "title": "Dead Body II",
+      "lines": [
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "That's not an empty suit.",
+          "cue": "body_2.reveal",
+          "voice": "Dead Body II_1"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Your mission does not require an investigation.",
+          "cue": "",
+          "voice": "Dead Body II_2"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "You knew something, didn't you?",
+          "cue": "",
+          "voice": "Dead Body II_3"
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Continue to your next scan target.",
+          "cue": "",
+          "voice": "Dead Body II_4"
+        },
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "That sounds like a yes.",
+          "cue": "",
+          "voice": "Dead Body II_5"
+        }
+      ]
+    },
+    {
+      "id": "tornado",
+      "title": "Encounter The Tornado",
+      "lines": [
+        {
+          "speaker": "JAMES (to himself)",
+          "text": "Two dead explorers and now hostile weather. Great planet.",
+          "cue": "tornado.scanner_crackle",
+          "voice": "Encounter The Tornado"
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": "The End",
+      "lines": [
+        {
+          "speaker": "AGENT 33",
+          "text": "Congratulations, James. Your mission is complete. UECA thank you for your service.",
+          "cue": "ending.scan_complete",
+          "voice": "The End_1"
+        },
+        {
+          "speaker": "JAMES",
+          "text": "What?",
+          "cue": "",
+          "voice": "The End_2"
+        },
+        {
+          "speaker": "SOUND",
+          "text": "BEEP. BEEP. BEEP.",
+          "cue": "ending.beep",
+          "voice": ""
+        },
+        {
+          "speaker": "SCENE",
+          "text": "[Blood splatters across the visor.]",
+          "cue": "ending.blood",
+          "voice": ""
+        },
+        {
+          "speaker": "SCENE",
+          "text": "[Cut to black.]",
+          "cue": "ending.black",
+          "voice": ""
+        },
+        {
+          "speaker": "AGENT 33",
+          "text": "Welcome, Jade. Your mission is to explore the planet and scan every assigned object.",
+          "cue": "ending.jade_cabin",
+          "voice": "The End_3"
+        },
+        {
+          "speaker": "SCENE",
+          "text": "[Cut to black.]",
+          "cue": "ending.final_black",
+          "voice": ""
+        }
+      ]
+    }
+  ]
+}
