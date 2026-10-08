@@ -9,7 +9,10 @@ EditorBuildSettings:
     path: Assets/_Shared/Scenes/StartScene_P.unity
     guid: b24fcbe2afb8f4a8eae680455db26ea0
   - enabled: 1
-    path: Assets/_Shared/Scenes/scene_forest_0911.unity
-    guid: b5d04b2f8f9983c4cbdbeb3d9aeff7b1
+    path: Assets/_Shared/Scenes/scene_forest.unity
+    guid: b7d99af24e39835429ffc8226ada4920
+  - enabled: 1
+    path: Assets/_Shared/Scenes/scene_desert.unity
+    guid: 1ac216a1bde74f84a940d9b6c00f1906
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -490,6 +490,7 @@ The map is a single connected path: the player leaves the tutorial area near the
 #### Resource Rarity and Oxygen Rewards
 
 The player is rewarded with oxygen supply once they have scanned usable resources, based on resource rarity.
+
 | Resource | Rarity | Oxygen Provided | Location |
 | --- | --- | --- | --- |
 | Ancient tech fragment | Rare (3) | 60s | Forest |
@@ -762,6 +763,18 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 - [ ] Raindrops
 - [ ] Sandstorm
 - [ ] Forest fireflies (small glowing points)
+
+### To Discuss with Junlin (Game Systems)
+
+> Raised while laying out the forest level (`scene_forest`). Needed before collectables and hazards can be balanced.
+
+- [x] **Max oxygen:** decided 60s (matches the GDD). Note: the saved `GameManager` in `scene_forest` still overrides it to 30; update the scene.
+- [ ] **Rarity rewards are capped:** `AddOxygen()` clamps oxygen to `maxOxygen` (60s), so an Epic (90s) reward can never give more than a Rare (60s). Raise the cap, or allow rewards to go over it?
+- [ ] **Extra oxygen pickups:** a small component that only calls `GameManager.AddOxygen(amount)` with a configurable amount (e.g. 10–15s) and does not count towards the mission quota. These optional pickups need their own "small and frequent" label so players can tell them apart from required resources. Used along the river path.
+- [x] **Oxygen on level change:** decided: oxygen carries over from forest to desert. → A refill is needed near the cave exit (Scene).
+- [ ] **Forest exit:** the cave at the end of the main road leads to the desert; this is where the forest → desert level connection goes.
+- [x] **Resource distribution:** decided: every resource named in the GDD is required (forest: Ancient tech fragment, Alien flora sample; desert: Mineral deposit, Fossils, Energy generator, Collectable environmental data), which matches the 2 Common / 2 Rare / 2 Epic quota. Anything else is an optional "small and frequent" extra oxygen pickup. → The Common resources currently in the forest scene should become extra oxygen pickups.
+- [ ] **Tornado trigger (desert finale):** the tornado appears, and throws out the Collectable environmental data inside it, only after the other 5 required resources have all been collected. Do not tie it to the Fossils: in the planned desert route (entrance → fossil skull landmark → Fossils → tall rocks → Energy generator) the Fossils are usually collected first, which would spawn the tornado too early. The tornado's appearance needs to be noticeable from anywhere in the desert (size, sound, movement), and it relates to the existing "Tornado status effects" task.
 
 ### Project 2 Timeline
 

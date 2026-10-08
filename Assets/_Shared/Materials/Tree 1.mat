@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Tree 1
+  m_Shader: {fileID: 4800000, guid: 67734880b86a15048a3c938e704084d3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _HEIGHTSWAY_ON
+  - _RECEVINGSHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BreathAmount: 0.03
+    - _BreathSpeed: 0.8
+    - _CutOfThreshold: 0
+    - _NoiseScale: 12.6
+    - _NoiseSpeed: 2.5
+    - _NoiseStrength: 0
+    - _ObjectHeight: 60.14
+    - _PlaceHolder: 0.651
+    - _RecevingShadow: 1
+    - _UseBreathing: 0
+    - _UseHeightSway: 1
+    - _WindHeightThreshold: 1.42
+    - _WindSpeed: 8.2
+    - _WindStrength: 3.6
+    m_Colors:
+    - _BaseColor: {r: 0.34591186, g: 0.2752066, b: 0.23169565, a: 1}
+    - _BreathDirection: {r: 0, g: 0, b: 0, a: 0}
+    - _TipColor: {r: 0.37106913, g: 0.31009, b: 0.27655149, a: 1}
+    - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

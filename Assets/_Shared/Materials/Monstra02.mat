@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Monstra02
+  m_Shader: {fileID: 4800000, guid: 67734880b86a15048a3c938e704084d3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _BREATHING_ON
+  - _RECEVINGSHADOW
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BreathAmount: 0.01
+    - _BreathSpeed: 0.4
+    - _CutOfThreshold: 0
+    - _NoiseScale: 1
+    - _NoiseSpeed: 0.02
+    - _NoiseStrength: 0.05
+    - _ObjectHeight: 4
+    - _PlaceHolder: 0.442
+    - _RecevingShadow: 1
+    - _UseBreathing: 1
+    - _UseHeightSway: 0
+    - _WindHeightThreshold: 2.5
+    - _WindSpeed: 1
+    - _WindStrength: 0
+    m_Colors:
+    - _BaseColor: {r: 0.11140773, g: 0.27044016, b: 0.20805115, a: 1}
+    - _BreathDirection: {r: 0, g: 0.2, b: 0, a: 0}
+    - _TipColor: {r: 0.0754717, g: 0.049602464, b: 0.049602464, a: 1}
+    - _WindDirection: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

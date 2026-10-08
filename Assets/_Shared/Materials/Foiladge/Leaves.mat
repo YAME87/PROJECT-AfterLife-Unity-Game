@@ -104,13 +104,13 @@ Material:
     - _WireThickness: 100
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.072234064, g: 0.26415092, b: 0.052331753, a: 1}
+    - _BaseColor: {r: 0.36169446, g: 0.9056604, b: 0.54036784, a: 1}
     - _BreathDirection: {r: 1, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GroundColor: {r: 0.369, g: 0.349, b: 0.341, a: 1}
     - _SkyTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-    - _TipColor: {r: 0.4083192, g: 0.509434, b: 0.23549302, a: 1}
+    - _TipColor: {r: 0.19366315, g: 0.40251565, b: 0.30172753, a: 1}
     - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
