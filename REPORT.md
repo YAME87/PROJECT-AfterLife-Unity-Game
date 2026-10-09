@@ -26,13 +26,13 @@ back to one of these goals.
 |--------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | **G1** | Learnability of controls          | Can new players figure out movement, scan mode (`Q`) and scanning (left mouse button) without help?                               |
 | **G2** | Readability of the oxygen system  | Do players understand the oxygen bar, the toxicity build-up and how scanning restores oxygen?                                     |
-| **G3** | Difficulty and pacing             | Is 60s of starting oxygen fair? Where do players run out of oxygen, and do the rarity rewards feel balanced?                      |
+| **G3** | Difficulty and pacing             | Is 60s of maximum oxygen fair? Where do players run out of oxygen, and do the rarity rewards feel balanced?                      |
 | **G4** | Resource discovery and navigation | Can players find **each of the six required resources**, and follow the route from the forest to the desert without getting lost? |
 | **G5** | Narrative and atmosphere          | Do players understand the story and the ending twist, and does the setting feel engaging?                                         |
 
 ### Evaluation Techniques
 
-We will use two techniques, each with a **different group of 5 participants**, following [Nielsen’s](#references-and-external-resources) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](#references-and-external-resources) (1993). each member will also find a backup candidate) so the two sets of results do not affect each other.
+We will use two techniques, each with a **different group of 5 participants**, following [Nielsen’s](#references-and-external-resources) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](#references-and-external-resources) (1993). each member will also find a backup candidate so the two sets of results do not affect each other.
 
 1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, 5 participants
 2. **Questionnaire** (querying): Group B, 5 participants
@@ -57,20 +57,17 @@ The facilitator starts with one opening instruction:
 > "You are an explorer who has just landed on an unknown planet. Play the game the way you normally would, and say out
 > loud what you are thinking."
 
-**No control instructions are given**, because learning the controls is part of what we are testing (G1). The session
-ends when the ending plays or after **15 minutes**. If a participant is stuck for more than **60 seconds**, the
+**No control instructions are given**, because learning the controls is part of what we are testing (G1). The game's own tutorial prompts remain visible. The facilitator does not explain the controls at the start. The session ends when the ending plays or after **15 minutes**. If a participant is stuck for more than **60 seconds**, the
 facilitator gives one standard hint and records it as an assist.
 
 **Tasks**
 
-Tasks are given one at a time, but **only if the participant has not already done it on their own**. A task the
-participant completes without prompting is recorded as *completed unprompted*, and the facilitator moves on to the next
-one.
+Tasks are given one at a time, but **only if the participant has not already done it on their own**. A task completed before its instruction is given is recorded as *completed unprompted*. A task completed after the instruction is given is recorded as *completed after prompt*. Any additional hint from the facilitator is recorded as an assist. In-game prompts are not facilitator assists.
 
 | Task | Instruction given to the participant                | Goals  |
 |------|-----------------------------------------------------|--------|
 | T1   | "Start a new game from the main menu."              | G1     |
-| T2   | "Find and scan your first resource."                | G1, G2 |
+| T2   | "Find and scan the tutorial resource."                | G1, G2 |
 | T3   | "Keep exploring and stay alive as long as you can." | G2, G3 |
 | T4   | "Interact with a dead body or an object in the scene." | G1, G5 |
 | T5   | "Find your way into the desert."                    | G4     |
@@ -81,6 +78,8 @@ For each task, the observer records: <br>
 1. completed unprompted / completed after prompt / not completed
 2. The time
 3. The number of assists.
+4. For T2, also record whether the player noticed the scan prompt and oxygen increase.
+
 
 **Observed behaviours**
 
@@ -88,18 +87,16 @@ For each task, the observer records: <br>
 |----|---------------------------|--------------------------------------------------------------------------------------|--------|
 | O1 | Understands the objective | Says or shows that they need to find and scan resources                              | G1, G5 |
 | O2 | Uses scan mode            | Discovers `Q` (scan mode) and the left mouse button (scan) on their own              | G1     |
-| O3 | Interacts with objects    | Discovers `F` (interact), and reads the dialogue or notices a change in their status | G1     |
+| O3 | Encounters dialogue    | Approaches an object closely enough to trigger its dialogue, and notices that it starts | G1     |
 | O4 | Notices oxygen            | Mentions oxygen, or changes their behaviour because oxygen is low                    | G2     |
 
-**Resource milestones (breakdown of T6)**
+**Examples of resources in the game**
 
-T6 "complete the mission survey" means finding all six required resources. This is the core of the game, so T6 is broken
-down into **six sub-milestones, one per resource**, and each one is tracked separately. This shows exactly which
-resource is too hard to find, instead of only knowing that "players got stuck".
+T6 "complete the mission survey" means scanning six resources that count towards the checklist: two Common, two Rare, and two Epic. This is the core of the game. Players do not have to find six specific objects, because the levels contain more eligible resources. The tutorial plant and oxygen canisters do not count towards the checklist.
 
 | ID | Resource                       | What makes it different                                  | What it mainly tests                |
 |----|--------------------------------|----------------------------------------------------------|-------------------------------------|
-| R1 | Ancient tech fragment          | First required resource on the main route                | Learning to scan (G1)               |
+| R1 | Ancient tech fragment          | A smaller, less obvious target than the tutorial resource.                | Applying what they learnt to scanning (G1)               |
 | R2 | Alien flora sample             | Inside the toxic gas area                                | Toxicity and risk (G2, G3)          |
 | R3 | Mineral deposit                | First resource after the level change                    | Navigation into the desert (G4)     |
 | R4 | Fossils                        | Near the fossil skull landmark                           | Use of landmarks (G4)               |
