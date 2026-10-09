@@ -45,14 +45,18 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
 
     public void Collect()
     {
-        if (collected || GameManager.Instance == null)
+        GameManager manager = GameManager.Instance;
+        if (collected || manager == null ||
+            manager.currentState != GameManager.GameState.Playing)
         {
             return;
         }
 
         collected = true;
-        GameManager.Instance.CollectResource(rarity);
+        manager.CollectResource(rarity);
+        bool startedTutorialTimer = manager.CompleteTutorialScan(gameObject);
         CompleteScanVisual();
+        if (startedTutorialTimer) ShowTutorialPlantGlow();
 
         Debug.Log("Successfully scanned " + rarity + " resource: " + name, this);
     }
@@ -68,6 +72,29 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         {
             scanEffectObject.SetActive(false);
         }
+    }
+
+    private void ShowTutorialPlantGlow()
+    {
+        foreach (Renderer renderer in GetComponentsInChildren<Renderer>(true))
+        {
+            foreach (Material material in renderer.materials)
+            {
+                if (material == null || !material.HasProperty("_EmissionColor")) continue;
+                material.EnableKeyword("_EMISSION");
+                material.SetColor("_EmissionColor", new Color(0.25f, 1.6f, 0.4f));
+            }
+        }
+
+        GameObject glow = new GameObject("First Scan Glow");
+        glow.transform.SetParent(transform, false);
+        glow.transform.localPosition = Vector3.up * 1.2f;
+        Light light = glow.AddComponent<Light>();
+        light.type = LightType.Point;
+        light.color = new Color(0.35f, 1f, 0.45f);
+        light.intensity = 3f;
+        light.range = 5f;
+        light.shadows = LightShadows.None;
     }
 
     [ContextMenu("Collect For Testing")]

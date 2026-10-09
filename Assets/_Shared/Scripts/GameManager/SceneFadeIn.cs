@@ -14,7 +14,8 @@ public sealed class SceneFadeIn : MonoBehaviour
         group.alpha = 1f;
         group.blocksRaycasts = false;
 
-        for (float t = 0f; t < duration; t += Time.deltaTime)
+        // Unscaled: the arrival dialogue pauses time as soon as the scene loads.
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
         {
             group.alpha = 1f - t / duration;
             yield return null;

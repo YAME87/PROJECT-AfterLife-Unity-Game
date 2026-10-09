@@ -25,7 +25,12 @@ public sealed class StartSequence : MonoBehaviour
     [SerializeField] private Vector2 flickerMultiplier = new Vector2(0.1f, 1.2f);
     [SerializeField] private Vector2 flickerInterval = new Vector2(0.04f, 0.15f);
 
-    [Header("Red/Green Alarm (from landing.crash)")]
+    [Header("Crash (after the last line, before the scene change)")]
+    [SerializeField] private AudioClip crashSound;
+    [SerializeField, Range(0f, 1f)] private float crashVolume = 1f;
+    [SerializeField] private string arrivalDialogueId = "landing_arrival";
+
+    [Header("Red/Green Alarm (starts on the crash)")]
     [SerializeField] private float alarmInterval = 0.25f;
     [SerializeField] private float alarmOffIntensity = 0.05f;
 
@@ -59,6 +64,8 @@ public sealed class StartSequence : MonoBehaviour
             return;
         }
 
+        GameManager.ClearSavedProgress();
+        Time.timeScale = 1f;
         playing = true;
         StartCoroutine(Run());
     }
@@ -95,7 +102,6 @@ public sealed class StartSequence : MonoBehaviour
         {
             dialogue.completed.AddListener(OnDialogueEnded);
             dialogue.cancelled.AddListener(OnDialogueEnded);
-            dialogue.cueRequested.AddListener(OnDialogueCue);
 
             if (dialogue.Play(dialogueId))
             {
@@ -108,14 +114,19 @@ public sealed class StartSequence : MonoBehaviour
 
             dialogue.completed.RemoveListener(OnDialogueEnded);
             dialogue.cancelled.RemoveListener(OnDialogueEnded);
-            dialogue.cueRequested.RemoveListener(OnDialogueCue);
         }
+
+        // Touchdown: bang, hard shake and alarm lights, then cut to the surface.
+        Crash();
+        yield return new WaitForSeconds(crashShakeTime);
 
         if (fadeOverlay != null)
         {
             yield return Fade(fadeOverlay, 0f, 1f, blackFadeTime);
         }
 
+        // The gameplay scene picks the conversation back up from here.
+        GameFlowController.QueueStartDialogue(arrivalDialogueId);
         SceneManager.LoadScene(nextScene);
     }
 
@@ -133,16 +144,24 @@ public sealed class StartSequence : MonoBehaviour
         dialogueDone = true;
     }
 
-    private void OnDialogueCue(string cue)
+    private void Crash()
     {
-        if (cue == "landing.crash")
+        crashUntil = Time.time + crashShakeTime;
+        if (!alarmActive && redLight != null && greenLight != null)
         {
-            crashUntil = Time.time + crashShakeTime;
-            if (!alarmActive && redLight != null && greenLight != null)
-            {
-                alarmActive = true;
-                StartCoroutine(AlarmLights());
-            }
+            alarmActive = true;
+            StartCoroutine(AlarmLights());
+        }
+
+        if (crashSound != null)
+        {
+            // Own object so the bang is not cut off by the scene change.
+            GameObject go = new GameObject("CrashSound");
+            DontDestroyOnLoad(go);
+            AudioSource source = go.AddComponent<AudioSource>();
+            source.spatialBlend = 0f;
+            source.PlayOneShot(crashSound, crashVolume);
+            Destroy(go, crashSound.length + 0.1f);
         }
     }
 

@@ -53,6 +53,7 @@ public sealed class GameResultUI : MonoBehaviour
 
     public void RestartGame()
     {
+        GameManager.ClearSavedProgress();
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -74,6 +75,7 @@ public sealed class GameResultUI : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        GameManager.ClearSavedProgress();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         SceneManager.LoadScene(mainMenuSceneName);

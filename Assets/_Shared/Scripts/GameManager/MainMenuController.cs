@@ -5,6 +5,7 @@ public sealed class MainMenuController : MonoBehaviour
 {
     [SerializeField] private string gameplaySceneName = "TestScene";
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameSettingsController gameSettings;
 
     private void Start()
     {
@@ -26,16 +27,27 @@ public sealed class MainMenuController : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        GameManager.ClearSavedProgress();
         SceneManager.LoadScene(gameplaySceneName);
     }
 
     public void OpenSettings()
     {
+        if (gameSettings != null)
+        {
+            gameSettings.Open();
+            return;
+        }
         SetSettingsVisible(true);
     }
 
     public void CloseSettings()
     {
+        if (gameSettings != null)
+        {
+            gameSettings.Cancel();
+            return;
+        }
         SetSettingsVisible(false);
     }
 

@@ -1,0 +1,1 @@
+PASS: Play Mode tab listeners, slider values, Cancel/home, reopen, Confirm/home, all six audio clips playback, StopAll.

@@ -8,7 +8,13 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
 {
     [SerializeField, Min(1f)] private float runningMultiplier = 2f;
 
-    private readonly Dictionary<HazardousArea, float> activeHazards = new();
+    private struct HazardEffect
+    {
+        public float oxygenMultiplier;
+        public float toxicityPerSecond;
+    }
+
+    private readonly Dictionary<HazardousArea, HazardEffect> activeHazards = new();
     private FirstPersonMovement movement;
     private float lastAppliedRate = -1f;
 
@@ -32,9 +38,11 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
         }
 
         float movementMultiplier = movement.IsRunning ? runningMultiplier : 1f;
-        float hazardMultiplier = GetHighestHazardMultiplier();
+        GetHazardEffects(out float hazardMultiplier, out float toxicityRate);
         float targetRate =
             gameManager.normalOxygenConsumptionRate * movementMultiplier * hazardMultiplier;
+
+        gameManager.SetToxicityExposureRate(toxicityRate);
 
         if (!Mathf.Approximately(targetRate, lastAppliedRate))
         {
@@ -43,11 +51,15 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
         }
     }
 
-    public void EnterHazard(HazardousArea area, float multiplier)
+    public void EnterHazard(HazardousArea area, float multiplier, float toxicityPerSecond)
     {
         if (area != null)
         {
-            activeHazards[area] = Mathf.Max(1f, multiplier);
+            activeHazards[area] = new HazardEffect
+            {
+                oxygenMultiplier = Mathf.Max(1f, multiplier),
+                toxicityPerSecond = Mathf.Max(0f, toxicityPerSecond)
+            };
             lastAppliedRate = -1f;
         }
     }
@@ -60,19 +72,19 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
         }
     }
 
-    private float GetHighestHazardMultiplier()
+    private void GetHazardEffects(out float highestMultiplier, out float toxicityRate)
     {
-        float highestMultiplier = 1f;
+        highestMultiplier = 1f;
+        toxicityRate = 0f;
 
-        foreach (KeyValuePair<HazardousArea, float> hazard in activeHazards)
+        foreach (KeyValuePair<HazardousArea, HazardEffect> hazard in activeHazards)
         {
             if (hazard.Key != null)
             {
-                highestMultiplier = Mathf.Max(highestMultiplier, hazard.Value);
+                highestMultiplier = Mathf.Max(highestMultiplier, hazard.Value.oxygenMultiplier);
+                toxicityRate = Mathf.Max(toxicityRate, hazard.Value.toxicityPerSecond);
             }
         }
-
-        return highestMultiplier;
     }
 
     private void OnValidate()

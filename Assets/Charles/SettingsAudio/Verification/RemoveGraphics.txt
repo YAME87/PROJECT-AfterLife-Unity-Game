@@ -1,0 +1,1 @@
+PASS: Settings prefab and demo have exactly Control, Audio, Language; Graphics tab/page and draft fields removed.

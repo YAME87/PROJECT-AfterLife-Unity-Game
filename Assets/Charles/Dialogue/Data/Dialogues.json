@@ -15,11 +15,17 @@
           "text": "Atmospheric entry complete. Landing procedure initiated. Please remain secured until the spacecraft reaches a stable position.",
           "cue": "landing.shake_warning",
           "voice": "Landing Sequence_1"
-        },
+        }
+      ]
+    },
+    {
+      "id": "landing_arrival",
+      "title": "Landing Sequence (After Touchdown)",
+      "lines": [
         {
           "speaker": "JAMES",
           "text": "Well… that was smooth.",
-          "cue": "landing.crash",
+          "cue": "",
           "voice": "Landing Sequence_2"
         },
         {
