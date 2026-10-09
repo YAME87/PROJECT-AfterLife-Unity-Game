@@ -9,14 +9,18 @@ namespace Afterlife.Player
     [DisallowMultipleComponent]
     public sealed class PlayerSettingsAdapter : MonoBehaviour
     {
-        private const string SensitivityPreference =
+        public const string SensitivityPreference =
             "Afterlife.Player.MouseSensitivity";
-        private const string NormalFovPreference =
+        public const string NormalFovPreference =
             "Afterlife.Player.NormalFieldOfView";
-        private const string ScanFovPreference =
+        public const string ScanFovPreference =
             "Afterlife.Player.ScanFieldOfView";
-        private const string HeadBobPreference =
+        public const string HeadBobPreference =
             "Afterlife.Player.HeadBobEnabled";
+
+        public const float FallbackMouseSensitivity = 0.08f;
+        public const float FallbackNormalFieldOfView = 60f;
+        public const float FallbackScanFieldOfView = 45f;
 
         [Header("References")]
         [SerializeField] private FirstPersonLook firstPersonLook;
@@ -28,6 +32,18 @@ namespace Afterlife.Player
         private float defaultNormalFieldOfView;
         private float defaultScanFieldOfView;
         private bool defaultHeadBobEnabled;
+
+        public float MouseSensitivity => firstPersonLook != null
+            ? firstPersonLook.MouseSensitivity
+            : PlayerPrefs.GetFloat(
+                SensitivityPreference,
+                FallbackMouseSensitivity);
+
+        public float NormalFieldOfView => scanViewToggle != null
+            ? scanViewToggle.NormalFieldOfView
+            : PlayerPrefs.GetFloat(
+                NormalFovPreference,
+                FallbackNormalFieldOfView);
 
         private void Awake()
         {
@@ -169,13 +185,13 @@ namespace Afterlife.Player
         {
             defaultMouseSensitivity = firstPersonLook != null
                 ? firstPersonLook.MouseSensitivity
-                : 0.08f;
+                : FallbackMouseSensitivity;
             defaultNormalFieldOfView = scanViewToggle != null
                 ? scanViewToggle.NormalFieldOfView
-                : 60f;
+                : FallbackNormalFieldOfView;
             defaultScanFieldOfView = scanViewToggle != null
                 ? scanViewToggle.ScanFieldOfView
-                : 45f;
+                : FallbackScanFieldOfView;
             defaultHeadBobEnabled = headBob == null || headBob.HeadBobEnabled;
         }
 

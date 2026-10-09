@@ -1,4 +1,5 @@
 using System;
+using Afterlife.Player;
 using Charles.Dialogue;
 using Charles.SettingsAudio;
 using UnityEngine;
@@ -14,6 +15,7 @@ public sealed class GameSettingsController : MonoBehaviour
 
     private const string Prefix = "afterlife.settings.";
     private SettingsDraft current;
+    private PlayerSettingsMenuBridge playerSettingsBridge;
 
     public bool IsOpen => settingsPanel != null && settingsPanel.presentation != null &&
                           settingsPanel.presentation.activeSelf;
@@ -25,6 +27,11 @@ public sealed class GameSettingsController : MonoBehaviour
         if (settingsPanel == null) settingsPanel = FindFirstObjectByType<SettingsPanel>();
         if (gameAudio == null) gameAudio = FindFirstObjectByType<GameAudio>();
         if (dialogue == null) dialogue = FindFirstObjectByType<DialogueSystem>();
+
+        playerSettingsBridge = GetComponent<PlayerSettingsMenuBridge>();
+        if (playerSettingsBridge == null)
+            playerSettingsBridge = gameObject.AddComponent<PlayerSettingsMenuBridge>();
+        playerSettingsBridge.Initialize(settingsPanel);
 
         current = new SettingsDraft
         {

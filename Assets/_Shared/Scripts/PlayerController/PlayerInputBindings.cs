@@ -23,7 +23,7 @@ namespace Afterlife.Player
     [DisallowMultipleComponent]
     public sealed class PlayerInputBindings : MonoBehaviour
     {
-        private const string PreferencePrefix = "Afterlife.Player.Binding.";
+        public const string PreferencePrefix = "Afterlife.Player.Binding.";
 
         [Header("Movement")]
         [SerializeField] private Key moveForwardKey = Key.W;
@@ -60,6 +60,15 @@ namespace Afterlife.Player
             };
 
             return IsValidBinding(binding) ? binding : GetDefaultBinding(action);
+        }
+
+        public static Key GetSavedOrDefaultBinding(PlayerInputAction action)
+        {
+            Key fallback = GetDefaultBinding(action);
+            Key saved = (Key)PlayerPrefs.GetInt(
+                GetPreferenceKey(action),
+                (int)fallback);
+            return IsValidBinding(saved) ? saved : fallback;
         }
 
         public void SetBinding(PlayerInputAction action, Key key)
@@ -214,12 +223,12 @@ namespace Afterlife.Player
             }
         }
 
-        private static bool IsValidBinding(Key key)
+        public static bool IsValidBinding(Key key)
         {
             return key != Key.None && Enum.IsDefined(typeof(Key), key);
         }
 
-        private static Key GetDefaultBinding(PlayerInputAction action)
+        public static Key GetDefaultBinding(PlayerInputAction action)
         {
             return action switch
             {
@@ -235,7 +244,7 @@ namespace Afterlife.Player
             };
         }
 
-        private static string GetPreferenceKey(PlayerInputAction action)
+        public static string GetPreferenceKey(PlayerInputAction action)
         {
             return PreferencePrefix + action;
         }

@@ -1,3 +1,4 @@
+using Afterlife.Player;
 using Afterlife.Scanning;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -50,6 +51,11 @@ public class PauseMenu : MonoBehaviour
 #endif
 
         if (!escapePressed)
+            return;
+
+        // The first Escape press while rebinding cancels the rebind instead of
+        // closing the entire Settings screen.
+        if (PlayerSettingsMenuBridge.EscapeConsumedThisFrame)
             return;
 
         if (GameManager.Instance == null)
