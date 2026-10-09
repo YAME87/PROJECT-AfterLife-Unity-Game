@@ -28,6 +28,8 @@ Shader "Kings/Spore Cloud"
             float3 _FogHalfExtents;
             float3 _FogCentre;
             float _FogFeather;
+            float _FogCircular;
+            float _FogIrregularity;
             UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
             struct appdata { float4 vertex : POSITION; float4 colour : COLOR; float2 uv : TEXCOORD0; };
             struct v2f { float4 vertex : SV_POSITION; float4 colour : COLOR; float2 uv : TEXCOORD0; float4 projected : TEXCOORD1; float3 worldPosition : TEXCOORD2; };
@@ -49,9 +51,32 @@ Shader "Kings/Spore Cloud"
                 // Clip the full billboard, not just the particle centre: no cloud can render outside the patch.
                 float3 localPosition = mul(_FogWorldToLocal, float4(i.worldPosition, 1)).xyz - _FogCentre;
                 float3 distanceToEdge = _FogHalfExtents - abs(localPosition);
-                float edge = min(distanceToEdge.x, min(distanceToEdge.y, distanceToEdge.z));
+                // Box patch by default; a cylinder (round footprint) when _FogCircular is 1.
+                float boxEdge = min(distanceToEdge.x, distanceToEdge.z);
+                // Slow sine wobble pulls the rim and the top inwards by different amounts around
+                // the patch, so the fog reads as a loose cloud instead of a filled cylinder.
+                float angle = atan2(localPosition.z, localPosition.x);
+                float rimWobble = sin(angle * 3 + localPosition.y * 0.8 + _Time.y * 0.30) * 0.5
+                                + sin(angle * 7 - _Time.y * 0.20 + 1.7) * 0.3
+                                + sin(angle * 13 + localPosition.y * 1.3 + _Time.y * 0.15) * 0.2;
+                float topWobble = sin(localPosition.x * 0.9 + _Time.y * 0.25) * 0.5
+                                + sin(localPosition.z * 1.3 - _Time.y * 0.18 + 2.1) * 0.5;
+                float rimShrink = _FogIrregularity * 0.5 * (rimWobble * 0.5 + 0.5);
+                float topShrink = _FogIrregularity * 0.6 * (topWobble * 0.5 + 0.5);
+                float roundEdge = _FogHalfExtents.x * (1 - rimShrink) - length(localPosition.xz);
+                float topEdge = _FogHalfExtents.y * (1 - 2 * topShrink) - localPosition.y;
+                float bottomEdge = _FogHalfExtents.y + localPosition.y;
+                float verticalEdge = lerp(distanceToEdge.y, min(topEdge, bottomEdge), _FogCircular);
+                float edge = min(lerp(boxEdge, roundEdge, _FogCircular), verticalEdge);
                 clip(edge);
-                result.a *= smoothstep(0, max(_FogFeather, 0.001), edge);
+                float feather = max(_FogFeather, 0.001);
+                float boxFade = smoothstep(0, feather, edge);
+                // Fade each side on its own, capped by the patch size, so a wide softness thins
+                // the rim and top without also dimming the middle of the cloud.
+                float roundFade = smoothstep(0, min(feather, _FogHalfExtents.x * 0.8), roundEdge)
+                                * smoothstep(0, min(feather, _FogHalfExtents.y), topEdge)
+                                * smoothstep(0, min(feather, 0.35), bottomEdge);
+                result.a *= lerp(boxFade, roundFade, _FogCircular);
                 #ifdef SOFTPARTICLES_ON
                 float sceneDepth = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE_PROJ(_CameraDepthTexture, UNITY_PROJ_COORD(i.projected)));
                 result.a *= saturate((sceneDepth - i.projected.z) / _SoftDistance);
