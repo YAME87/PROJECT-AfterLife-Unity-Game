@@ -1042,6 +1042,11 @@ MonoBehaviour:
   progressColor: {r: 0.18, g: 0.93, b: 0.55, a: 1}
   completedColor: {r: 0.18, g: 0.93, b: 0.55, a: 1}
   progressCornerRadius: 21
+  statusIcons:
+  - {fileID: 21300000, guid: 52910406a314c4b6f9020d192d7bbf12, type: 3}
+  - {fileID: 21300000, guid: 99f17b636b25049e58c42a4309cf09fa, type: 3}
+  - {fileID: 21300000, guid: 5bbb7eff23af44db18daea96daafab94, type: 3}
+  - {fileID: 21300000, guid: 06ef58b6b48fa4b06b8dd4ba7ce70474, type: 3}
   sourceFont: {fileID: 0}
   fontAssetOverride: {fileID: 0}
   panelSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}

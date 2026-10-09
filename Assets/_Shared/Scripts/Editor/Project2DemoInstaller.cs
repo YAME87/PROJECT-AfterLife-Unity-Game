@@ -21,14 +21,13 @@ public static class Project2DemoInstaller
     [MenuItem("Tools/Project 2/Connect Demo Systems")]
     public static void Install()
     {
+        // Assets/StartScene.unity is the subject template placeholder: never edit it.
         InstallMenu(SceneRoot + "StartScene_P.unity");
-        EnsureSubmissionEntryPoint();
-        InstallMenu("Assets/StartScene.unity");
         InstallGameplay(SceneRoot + "scene_forest.unity", true);
         InstallGameplay(SceneRoot + "scene_desert.unity", false);
         EditorBuildSettings.scenes = new[]
         {
-            new EditorBuildSettingsScene("Assets/StartScene.unity", true),
+            new EditorBuildSettingsScene(SceneRoot + "StartScene_P.unity", true),
             new EditorBuildSettingsScene(SceneRoot + "scene_forest.unity", true),
             new EditorBuildSettingsScene(SceneRoot + "scene_desert.unity", true)
         };
@@ -39,7 +38,7 @@ public static class Project2DemoInstaller
     [MenuItem("Tools/Project 2/Verify Demo Scenes")]
     public static void Verify()
     {
-        VerifyScene("Assets/StartScene.unity", false);
+        VerifyScene(SceneRoot + "StartScene_P.unity", false);
         VerifyScene(SceneRoot + "scene_forest.unity", true);
         VerifyScene(SceneRoot + "scene_desert.unity", true);
     }
@@ -74,15 +73,6 @@ public static class Project2DemoInstaller
                 if (hazard.GetComponentInChildren<SporeFog>(true) == null)
                     throw new System.InvalidOperationException("Fog missing on " + hazard.name);
         }
-    }
-
-    private static void EnsureSubmissionEntryPoint()
-    {
-        if (AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/StartScene.unity") != null)
-            return;
-        if (!AssetDatabase.CopyAsset(SceneRoot + "StartScene_P.unity", "Assets/StartScene.unity"))
-            throw new System.InvalidOperationException("Could not create Assets/StartScene.unity.");
-        AssetDatabase.Refresh();
     }
 
     private static void InstallMenu(string path)
@@ -133,10 +123,10 @@ public static class Project2DemoInstaller
         if (pause != null)
         {
             SetReference(pause, "gameSettings", bridge);
-            SetString(pause, "mainMenuSceneName", "StartScene");
+            SetString(pause, "mainMenuSceneName", "StartScene_P");
         }
         foreach (GameResultUI result in FindAllInScene<GameResultUI>(scene))
-            SetString(result, "mainMenuSceneName", "StartScene");
+            SetString(result, "mainMenuSceneName", "StartScene_P");
         if (!isForest)
         {
             EnsurePrefab<GameResultUI>(scene, ResultPrefab);
