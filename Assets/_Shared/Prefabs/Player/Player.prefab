@@ -167,6 +167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d16340fe9ee8fd4aaeae670d2436a92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.FirstPersonMovement
+  controlState: {fileID: 0}
+  inputBindings: {fileID: 0}
   walkSpeed: 4
   runSpeed: 7
   jumpHeight: 1.2
@@ -185,6 +187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.FirstPersonLook
   cameraPivot: {fileID: 2141281602909131742}
+  controlState: {fileID: 0}
   mouseSensitivity: 0.08
   maximumPitch: 85
   lockCursorOnStart: 1
@@ -202,7 +205,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.FirstPersonInteraction
   playerCamera: {fileID: 3179898739118403062}
   scanViewToggle: {fileID: 0}
-  interactionDistance: 3
+  controlState: {fileID: 0}
+  inputBindings: {fileID: 0}
+  interactionDistance: 30
   interactionLayers:
     serializedVersion: 2
     m_Bits: 65
@@ -225,8 +230,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.ScanViewToggle
   playerCamera: {fileID: 3179898739118403062}
   scanViewEffects: {fileID: 0}
-  normalFieldOfView: 40
-  scanFieldOfView: 30
+  controlState: {fileID: 0}
+  inputBindings: {fileID: 0}
+  normalFieldOfView: 60
+  scanFieldOfView: 50
   transitionDuration: 0.3
   startInScanView: 0
 --- !u!114 &5089567836525461796
@@ -287,7 +294,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc99f870077b2685d9d10d6b75456cc3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerControlState
   controlsEnabled: 1
 --- !u!114 &9110000000000000002
@@ -300,8 +307,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: abe62268d3ced5378ab399e362ca9a9b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerInputBindings
+  moveForwardKey: 37
+  moveBackwardKey: 33
+  moveLeftKey: 15
+  moveRightKey: 18
+  runKey: 51
+  jumpKey: 1
+  scanViewKey: 31
+  interactKey: 20
 --- !u!114 &9110000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,7 +327,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80662c511f18b0d8ff956c71550104d9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerHeadBob
   cameraPivot: {fileID: 2141281602909131742}
   movement: {fileID: 821809849243312706}
@@ -336,7 +351,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05913547b543e2d59037049bd97f46ba, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerSettingsAdapter
   firstPersonLook: {fileID: 477327395686221478}
   scanViewToggle: {fileID: 2819431815748801976}

@@ -2528,7 +2528,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7a1b2bf85943dfa98bbb8c48e84490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueId: dead_body_1
   triggerOnEnter: 1
@@ -3904,6 +3904,10 @@ MonoBehaviour:
   gameAudio: {fileID: 1114540055}
   playLandingOnStart: 0
   footstepInterval: 0.48
+  cabinSceneName: StartScene_P
+  deathHoldTime: 1.5
+  endingFadeTime: 1.2
+  blackHoldTime: 1
 --- !u!1001 &1184903708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6091,6 +6095,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1823962109219445305, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: m_ShowToolkit
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2469949888433660322, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_SizeDelta.x
       value: 301.2
@@ -7256,7 +7264,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 219f5a1ce96a841c6b40d4de7db65b38, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestToDesert
   fadeDuration: 0.8
   forestMusic: {fileID: 1428221531}
@@ -7412,7 +7420,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7a1b2bf85943dfa98bbb8c48e84490, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueId: shining_device
   triggerOnEnter: 1
@@ -7545,7 +7553,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
   rarity: 4
   resourceRenderer: {fileID: 0}
@@ -8548,7 +8556,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3479b72d8c254ba499b20e3d08ac9d65, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialOxygenZone
 --- !u!114 &2200000005
 MonoBehaviour:
@@ -8560,7 +8568,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58c039efdeaa4d66b413dd2e0ee310a0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestTutorialHints
   firstBody: {fileID: 0}
   bodyPromptDistance: 5

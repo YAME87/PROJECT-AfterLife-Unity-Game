@@ -17,7 +17,9 @@ namespace Afterlife.Player
     [DefaultExecutionOrder(-100)]
     public sealed class PlayerSettingsMenuBridge : MonoBehaviour
     {
-        private const float MinimumFieldOfView = 50f;
+        // Must include the game's default FOV (GDD: 30, prefab: 40), or a player who
+        // touches the slider can never get back to it.
+        private const float MinimumFieldOfView = 30f;
         private const float MaximumFieldOfView = 90f;
         private const float MinimumSensitivity = 0.02f;
         private const float MaximumSensitivity = 0.20f;
