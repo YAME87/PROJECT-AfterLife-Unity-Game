@@ -1,3 +1,4 @@
+using System;
 using Afterlife.Interaction;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,13 +14,32 @@ namespace Afterlife.Player
         [Header("References")]
         [SerializeField] private Camera playerCamera;
         [SerializeField] private ScanViewToggle scanViewToggle;
+        [SerializeField] private PlayerControlState controlState;
+        [SerializeField] private PlayerInputBindings inputBindings;
 
         [Header("Interaction Settings")]
         [SerializeField, Min(0.1f)] private float interactionDistance = 3f;
         [SerializeField] private LayerMask interactionLayers = ~0;
+
+        [Header("Scan Settings")]
+        [SerializeField, Min(0.1f)] private float scanDistance = 30f;
         [SerializeField] private LayerMask scanLayers = ~0;
+
+        [Header("Raycast Settings")]
         [SerializeField] private QueryTriggerInteraction triggerInteraction =
             QueryTriggerInteraction.Collide;
+
+        private readonly RaycastHit[] raycastHits = new RaycastHit[16];
+        private IInteractable currentTarget;
+
+        public float InteractionDistance => interactionDistance;
+        public float ScanDistance => scanDistance;
+        public IInteractable CurrentTarget => currentTarget;
+        public string CurrentInteractionPrompt =>
+            currentTarget != null ? currentTarget.InteractionPrompt : string.Empty;
+
+        public event Action<string> InteractionPromptChanged;
+        public event Action<bool> ScanAttempted;
 
         private void Awake()
         {
@@ -32,18 +52,42 @@ namespace Afterlife.Player
             {
                 scanViewToggle = GetComponent<ScanViewToggle>();
             }
+
+            if (controlState == null)
+            {
+                controlState = GetComponent<PlayerControlState>();
+            }
+
+            if (inputBindings == null)
+            {
+                inputBindings = GetComponent<PlayerInputBindings>();
+            }
         }
 
         private void Update()
         {
-            if (Time.timeScale == 0f)
+            if (!CanProcessGameplayInput())
+            {
+                SetCurrentTarget(null);
+                return;
+            }
+
+            RefreshInteractionTarget();
+
+            // A click used to regain focus must not also scan an object.
+            if (Cursor.lockState != CursorLockMode.Locked)
             {
                 return;
             }
 
             Keyboard keyboard = Keyboard.current;
+            Key interactKey = inputBindings != null
+                ? inputBindings.GetBinding(PlayerInputAction.Interact)
+                : Key.F;
 
-            bool interactPressed = keyboard != null && keyboard.fKey.wasPressedThisFrame;
+            bool interactPressed = keyboard != null &&
+                                   interactKey != Key.None &&
+                                   keyboard[interactKey].wasPressedThisFrame;
 #if ENABLE_LEGACY_INPUT_MANAGER
             if (keyboard == null)
                 interactPressed = Input.GetKeyDown(KeyCode.F);
@@ -73,10 +117,12 @@ namespace Afterlife.Player
         {
             if (!TryGetScanTarget(out IScannable target))
             {
+                ScanAttempted?.Invoke(false);
                 return false;
             }
 
             target.Scan(gameObject);
+            ScanAttempted?.Invoke(true);
             return true;
         }
 
@@ -85,12 +131,14 @@ namespace Afterlife.Player
         /// </summary>
         public bool TryInteract()
         {
-            if (!TryGetTarget(out IInteractable target))
+            if (!CanProcessGameplayInput() ||
+                !TryGetTarget(out IInteractable target))
             {
                 return false;
             }
 
             target.Interact(gameObject);
+            RefreshInteractionTarget();
             return true;
         }
 
@@ -102,7 +150,10 @@ namespace Afterlife.Player
         {
             target = null;
 
-            if (!TryGetHitCollider(interactionLayers, out Collider hitCollider))
+            if (!TryGetHitCollider(
+                    interactionDistance,
+                    interactionLayers,
+                    out Collider hitCollider))
             {
                 return false;
             }
@@ -115,7 +166,8 @@ namespace Afterlife.Player
         {
             target = null;
 
-            if (!TryGetHitCollider(scanLayers, out Collider hitCollider))
+            if (!CanProcessGameplayInput() ||
+                !TryGetHitCollider(scanDistance, scanLayers, out Collider hitCollider))
             {
                 return false;
             }
@@ -124,7 +176,37 @@ namespace Afterlife.Player
             return target != null;
         }
 
-        private bool TryGetHitCollider(LayerMask layers, out Collider hitCollider)
+        public void SetInteractionDistance(float value)
+        {
+            interactionDistance = Mathf.Max(0.1f, value);
+        }
+
+        public void SetScanDistance(float value)
+        {
+            scanDistance = Mathf.Max(0.1f, value);
+        }
+
+        private void RefreshInteractionTarget()
+        {
+            TryGetTarget(out IInteractable target);
+            SetCurrentTarget(target);
+        }
+
+        private void SetCurrentTarget(IInteractable target)
+        {
+            if (ReferenceEquals(currentTarget, target))
+            {
+                return;
+            }
+
+            currentTarget = target;
+            InteractionPromptChanged?.Invoke(CurrentInteractionPrompt);
+        }
+
+        private bool TryGetHitCollider(
+            float maximumDistance,
+            LayerMask layers,
+            out Collider hitCollider)
         {
             hitCollider = null;
 
@@ -134,19 +216,33 @@ namespace Afterlife.Player
             }
 
             Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            int hitCount = Physics.RaycastNonAlloc(
+                ray,
+                raycastHits,
+                maximumDistance,
+                layers,
+                triggerInteraction);
 
-            if (!Physics.Raycast(
-                    ray,
-                    out RaycastHit hit,
-                    interactionDistance,
-                    layers,
-                    triggerInteraction))
+            float closestDistance = float.PositiveInfinity;
+
+            for (int index = 0; index < hitCount; index++)
             {
-                return false;
+                RaycastHit hit = raycastHits[index];
+                Collider candidate = hit.collider;
+
+                if (candidate == null || candidate.transform.root == transform.root)
+                {
+                    continue;
+                }
+
+                if (hit.distance < closestDistance)
+                {
+                    closestDistance = hit.distance;
+                    hitCollider = candidate;
+                }
             }
 
-            hitCollider = hit.collider;
-            return true;
+            return hitCollider != null;
         }
 
         private static T FindTarget<T>(Collider hitCollider) where T : class
@@ -165,9 +261,28 @@ namespace Afterlife.Player
             return null;
         }
 
+        private bool CanProcessGameplayInput()
+        {
+            if (controlState != null)
+            {
+                return controlState.CanProcessGameplayInput;
+            }
+
+            return Time.timeScale > 0f &&
+                   (global::GameManager.Instance == null ||
+                    global::GameManager.Instance.currentState ==
+                    global::GameManager.GameState.Playing);
+        }
+
+        private void OnDisable()
+        {
+            SetCurrentTarget(null);
+        }
+
         private void OnValidate()
         {
             interactionDistance = Mathf.Max(0.1f, interactionDistance);
+            scanDistance = Mathf.Max(0.1f, scanDistance);
         }
     }
 }

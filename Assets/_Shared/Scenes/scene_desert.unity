@@ -3905,7 +3905,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d7a1b2bf85943dfa98bbb8c48e84490, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueId: dead_body_2
   triggerOnEnter: 1
@@ -5604,7 +5604,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
   rarity: 4
   resourceRenderer: {fileID: 0}
@@ -6891,7 +6891,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a84e8e776f047f6a2827b5e8d612b63, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::SceneMusicFadeIn
   duration: 1.5
 --- !u!1 &1918924193

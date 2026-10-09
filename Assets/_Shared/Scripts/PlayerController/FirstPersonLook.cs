@@ -12,6 +12,7 @@ namespace Afterlife.Player
     {
         [Header("References")]
         [SerializeField] private Transform cameraPivot;
+        [SerializeField] private PlayerControlState controlState;
 
         [Header("Look Settings")]
         [SerializeField, Range(0.01f, 1f)] private float mouseSensitivity = 0.08f;
@@ -19,6 +20,9 @@ namespace Afterlife.Player
         [SerializeField] private bool lockCursorOnStart = true;
 
         private float pitch;
+
+        public float MouseSensitivity => mouseSensitivity;
+        public float MaximumPitch => maximumPitch;
 
         private void Awake()
         {
@@ -36,6 +40,11 @@ namespace Afterlife.Player
                 return;
             }
 
+            if (controlState == null)
+            {
+                controlState = GetComponent<PlayerControlState>();
+            }
+
             pitch = NormalizeAngle(cameraPivot.localEulerAngles.x);
         }
 
@@ -49,30 +58,19 @@ namespace Afterlife.Player
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
-
-            bool escapePressed = keyboard != null &&
-                                 keyboard.escapeKey.wasPressedThisFrame;
-#if ENABLE_LEGACY_INPUT_MANAGER
-            if (keyboard == null)
-                escapePressed = Input.GetKeyDown(KeyCode.Escape);
-#endif
-
-            if (escapePressed)
-            {
-                UnlockCursor();
-                return;
-            }
-
-            if (Time.timeScale == 0f)
+            // PauseMenu is the single owner of Escape and cursor visibility.
+            // This component only processes look input while gameplay is available.
+            if (!CanProcessGameplayInput())
                 return;
 
             Mouse mouse = Mouse.current;
 
+#if !ENABLE_LEGACY_INPUT_MANAGER
             if (mouse == null)
             {
                 return;
             }
+#endif
 
             if (Cursor.lockState != CursorLockMode.Locked)
             {
@@ -109,6 +107,35 @@ namespace Afterlife.Player
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
 
+        public void SetMouseSensitivity(float value)
+        {
+            mouseSensitivity = Mathf.Clamp(value, 0.01f, 1f);
+        }
+
+        public void SetMaximumPitch(float value)
+        {
+            maximumPitch = Mathf.Clamp(value, 1f, 89f);
+            pitch = Mathf.Clamp(pitch, -maximumPitch, maximumPitch);
+
+            if (cameraPivot != null)
+            {
+                cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }
+        }
+
+        private bool CanProcessGameplayInput()
+        {
+            if (controlState != null)
+            {
+                return controlState.CanProcessGameplayInput;
+            }
+
+            return Time.timeScale > 0f &&
+                   (global::GameManager.Instance == null ||
+                    global::GameManager.Instance.currentState ==
+                    global::GameManager.GameState.Playing);
+        }
+
         private static float NormalizeAngle(float angle)
         {
             return angle > 180f ? angle - 360f : angle;
@@ -137,6 +164,12 @@ namespace Afterlife.Player
         private void OnDisable()
         {
             UnlockCursor();
+        }
+
+        private void OnValidate()
+        {
+            mouseSensitivity = Mathf.Clamp(mouseSensitivity, 0.01f, 1f);
+            maximumPitch = Mathf.Clamp(maximumPitch, 1f, 89f);
         }
     }
 }
