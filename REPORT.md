@@ -35,7 +35,7 @@ back to one of these goals.
 We will use two techniques, each with a **different group of 5 participants** (each member will also find a backup
 candidate), so the two sets of results do not affect each other.
 
-1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, 5 participants
+1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, We recruited five participants for a formative playtest, following [Nielsen’s](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](https://dl.acm.org/doi/10.1145/169059.169166) (1993).
 2. **Questionnaire** (querying): Group B, 5 participants
 
 |             | Technique 1: Think-Aloud + Semi-Structured Interview                                                                                                      | Technique 2: Questionnaire                                                                                                                                             |
