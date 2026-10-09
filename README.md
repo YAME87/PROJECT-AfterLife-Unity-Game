@@ -406,7 +406,7 @@ Before the player can respond, Mission Authority remotely activates the implante
   * first-person perspective. 
   * Controlling the camera with mouse-look. 
   * the player's body is not visible.
-  * FOV - 30
+  * FOV - 60
   
 | Action | Key / Input |
 | --- | --- |
@@ -693,7 +693,7 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 - [ ] Camera head-bob while moving
 - [ ] Footstep sounds, low-oxygen warning sound, scanner sound
 - [ ] Interaction with objects
-- [ ] Expose FOV, mouse sensitivity and key bindings to the settings menu
+- [x] Expose FOV, mouse sensitivity and key bindings to the settings menu
 - [ ] Link the ending to the player: disable all player controls when the game ends
 
 **UI**
@@ -844,7 +844,7 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 **Reason:** Camera movement and visual effects may cause discomfort if they are not configurable and tested.
 
 **Response:**
-1. Use a proper FOV (30, based on testing) and player height.
+1. Use a proper FOV (60, based on testing) and player height.
 2. Decrease the camera's shake amplitude during movement.
 3. Provide adjustment options for camera shake, mouse sensitivity, and FOV.
 
