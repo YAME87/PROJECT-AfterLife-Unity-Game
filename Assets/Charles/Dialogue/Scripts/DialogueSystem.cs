@@ -24,6 +24,6 @@ public class DialogueSystem:MonoBehaviour {
  public void Cancel(){if(!IsPlaying)return;StopVoice();var id=sequence.id;sequence=null;panel.SetActive(false);Status="CANCELLED: "+id;cancelled.Invoke(id);}
  void StopVoice(){if(voiceSource!=null){voiceSource.Stop();voiceSource.clip=null;}}
  void OnDisable(){StopVoice();}
- void ShowLine(){StopVoice();var line=sequence.lines[index];var voice=Array.Find(voices,v=>v.key==line.voice);if(voice!=null && voice.clip!=null){voiceSource.clip=voice.clip;if(Application.isPlaying)voiceSource.Play();}speakerText.text=line.speaker;bodyText.text=line.text;progressText.text=$"{index+1} / {sequence.lines.Length}   SPACE / NEXT";Status=string.IsNullOrEmpty(line.cue)?"PLAYING: "+sequence.id:"SCENE CUE: "+line.cue;if(!string.IsNullOrEmpty(line.cue))cueRequested.Invoke(line.cue);}
+ void ShowLine(){StopVoice();var line=sequence.lines[index];var voice=Array.Find(voices,v=>v.key==line.voice);if(voice!=null && voice.clip!=null){voiceSource.clip=voice.clip;if(Application.isPlaying)voiceSource.Play();}speakerText.text=line.speaker;bodyText.text=line.text;progressText.text=$"{index+1} / {sequence.lines.Length}   SPACE";Status=string.IsNullOrEmpty(line.cue)?"PLAYING: "+sequence.id:"SCENE CUE: "+line.cue;if(!string.IsNullOrEmpty(line.cue))cueRequested.Invoke(line.cue);}
 }
 }
