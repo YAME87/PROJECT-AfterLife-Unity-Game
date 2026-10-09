@@ -35,7 +35,7 @@ back to one of these goals.
 We will use two techniques, each with a **different group of 5 participants** (each member will also find a backup
 candidate), so the two sets of results do not affect each other.
 
-1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, We recruited five participants for a formative playtest, following [Nielsen’s](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](https://dl.acm.org/doi/10.1145/169059.169166) (1993).
+1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, We recruited five participants for a formative playtest, following [Nielsen’s](# References and External Resources) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](# References and External Resources) (1993).
 2. **Questionnaire** (querying): Group B, 5 participants
 
 |             | Technique 1: Think-Aloud + Semi-Structured Interview                                                                                                      | Technique 2: Questionnaire                                                                                                                                             |
@@ -456,5 +456,9 @@ TODO - see specification for details
   Vanden Abeele, V. (2022). miniPXI: Development and validation of an eleven-item measure of the Player Experience
   Inventory. *Proceedings of the ACM on Human-Computer Interaction*, 6(CHI PLAY), Article 244, 1–26.
   https://doi.org/10.1145/3549507
+- Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems. In *Proceedings of the INTERACT ’93 and CHI ’93     conference on human factors in computing systems* (pp. 206–213). Association for Computing Machinery. https://doi.org/10.1145/169059.169166
+- Nielsen, J. (2000, March 18). *Why you only need to test with 5 users*. Nielsen Norman Group. https://www.nngroup.com/articles/why-you-only-need-     to-test-with-5-users/
+
+文内引用分别为 **(Nielsen & Landauer, 1993)** 和 **(Nielsen, 2000)**。
 
 TODO - see specification for details
