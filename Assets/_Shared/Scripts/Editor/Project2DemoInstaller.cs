@@ -154,6 +154,7 @@ public static class Project2DemoInstaller
     {
         if (isForest)
         {
+            EnsureResource(scene, "Flow1", GameManager.ResourceRarity.Tutorial);
             EnsureResource(scene, "Ancient tech fragment", GameManager.ResourceRarity.Rare);
             EnsureResource(scene, "AlienFloraSample", GameManager.ResourceRarity.Rare);
         }

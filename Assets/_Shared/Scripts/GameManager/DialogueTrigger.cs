@@ -10,6 +10,7 @@ public sealed class DialogueTrigger : MonoBehaviour, IInteractable
     [SerializeField] private bool triggerOnInteract;
     [SerializeField] private bool triggerOnlyOnce = true;
     private bool accepted;
+    public bool HasActivated => accepted;
     public string InteractionPrompt => "Listen";
 
     public void Configure(string id, bool onEnter, bool onInteract)

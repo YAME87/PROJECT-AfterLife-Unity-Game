@@ -856,7 +856,7 @@ MonoBehaviour:
   toxicityRecoveryRate: 2
   currentToxicityExposureRate: 0
   tutorialStartingOxygen: 15
-  tutorialFirstPlantName: Flow1
+  tutorialPlantOxygenReward: 30
   filterEffect: {fileID: 0}
   currentCommonResourceCount: 0
   currentRareResourceCount: 0
@@ -3179,6 +3179,22 @@ PrefabInstance:
     - target: {fileID: 1706513816059079069, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469949888433660322, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 301.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2469949888433660322, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 73.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5567480091135032648, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 300.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5567480091135032648, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 73.6
       objectReference: {fileID: 0}
     - target: {fileID: 3179898739118403062, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_ClearFlags

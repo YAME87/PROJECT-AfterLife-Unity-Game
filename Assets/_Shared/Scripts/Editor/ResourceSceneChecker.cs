@@ -206,11 +206,6 @@ public static class ResourceSceneChecker
                     errors.Add(rarityNames[i] + " 資源只有 " + total[i] + " 個，配額要 " + requiredTotal[i] +
                                " 個，任務無法完成");
                 }
-                else if (total[i] > requiredTotal[i])
-                {
-                    warnings.Add(rarityNames[i] + " 資源有 " + total[i] + " 個，比配額 " + requiredTotal[i] +
-                                 " 個多，多的應該改成額外氧氣補給");
-                }
             }
         }
 
@@ -282,7 +277,8 @@ public static class ResourceSceneChecker
         int[] counts = new int[3];
         foreach (Entry entry in entries)
         {
-            counts[(int)entry.rarity]++;
+            if ((int)entry.rarity >= 0 && (int)entry.rarity < counts.Length)
+                counts[(int)entry.rarity]++;
         }
 
         return counts;
