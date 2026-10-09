@@ -189,30 +189,18 @@
           "text": "BEEP. BEEP. BEEP.",
           "cue": "ending.beep",
           "voice": ""
-        },
-        {
-          "speaker": "SCENE",
-          "text": "[Blood splatters across the visor.]",
-          "cue": "ending.blood",
-          "voice": ""
-        },
-        {
-          "speaker": "SCENE",
-          "text": "[Cut to black.]",
-          "cue": "ending.black",
-          "voice": ""
-        },
+        }
+      ]
+    },
+    {
+      "id": "ending_cabin",
+      "title": "The End (Next Recruit)",
+      "lines": [
         {
           "speaker": "AGENT 33",
           "text": "Welcome, Jade. Your mission is to explore the planet and scan every assigned object.",
           "cue": "ending.jade_cabin",
           "voice": "The End_3"
-        },
-        {
-          "speaker": "SCENE",
-          "text": "[Cut to black.]",
-          "cue": "ending.final_black",
-          "voice": ""
         }
       ]
     }
