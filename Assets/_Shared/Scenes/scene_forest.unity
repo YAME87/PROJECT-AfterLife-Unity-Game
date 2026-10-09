@@ -464,40 +464,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
   m_PrefabInstance: {fileID: 1644685982}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &63879780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 63879778}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc334163b671849baba502958056b3e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Scanning.ScannerRevealTarget
-  scanViewToggle: {fileID: 0}
-  targetRenderer: {fileID: 63879782}
-  revealDuration: 1.1
-  concealDuration: 0.45
-  normalRevealProgress: 0
-  scanRevealProgress: 1
---- !u!114 &63879781
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 63879778}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
-  rarity: 1
-  resourceRenderer: {fileID: 0}
-  scannedMaterial: {fileID: 0}
-  scanEffectObject: {fileID: 0}
 --- !u!23 &63879782
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1513,9 +1479,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1421143413}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1421143412}
   m_SourcePrefab: {fileID: 100100000, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
 --- !u!4 &368865831 stripped
 Transform:
@@ -1838,7 +1801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
-  rarity: 0
+  rarity: 3
   resourceRenderer: {fileID: 0}
   scannedMaterial: {fileID: 2100000, guid: 29978205ad0734315a521c638d75c8a0, type: 2}
   scanEffectObject: {fileID: 0}
@@ -1875,7 +1838,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -2542,8 +2505,58 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb42dd92639d884898d8537aa543177, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 635179295}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb42dd92639d884898d8537aa543177, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 635179294}
   m_SourcePrefab: {fileID: 100100000, guid: fdb42dd92639d884898d8537aa543177, type: 3}
+--- !u!1 &635179293 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fdb42dd92639d884898d8537aa543177, type: 3}
+  m_PrefabInstance: {fileID: 635179292}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &635179294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635179293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7a1b2bf85943dfa98bbb8c48e84490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogueId: dead_body_1
+  triggerOnEnter: 1
+  triggerOnInteract: 0
+  triggerOnlyOnce: 1
+--- !u!136 &635179295
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635179293}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.9781327
+  m_Height: 1.9562657
+  m_Direction: 1
+  m_Center: {x: 0.024550105, y: 0.1224001, z: 0.0960998}
 --- !u!1 &666397545
 GameObject:
   m_ObjectHideFlags: 0
@@ -3803,6 +3816,7 @@ GameObject:
   - component: {fileID: 1176650378}
   - component: {fileID: 1176650381}
   - component: {fileID: 1176650380}
+  - component: {fileID: 2200000005}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3830,7 +3844,7 @@ MonoBehaviour:
   toxicityRecoveryRate: 2
   currentToxicityExposureRate: 0
   tutorialStartingOxygen: 15
-  tutorialFirstPlantName: Flow1
+  tutorialPlantOxygenReward: 30
   filterEffect: {fileID: 1635700473}
   currentCommonResourceCount: 0
   currentRareResourceCount: 0
@@ -3872,7 +3886,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1397435263}
   gameAudio: {fileID: 1114540055}
   dialogue: {fileID: 589574784}
-  musicSources: []
+  musicSources:
+  - {fileID: 1428221531}
 --- !u!114 &1176650381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3888,7 +3903,6 @@ MonoBehaviour:
   dialogue: {fileID: 589574784}
   gameAudio: {fileID: 1114540055}
   playLandingOnStart: 0
-  advanceToDesertAfterForestSurvey: 1
   footstepInterval: 0.48
 --- !u!1001 &1184903708
 PrefabInstance:
@@ -4049,6 +4063,22 @@ PrefabInstance:
     - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 5.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
+      propertyPath: InitialModule.startRotationX.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
+      propertyPath: InitialModule.startRotationY.minMaxState
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7908383878240354820, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4721,12 +4751,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2060118140}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2060118141}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2060118139}
   m_SourcePrefab: {fileID: 100100000, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
 --- !u!1 &1366318615
 GameObject:
@@ -4742,7 +4766,7 @@ GameObject:
   - component: {fileID: 1366318617}
   - component: {fileID: 1366318616}
   m_Layer: 6
-  m_Name: AlienFloraSample
+  m_Name: Alien flora sample
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5458,24 +5482,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
   m_PrefabInstance: {fileID: 325807714}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1421143412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1421143410}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc334163b671849baba502958056b3e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Scanning.ScannerRevealTarget
-  scanViewToggle: {fileID: 0}
-  targetRenderer: {fileID: 1421143413}
-  revealDuration: 1.1
-  concealDuration: 0.45
-  normalRevealProgress: 0
-  scanRevealProgress: 1
 --- !u!23 &1421143413
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6631,12 +6637,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 63879782}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 63879781}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 63879780}
   m_SourcePrefab: {fileID: 100100000, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
 --- !u!1 &1665715691
 GameObject:
@@ -7192,6 +7192,74 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1777459545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1777459547}
+  - component: {fileID: 1777459546}
+  - component: {fileID: 1777459548}
+  m_Layer: 0
+  m_Name: CaveTransition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1777459546
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1777459547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 45.73, y: 53, z: 197.3}
+  m_LocalScale: {x: 4.66, y: 4.2, z: 1.33}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1777459548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 219f5a1ce96a841c6b40d4de7db65b38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestToDesert
+  fadeDuration: 0.8
+  forestMusic: {fileID: 1428221531}
 --- !u!1001 &1781446372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7258,7 +7326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10269cf13adad0c4285a9530fc112462, type: 3}
       propertyPath: m_Name
-      value: alien-relic
+      value: Ancient tech fragment
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10269cf13adad0c4285a9530fc112462, type: 3}
       propertyPath: m_Layer
@@ -7286,6 +7354,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10269cf13adad0c4285a9530fc112462, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1781446374}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10269cf13adad0c4285a9530fc112462, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1781446376}
   m_SourcePrefab: {fileID: 100100000, guid: 10269cf13adad0c4285a9530fc112462, type: 3}
 --- !u!1 &1781446373 stripped
 GameObject:
@@ -7323,14 +7394,30 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 5.2223845
-  m_Height: 10.444769
+  m_Radius: 17.117334
+  m_Height: 34.23467
   m_Direction: 1
-  m_Center: {x: 0.74, y: 2.85, z: 0.84}
+  m_Center: {x: 0.73999995, y: 2.85, z: 0.8400004}
+--- !u!114 &1781446376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1781446373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d7a1b2bf85943dfa98bbb8c48e84490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
+  dialogueId: shining_device
+  triggerOnEnter: 1
+  triggerOnInteract: 0
+  triggerOnlyOnce: 1
 --- !u!4 &1840070210 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6302772272124599505, guid: 8b2f7789077f69f458e3919626d6ea22, type: 3}
@@ -7418,6 +7505,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1885472789}
+  - component: {fileID: 1885472791}
+  - component: {fileID: 1885472790}
   m_Layer: 6
   m_Name: Aendended Battery
   m_TagString: Untagged
@@ -7446,6 +7535,45 @@ Transform:
   - {fileID: 63602687}
   m_Father: {fileID: 2037019275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1885472790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885472788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
+  rarity: 4
+  resourceRenderer: {fileID: 0}
+  scannedMaterial: {fileID: 0}
+  scanEffectObject: {fileID: 0}
+--- !u!136 &1885472791
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885472788}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 3.4820757
+  m_Height: 6.9641514
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1889813854
 GameObject:
   m_ObjectHideFlags: 0
@@ -7478,7 +7606,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1397435263}
   gameAudio: {fileID: 1114540055}
   dialogue: {fileID: 589574784}
-  musicSources: []
+  musicSources:
+  - {fileID: 1428221531}
 --- !u!4 &1889813856
 Transform:
   m_ObjectHideFlags: 0
@@ -7828,24 +7957,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
   m_PrefabInstance: {fileID: 1335665347}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2060118139
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060118137}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc334163b671849baba502958056b3e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Scanning.ScannerRevealTarget
-  scanViewToggle: {fileID: 0}
-  targetRenderer: {fileID: 2060118140}
-  revealDuration: 1.1
-  concealDuration: 0.45
-  normalRevealProgress: 0
-  scanRevealProgress: 1
 --- !u!23 &2060118140
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7895,22 +8006,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &2060118141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060118137}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
-  rarity: 0
-  resourceRenderer: {fileID: 0}
-  scannedMaterial: {fileID: 0}
-  scanEffectObject: {fileID: 0}
 --- !u!136 &2060118142
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -8389,6 +8484,87 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2200000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2200000002}
+  - component: {fileID: 2200000003}
+  - component: {fileID: 2200000004}
+  m_Layer: 0
+  m_Name: Tutorial Safe Valley
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2200000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2200000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.35347486, z: 0, w: 0.93544406}
+  m_LocalPosition: {x: 25, y: 40, z: 27}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.55}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -41.4, z: 0}
+--- !u!65 &2200000003
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2200000001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 107.66, y: 100, z: 90}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2200000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2200000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3479b72d8c254ba499b20e3d08ac9d65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialOxygenZone
+--- !u!114 &2200000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176650377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58c039efdeaa4d66b413dd2e0ee310a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForestTutorialHints
+  firstBody: {fileID: 0}
+  bodyPromptDistance: 5
+  fadeDuration: 0.6
 --- !u!1001 &3299360737457710372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8625,3 +8801,5 @@ SceneRoots:
   - {fileID: 1335281848}
   - {fileID: 1228287607}
   - {fileID: 635179292}
+  - {fileID: 2200000002}
+  - {fileID: 1777459547}

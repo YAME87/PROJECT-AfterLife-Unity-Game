@@ -201,6 +201,9 @@ MonoBehaviour:
   interactionDistance: 30
   interactionLayers:
     serializedVersion: 2
+    m_Bits: 65
+  scanLayers:
+    serializedVersion: 2
     m_Bits: 64
   triggerInteraction: 2
 --- !u!114 &2819431815748801976

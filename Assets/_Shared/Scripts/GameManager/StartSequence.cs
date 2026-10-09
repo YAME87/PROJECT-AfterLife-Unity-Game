@@ -43,6 +43,77 @@ public sealed class StartSequence : MonoBehaviour
     [Header("Scene")]
     [SerializeField] private string nextScene = "scene_forest";
 
+    [Header("Epilogue (after the ending, the next recruit wakes up here)")]
+    [SerializeField] private string epilogueDialogueId = "ending_cabin";
+    [SerializeField] private float epilogueHoldTime = 1f;
+
+    private static bool epilogueQueued;
+
+    // Called by the gameplay scene right before it cuts back to the cabin.
+    public static void QueueEpilogue()
+    {
+        epilogueQueued = true;
+    }
+
+    private void Start()
+    {
+        if (!epilogueQueued)
+        {
+            return;
+        }
+
+        epilogueQueued = false;
+        playing = true;
+        StartCoroutine(Epilogue());
+    }
+
+    private IEnumerator Epilogue()
+    {
+        if (menuGroup != null)
+        {
+            menuGroup.alpha = 0f;
+            menuGroup.interactable = false;
+            menuGroup.blocksRaycasts = false;
+        }
+
+        if (fadeOverlay != null)
+        {
+            fadeOverlay.alpha = 1f;
+            yield return new WaitForSeconds(epilogueHoldTime);
+            yield return Fade(fadeOverlay, 1f, 0f, blackFadeTime);
+        }
+
+        yield return new WaitForSeconds(pauseBeforeDialogue);
+
+        if (dialogue != null)
+        {
+            dialogueDone = false;
+            dialogue.completed.AddListener(OnDialogueEnded);
+            dialogue.cancelled.AddListener(OnDialogueEnded);
+
+            if (dialogue.Play(epilogueDialogueId))
+            {
+                yield return new WaitUntil(() => dialogueDone);
+            }
+            else
+            {
+                Debug.LogWarning("Could not play dialogue: " + epilogueDialogueId, this);
+            }
+
+            dialogue.completed.RemoveListener(OnDialogueEnded);
+            dialogue.cancelled.RemoveListener(OnDialogueEnded);
+        }
+
+        if (fadeOverlay != null)
+        {
+            yield return Fade(fadeOverlay, 0f, 1f, blackFadeTime);
+        }
+        yield return new WaitForSeconds(epilogueHoldTime);
+
+        // Reload the cabin as the normal main menu.
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     private bool playing;
     private float elapsed;
     private float totalDuration;

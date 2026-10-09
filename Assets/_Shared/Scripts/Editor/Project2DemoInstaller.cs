@@ -107,10 +107,8 @@ public static class Project2DemoInstaller
         SetReference(flow, "gameAudio", audio);
         // Alison's start scene plays landing before entering the forest.
         SetBool(flow, "playLandingOnStart", false);
-        SetBool(flow, "advanceToDesertAfterForestSurvey", isForest);
 
-        if (isForest)
-            EnsurePrefab<SceneFadeIn>(scene, "Assets/_Shared/UI/FadeCanvas_FadeIn.prefab");
+        EnsurePrefab<SceneFadeIn>(scene, "Assets/_Shared/UI/FadeCanvas_FadeIn.prefab");
 
         GameSettingsController bridge = EnsureComponent<GameSettingsController>(manager.gameObject);
         SetReference(bridge, "settingsPanel", settings);
@@ -146,6 +144,7 @@ public static class Project2DemoInstaller
     {
         if (isForest)
         {
+            EnsureResource(scene, "Flow1", GameManager.ResourceRarity.Tutorial);
             EnsureResource(scene, "Ancient tech fragment", GameManager.ResourceRarity.Rare);
             EnsureResource(scene, "AlienFloraSample", GameManager.ResourceRarity.Rare);
         }
