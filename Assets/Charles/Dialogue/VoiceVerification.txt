@@ -1,0 +1,2 @@
+PASS: 24 numbered voice clips imported and bound to 24 spoken entries. 5 silent monitor/stage entries retained. Agent 44 removed from subtitles. Runtime playback verified below.
+PASS in Play mode: all 24 matching clips started; silent entries stayed silent; completion/cancel stopped audio; Agent 44 absent.
