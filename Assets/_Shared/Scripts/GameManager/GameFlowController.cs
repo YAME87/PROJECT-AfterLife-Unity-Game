@@ -32,6 +32,8 @@ public sealed class GameFlowController : MonoBehaviour
 
     public static GameFlowController Instance { get; private set; }
 
+    public bool IsDialoguePlaying => dialogue != null && dialogue.IsPlaying;
+
     // Set by the start scene so the next gameplay scene continues the dialogue.
     private static string pendingStartDialogue;
 

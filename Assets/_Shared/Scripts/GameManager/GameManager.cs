@@ -120,6 +120,11 @@ public class GameManager : MonoBehaviour
         if (IsTutorialOxygenPaused)
             return;
 
+        // Nothing drains while a conversation is on screen, however it was started.
+        GameFlowController flow = GameFlowController.Instance;
+        if (flow != null && flow.IsDialoguePlaying)
+            return;
+
         float toxicityChange = (currentToxicityExposureRate > 0f
             ? currentToxicityExposureRate
             : -toxicityRecoveryRate) * Time.deltaTime;
