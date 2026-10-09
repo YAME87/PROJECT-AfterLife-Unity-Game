@@ -17,8 +17,9 @@ public class GameManager : MonoBehaviour
 
     [Header("Forest Tutorial")]
     [SerializeField, Min(0f)] private float tutorialStartingOxygen = 15f;
-    [SerializeField] private string tutorialFirstPlantName = "Flow1";
+    [SerializeField, Min(0f)] private float tutorialPlantOxygenReward = 30f;
     public bool IsTutorialOxygenPaused { get; private set; }
+    public bool HasTutorialPlantBeenScanned { get; private set; }
 
     [SerializeField] private FilterEffect filterEffect;
 
@@ -34,12 +35,15 @@ public class GameManager : MonoBehaviour
     public float commonOxygenReward = 30f;
     public float rareOxygenReward = 60f;
     public float epicOxygenReward = 90f;
+    private const float OxygenCanisterReward = 15f;
 
     public enum ResourceRarity
     {
         Common,
         Rare, 
-        Epic
+        Epic,
+        Tutorial,
+        OxygenCanister
     }
 
     //GameState
@@ -193,6 +197,13 @@ public class GameManager : MonoBehaviour
                 currentEpicResourceCount++;
                 oxygenReward = epicOxygenReward;
                 break;
+            case ResourceRarity.Tutorial:
+                HasTutorialPlantBeenScanned = true;
+                oxygenReward = tutorialPlantOxygenReward;
+                break;
+            case ResourceRarity.OxygenCanister:
+                oxygenReward = OxygenCanisterReward;
+                break;
             default:
                 Debug.LogWarning("Unknown resource rarity: " + rarity);
                 return;
@@ -205,15 +216,16 @@ public class GameManager : MonoBehaviour
                   " | Rare: " + currentRareResourceCount + "/" + requiredRareResourceAmount +
                   " | Epic: " + currentEpicResourceCount + "/" + requiredEpicResourceAmount);
 
-        CheckMissionProgress();
+        if (rarity == ResourceRarity.Common || rarity == ResourceRarity.Rare ||
+            rarity == ResourceRarity.Epic)
+            CheckMissionProgress();
     }
 
-    public bool CompleteTutorialScan(GameObject source)
+    public void LeaveTutorialZone()
     {
-        bool startsTimer = IsTutorialOxygenPaused && source != null &&
-                           source.name == tutorialFirstPlantName;
-        if (startsTimer) IsTutorialOxygenPaused = false;
-        return startsTimer;
+        if (!IsTutorialOxygenPaused) return;
+        IsTutorialOxygenPaused = false;
+        Debug.Log("Left the tutorial valley; oxygen consumption has started.", this);
     }
 
     //Hazadrous area
@@ -361,7 +373,7 @@ public class GameManager : MonoBehaviour
     {
         ClearSavedProgress();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene("scene_forest");
     }
 
     //Reset game
@@ -381,6 +393,7 @@ public class GameManager : MonoBehaviour
         currentRareResourceCount = 0;
         currentEpicResourceCount = 0;
         IsTutorialOxygenPaused = false;
+        HasTutorialPlantBeenScanned = false;
         currentState = GameState.Playing;
         timeScaleBeforePause = 1f;
     }
@@ -391,6 +404,7 @@ public class GameManager : MonoBehaviour
         normalOxygenConsumptionRate = Mathf.Max(0f, normalOxygenConsumptionRate);
         toxicityRecoveryRate = Mathf.Max(0f, toxicityRecoveryRate);
         tutorialStartingOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
+        tutorialPlantOxygenReward = Mathf.Max(0f, tutorialPlantOxygenReward);
 
         requiredCommonResourceAmount = Mathf.Max(0, requiredCommonResourceAmount);
         requiredRareResourceAmount = Mathf.Max(0, requiredRareResourceAmount);

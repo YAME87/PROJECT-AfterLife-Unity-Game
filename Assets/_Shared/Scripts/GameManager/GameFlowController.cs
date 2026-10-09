@@ -11,7 +11,6 @@ public sealed class GameFlowController : MonoBehaviour
     [SerializeField] private DialogueSystem dialogue;
     [SerializeField] private GameAudio gameAudio;
     [SerializeField] private bool playLandingOnStart;
-    [SerializeField] private bool advanceToDesertAfterForestSurvey;
     [SerializeField, Min(0.1f)] private float footstepInterval = 0.48f;
 
     private GameManager gameManager;
@@ -20,7 +19,6 @@ public sealed class GameFlowController : MonoBehaviour
     private float nextFootstepTime;
     private bool lastLowOxygen;
     private bool lastAudioPaused;
-    private bool levelAdvanceStarted;
 
     public static GameFlowController Instance { get; private set; }
 
@@ -73,18 +71,6 @@ public sealed class GameFlowController : MonoBehaviour
     private void Update()
     {
         if (gameManager == null) return;
-
-        // Milestone 1 route: the cave exit can replace this handoff once placed.
-        if (advanceToDesertAfterForestSurvey && !levelAdvanceStarted &&
-            !gameManager.IsTutorialOxygenPaused &&
-            gameManager.currentState == GameManager.GameState.Playing &&
-            gameManager.requiredRareResourceAmount > 0 &&
-            gameManager.currentRareResourceCount >= gameManager.requiredRareResourceAmount)
-        {
-            levelAdvanceStarted = true;
-            gameManager.LoadLevel("scene_desert");
-            return;
-        }
 
         if (gameAudio == null) return;
 

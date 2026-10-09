@@ -53,9 +53,14 @@ public sealed class GameResultUI : MonoBehaviour
 
     public void RestartGame()
     {
-        GameManager.ClearSavedProgress();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (GameManager.Instance != null)
+            GameManager.Instance.RestartGame();
+        else if (Application.CanStreamedLevelBeLoaded("scene_forest"))
+        {
+            GameManager.ClearSavedProgress();
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("scene_forest");
+        }
     }
 
     public void ShowEnding()

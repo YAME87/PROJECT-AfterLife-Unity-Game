@@ -54,9 +54,8 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
 
         collected = true;
         manager.CollectResource(rarity);
-        bool startedTutorialTimer = manager.CompleteTutorialScan(gameObject);
         CompleteScanVisual();
-        if (startedTutorialTimer) ShowTutorialPlantGlow();
+        if (rarity == GameManager.ResourceRarity.Tutorial) ShowTutorialPlantGlow();
 
         Debug.Log("Successfully scanned " + rarity + " resource: " + name, this);
     }

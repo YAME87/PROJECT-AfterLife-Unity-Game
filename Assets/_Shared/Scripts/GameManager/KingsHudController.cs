@@ -11,6 +11,7 @@ public sealed class KingsHudController : MonoBehaviour
     private GameManager.GameState? lastState;
     private bool lastHazardActive;
     private bool lastTutorialPaused;
+    private bool lastTutorialScanned;
 
     private void Awake()
     {
@@ -47,12 +48,14 @@ public sealed class KingsHudController : MonoBehaviour
 
         bool hazardActive = gameManager.currentToxicityExposureRate > 0f;
         if (lastState != gameManager.currentState || lastHazardActive != hazardActive ||
-            lastTutorialPaused != gameManager.IsTutorialOxygenPaused)
+            lastTutorialPaused != gameManager.IsTutorialOxygenPaused ||
+            lastTutorialScanned != gameManager.HasTutorialPlantBeenScanned)
         {
             RefreshInformation(gameManager.currentState);
             lastState = gameManager.currentState;
             lastHazardActive = hazardActive;
             lastTutorialPaused = gameManager.IsTutorialOxygenPaused;
+            lastTutorialScanned = gameManager.HasTutorialPlantBeenScanned;
         }
     }
 
@@ -72,7 +75,9 @@ public sealed class KingsHudController : MonoBehaviour
         {
             case GameManager.GameState.Playing:
                 if (GameManager.Instance != null && GameManager.Instance.IsTutorialOxygenPaused)
-                    hud.SetInformation("TUTORIAL", "Scan the first plant to start your oxygen timer");
+                    hud.SetInformation("TUTORIAL", GameManager.Instance.HasTutorialPlantBeenScanned
+                        ? "Oxygen restored. The timer starts when you leave the valley"
+                        : "The valley is safe. Scan the first plant for oxygen; the timer starts when you leave");
                 else if (GameManager.Instance != null && GameManager.Instance.currentToxicityExposureRate > 0f)
                     hud.SetInformation("TOXIC REGION", "Toxicity is rising; leave the fog");
                 else
