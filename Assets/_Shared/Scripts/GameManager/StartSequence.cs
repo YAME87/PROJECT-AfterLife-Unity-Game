@@ -1,5 +1,5 @@
 using System.Collections;
-using TMPro;
+using Charles.Dialogue;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,13 +9,12 @@ public sealed class StartSequence : MonoBehaviour
     [SerializeField] private CanvasGroup menuGroup;
     [SerializeField] private CanvasGroup fadeOverlay;
     [SerializeField] private Light redLight;
+    [SerializeField] private Light greenLight;
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private TMP_Text dialogueText;
+    [SerializeField] private DialogueSystem dialogue;
 
     [Header("Dialogue")]
-    [SerializeField] private string[] dialogueLines;
-    [SerializeField] private float lineDuration = 2.5f;
-    [SerializeField] private float charsPerSecond = 40f;
+    [SerializeField] private string dialogueId = "landing";
     [SerializeField] private float pauseBeforeDialogue = 0.5f;
 
     [Header("Timing")]
@@ -26,9 +25,15 @@ public sealed class StartSequence : MonoBehaviour
     [SerializeField] private Vector2 flickerMultiplier = new Vector2(0.1f, 1.2f);
     [SerializeField] private Vector2 flickerInterval = new Vector2(0.04f, 0.15f);
 
+    [Header("Red/Green Alarm (from landing.crash)")]
+    [SerializeField] private float alarmInterval = 0.25f;
+    [SerializeField] private float alarmOffIntensity = 0.05f;
+
     [Header("Camera Shake")]
     [SerializeField] private float shakeStart = 0.01f;
     [SerializeField] private float shakeEnd = 0.05f;
+    [SerializeField] private float crashShakeMultiplier = 4f;
+    [SerializeField] private float crashShakeTime = 1.2f;
 
     [Header("Scene")]
     [SerializeField] private string nextScene = "scene_forest";
@@ -36,6 +41,9 @@ public sealed class StartSequence : MonoBehaviour
     private bool playing;
     private float elapsed;
     private float totalDuration;
+    private float crashUntil;
+    private bool dialogueDone;
+    private bool alarmActive;
 
     // Hook this up to the GAMESTART button's OnClick.
     public void Play()
@@ -63,16 +71,8 @@ public sealed class StartSequence : MonoBehaviour
             menuGroup.blocksRaycasts = false;
         }
 
-        if (dialogueText != null)
-        {
-            dialogueText.text = "";
-        }
-
-        totalDuration = menuFadeTime + pauseBeforeDialogue + blackFadeTime;
-        if (dialogueLines != null)
-        {
-            totalDuration += dialogueLines.Length * lineDuration;
-        }
+        // Dialogue length is player-paced, so the shake ramps over a fixed estimate.
+        totalDuration = menuFadeTime + pauseBeforeDialogue + 20f + blackFadeTime;
 
         StartCoroutine(Timer());
         if (redLight != null)
@@ -91,14 +91,24 @@ public sealed class StartSequence : MonoBehaviour
 
         yield return new WaitForSeconds(pauseBeforeDialogue);
 
-        if (dialogueText != null && dialogueLines != null)
+        if (dialogue != null)
         {
-            foreach (string line in dialogueLines)
+            dialogue.completed.AddListener(OnDialogueEnded);
+            dialogue.cancelled.AddListener(OnDialogueEnded);
+            dialogue.cueRequested.AddListener(OnDialogueCue);
+
+            if (dialogue.Play(dialogueId))
             {
-                yield return TypeLine(line);
-                yield return new WaitForSeconds(lineDuration);
+                yield return new WaitUntil(() => dialogueDone);
             }
-            dialogueText.text = "";
+            else
+            {
+                Debug.LogWarning("Could not play dialogue: " + dialogueId, this);
+            }
+
+            dialogue.completed.RemoveListener(OnDialogueEnded);
+            dialogue.cancelled.RemoveListener(OnDialogueEnded);
+            dialogue.cueRequested.RemoveListener(OnDialogueCue);
         }
 
         if (fadeOverlay != null)
@@ -118,22 +128,22 @@ public sealed class StartSequence : MonoBehaviour
         }
     }
 
-    private IEnumerator TypeLine(string line)
+    private void OnDialogueEnded(string id)
     {
-        float typeTime = charsPerSecond > 0f ? line.Length / charsPerSecond : 0f;
-        if (typeTime <= 0f)
-        {
-            dialogueText.text = line;
-            yield break;
-        }
+        dialogueDone = true;
+    }
 
-        for (float t = 0f; t < typeTime; t += Time.deltaTime)
+    private void OnDialogueCue(string cue)
+    {
+        if (cue == "landing.crash")
         {
-            int count = Mathf.Clamp(Mathf.FloorToInt(t / typeTime * line.Length), 0, line.Length);
-            dialogueText.text = line.Substring(0, count);
-            yield return null;
+            crashUntil = Time.time + crashShakeTime;
+            if (!alarmActive && redLight != null && greenLight != null)
+            {
+                alarmActive = true;
+                StartCoroutine(AlarmLights());
+            }
         }
-        dialogueText.text = line;
     }
 
     private static IEnumerator Fade(CanvasGroup group, float from, float to, float time)
@@ -157,8 +167,25 @@ public sealed class StartSequence : MonoBehaviour
         float baseIntensity = redLight.intensity;
         while (true)
         {
-            redLight.intensity = baseIntensity * Random.Range(flickerMultiplier.x, flickerMultiplier.y);
+            if (!alarmActive)
+            {
+                redLight.intensity = baseIntensity * Random.Range(flickerMultiplier.x, flickerMultiplier.y);
+            }
             yield return new WaitForSeconds(Random.Range(flickerInterval.x, flickerInterval.y));
+        }
+    }
+
+    private IEnumerator AlarmLights()
+    {
+        float redOn = redLight.intensity;
+        float greenOn = greenLight.intensity;
+        bool redTurn = true;
+        while (true)
+        {
+            redLight.intensity = redTurn ? redOn : alarmOffIntensity;
+            greenLight.intensity = redTurn ? alarmOffIntensity : greenOn;
+            redTurn = !redTurn;
+            yield return new WaitForSeconds(alarmInterval);
         }
     }
 
@@ -169,6 +196,10 @@ public sealed class StartSequence : MonoBehaviour
         {
             float progress = totalDuration > 0f ? Mathf.Clamp01(elapsed / totalDuration) : 1f;
             float strength = Mathf.Lerp(shakeStart, shakeEnd, progress);
+            if (Time.time < crashUntil)
+            {
+                strength *= crashShakeMultiplier;
+            }
             cameraTransform.localPosition = origin + Random.insideUnitSphere * strength;
             yield return null;
         }

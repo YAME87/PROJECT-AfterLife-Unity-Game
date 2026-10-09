@@ -3262,18 +3262,21 @@ MonoBehaviour:
   menuGroup: {fileID: 556487718}
   fadeOverlay: {fileID: 915313846}
   redLight: {fileID: 809998145}
+  greenLight: {fileID: 492061294}
   cameraTransform: {fileID: 261924351}
-  dialogueText: {fileID: 0}
-  dialogueLines: []
-  lineDuration: 2.5
-  charsPerSecond: 40
+  dialogue: {fileID: 2200000002}
+  dialogueId: landing
   pauseBeforeDialogue: 0.5
   menuFadeTime: 1
   blackFadeTime: 1.5
   flickerMultiplier: {x: 0.1, y: 1.2}
   flickerInterval: {x: 0.04, y: 0.15}
+  alarmInterval: 0.25
+  alarmOffIntensity: 0.05
   shakeStart: 0.01
   shakeEnd: 0.05
+  crashShakeMultiplier: 4
+  crashShakeTime: 1.2
   nextScene: scene_forest
 --- !u!4 &1896437266
 Transform:
@@ -3290,10 +3293,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2200000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3195929981389590284, guid: 6e2fbff48c90c4bf0b37cf8c0ccbfa79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 150
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6e2fbff48c90c4bf0b37cf8c0ccbfa79, type: 3}
+--- !u!114 &2200000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4231353069776112063, guid: 6e2fbff48c90c4bf0b37cf8c0ccbfa79, type: 3}
+  m_PrefabInstance: {fileID: 2200000001}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38c75af41cf5443ab4982e6f2420cdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Charles.Dialogue.DialogueSystem
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2200000001}
   - {fileID: 261924351}
   - {fileID: 1130692789}
   - {fileID: 556487717}
