@@ -17,6 +17,7 @@ namespace Afterlife.Player
         [Header("Interaction Settings")]
         [SerializeField, Min(0.1f)] private float interactionDistance = 3f;
         [SerializeField] private LayerMask interactionLayers = ~0;
+        [SerializeField] private LayerMask scanLayers = ~0;
         [SerializeField] private QueryTriggerInteraction triggerInteraction =
             QueryTriggerInteraction.Collide;
 
@@ -101,7 +102,7 @@ namespace Afterlife.Player
         {
             target = null;
 
-            if (!TryGetHitCollider(out Collider hitCollider))
+            if (!TryGetHitCollider(interactionLayers, out Collider hitCollider))
             {
                 return false;
             }
@@ -114,7 +115,7 @@ namespace Afterlife.Player
         {
             target = null;
 
-            if (!TryGetHitCollider(out Collider hitCollider))
+            if (!TryGetHitCollider(scanLayers, out Collider hitCollider))
             {
                 return false;
             }
@@ -123,7 +124,7 @@ namespace Afterlife.Player
             return target != null;
         }
 
-        private bool TryGetHitCollider(out Collider hitCollider)
+        private bool TryGetHitCollider(LayerMask layers, out Collider hitCollider)
         {
             hitCollider = null;
 
@@ -138,7 +139,7 @@ namespace Afterlife.Player
                     ray,
                     out RaycastHit hit,
                     interactionDistance,
-                    interactionLayers,
+                    layers,
                     triggerInteraction))
             {
                 return false;
