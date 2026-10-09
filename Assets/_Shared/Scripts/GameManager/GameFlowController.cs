@@ -24,6 +24,14 @@ public sealed class GameFlowController : MonoBehaviour
 
     public static GameFlowController Instance { get; private set; }
 
+    // Set by the start scene so the next gameplay scene continues the dialogue.
+    private static string pendingStartDialogue;
+
+    public static void QueueStartDialogue(string id)
+    {
+        pendingStartDialogue = id;
+    }
+
     private void Awake()
     {
         Instance = this;
@@ -53,6 +61,13 @@ public sealed class GameFlowController : MonoBehaviour
 
         if (gameAudio != null) gameAudio.SetWind(true);
         if (playLandingOnStart) PlayDialogue("landing");
+
+        if (!string.IsNullOrEmpty(pendingStartDialogue))
+        {
+            string id = pendingStartDialogue;
+            pendingStartDialogue = null;
+            PlayDialogue(id);
+        }
     }
 
     private void Update()
