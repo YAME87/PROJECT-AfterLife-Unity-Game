@@ -1719,6 +1719,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4473394302387333853, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 4574627337124383509, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_Name
       value: SettingsPanel
@@ -3448,6 +3452,9 @@ MonoBehaviour:
   blackFadeTime: 1.5
   flickerMultiplier: {x: 0.1, y: 1.2}
   flickerInterval: {x: 0.04, y: 0.15}
+  crashSound: {fileID: 8300000, guid: b2e0abe11c50b42dfbf742cafe42ce3b, type: 3}
+  crashVolume: 1
+  arrivalDialogueId: landing_arrival
   alarmInterval: 0.25
   alarmOffIntensity: 0.05
   shakeStart: 0.01
@@ -3480,7 +3487,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2328649107862059516, guid: 6e2fbff48c90c4bf0b37cf8c0ccbfa79, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3195929981389590284, guid: 6e2fbff48c90c4bf0b37cf8c0ccbfa79, type: 3}
       propertyPath: m_SortingOrder
