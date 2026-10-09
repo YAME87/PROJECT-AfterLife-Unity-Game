@@ -637,7 +637,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   displayRect: {fileID: 153018028224698570}
-  distortion: 0.03
+  distortion: 0
 --- !u!1 &1951866001898299377
 GameObject:
   m_ObjectHideFlags: 0

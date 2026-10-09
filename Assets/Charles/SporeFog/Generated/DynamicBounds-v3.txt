@@ -1,0 +1,1 @@
+Fixed spatial bounds with animated particles inside; shader clips complete billboards.

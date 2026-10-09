@@ -51,6 +51,11 @@ namespace Afterlife.Player
 
         private void Update()
         {
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             Keyboard keyboard = Keyboard.current;
 
             bool scanPressed = keyboard != null && keyboard.qKey.wasPressedThisFrame;

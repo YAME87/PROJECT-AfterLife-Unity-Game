@@ -104,7 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b44d0554bc2914d6bb6e8a9ae4d0566f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HazardousArea
-  oxygenConsumptionMultiplier: 3
+  oxygenConsumptionMultiplier: 1
+  toxicityPerSecond: 3
 --- !u!136 &7259375739336313279
 CapsuleCollider:
   m_ObjectHideFlags: 0
