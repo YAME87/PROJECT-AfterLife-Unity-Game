@@ -20,9 +20,13 @@ GameObject:
   - component: {fileID: 5089567836525461796}
   - component: {fileID: 6213649761722080150}
   - component: {fileID: 160848549671336568}
+  - component: {fileID: 9110000000000000001}
+  - component: {fileID: 9110000000000000002}
+  - component: {fileID: 9110000000000000003}
+  - component: {fileID: 9110000000000000005}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -61,7 +65,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1706513816059079069}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -198,8 +202,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.FirstPersonInteraction
   playerCamera: {fileID: 3179898739118403062}
   scanViewToggle: {fileID: 0}
-  interactionDistance: 30
+  interactionDistance: 3
   interactionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967167
+  scanDistance: 30
+  scanLayers:
     serializedVersion: 2
     m_Bits: 64
   triggerInteraction: 2
@@ -269,6 +277,71 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerOxygenConsumption
   runningMultiplier: 2
+--- !u!114 &9110000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706513816059079069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc99f870077b2685d9d10d6b75456cc3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerControlState
+  controlsEnabled: 1
+--- !u!114 &9110000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706513816059079069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abe62268d3ced5378ab399e362ca9a9b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerInputBindings
+--- !u!114 &9110000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706513816059079069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80662c511f18b0d8ff956c71550104d9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerHeadBob
+  cameraPivot: {fileID: 2141281602909131742}
+  movement: {fileID: 821809849243312706}
+  controlState: {fileID: 9110000000000000001}
+  walkFrequency: 1.7
+  walkVerticalAmplitude: 0.025
+  walkHorizontalAmplitude: 0.012
+  runFrequency: 2.35
+  runVerticalAmplitude: 0.04
+  runHorizontalAmplitude: 0.02
+  headBobEnabled: 1
+  intensity: 1
+  returnSpeed: 12
+--- !u!114 &9110000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706513816059079069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05913547b543e2d59037049bd97f46ba, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.PlayerSettingsAdapter
+  firstPersonLook: {fileID: 477327395686221478}
+  scanViewToggle: {fileID: 2819431815748801976}
+  inputBindings: {fileID: 9110000000000000002}
+  headBob: {fileID: 9110000000000000003}
 --- !u!1 &8300349466119486271
 GameObject:
   m_ObjectHideFlags: 0

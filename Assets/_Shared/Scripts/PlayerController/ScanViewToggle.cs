@@ -14,6 +14,8 @@ namespace Afterlife.Player
         [Header("References")]
         [SerializeField] private Camera playerCamera;
         [SerializeField] private GameObject scanViewEffects;
+        [SerializeField] private PlayerControlState controlState;
+        [SerializeField] private PlayerInputBindings inputBindings;
 
         [Header("View Settings")]
         [SerializeField, Range(20f, 120f)] private float normalFieldOfView = 60f;
@@ -22,6 +24,9 @@ namespace Afterlife.Player
         [SerializeField] private bool startInScanView;
 
         public bool IsScanViewActive { get; private set; }
+        public float NormalFieldOfView => normalFieldOfView;
+        public float ScanFieldOfView => scanFieldOfView;
+        public float TransitionDuration => transitionDuration;
 
         public event Action<bool> ScanViewChanged;
 
@@ -46,27 +51,42 @@ namespace Afterlife.Player
                 return;
             }
 
+            if (controlState == null)
+            {
+                controlState = GetComponent<PlayerControlState>();
+            }
+
+            if (inputBindings == null)
+            {
+                inputBindings = GetComponent<PlayerInputBindings>();
+            }
+
             ApplyInitialState();
         }
 
         private void Update()
         {
-            if (Time.timeScale == 0f)
+            bool scanPressed = false;
+
+            if (CanProcessGameplayInput())
             {
-                return;
-            }
+                Keyboard keyboard = Keyboard.current;
+                Key scanKey = inputBindings != null
+                    ? inputBindings.GetBinding(PlayerInputAction.ScanView)
+                    : Key.Q;
 
-            Keyboard keyboard = Keyboard.current;
-
-            bool scanPressed = keyboard != null && keyboard.qKey.wasPressedThisFrame;
+                scanPressed = keyboard != null &&
+                              scanKey != Key.None &&
+                              keyboard[scanKey].wasPressedThisFrame;
 #if ENABLE_LEGACY_INPUT_MANAGER
-            if (keyboard == null)
-                scanPressed = Input.GetKeyDown(KeyCode.Q);
+                if (keyboard == null)
+                    scanPressed = Input.GetKeyDown(KeyCode.Q);
 #endif
+            }
 
             if (scanPressed)
             {
-                SetScanView(!IsScanViewActive);
+                ToggleScanView();
             }
 
             UpdateFieldOfViewTransition();
@@ -78,6 +98,36 @@ namespace Afterlife.Player
         public void SetScanView(bool isActive)
         {
             SetScanView(isActive, true);
+        }
+
+        public void ToggleScanView()
+        {
+            SetScanView(!IsScanViewActive);
+        }
+
+        public void SetNormalFieldOfView(float value)
+        {
+            normalFieldOfView = Mathf.Clamp(value, 20f, 120f);
+
+            if (!IsScanViewActive && playerCamera != null)
+            {
+                SetFieldOfViewImmediately(normalFieldOfView);
+            }
+        }
+
+        public void SetScanFieldOfView(float value)
+        {
+            scanFieldOfView = Mathf.Clamp(value, 20f, 120f);
+
+            if (IsScanViewActive && playerCamera != null)
+            {
+                SetFieldOfViewImmediately(scanFieldOfView);
+            }
+        }
+
+        public void SetTransitionDuration(float value)
+        {
+            transitionDuration = Mathf.Clamp(value, 0.05f, 1.5f);
         }
 
         private void SetScanView(bool isActive, bool notifyListeners)
@@ -120,6 +170,28 @@ namespace Afterlife.Player
             {
                 scanViewEffects.SetActive(IsScanViewActive);
             }
+        }
+
+        private void SetFieldOfViewImmediately(float value)
+        {
+            transitionStartFieldOfView = value;
+            transitionTargetFieldOfView = value;
+            transitionElapsedTime = transitionDuration;
+            isTransitioning = false;
+            playerCamera.fieldOfView = value;
+        }
+
+        private bool CanProcessGameplayInput()
+        {
+            if (controlState != null)
+            {
+                return controlState.CanProcessGameplayInput;
+            }
+
+            return Time.timeScale > 0f &&
+                   (global::GameManager.Instance == null ||
+                    global::GameManager.Instance.currentState ==
+                    global::GameManager.GameState.Playing);
         }
 
         private void UpdateFieldOfViewTransition()
