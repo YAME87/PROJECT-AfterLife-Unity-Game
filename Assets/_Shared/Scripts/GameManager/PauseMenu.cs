@@ -8,6 +8,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject controlsPanel;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameSettingsController gameSettings;
     [SerializeField] private string mainMenuSceneName;
 
     [Header("Gameplay UI Hidden In Settings")]
@@ -33,6 +34,8 @@ public class PauseMenu : MonoBehaviour
 
     private void Start()
     {
+        if (gameSettings != null)
+            gameSettings.Closed += BackToPauseMenu;
         FindGameplayPresentationIfNeeded();
         SetPausedPresentation(false);
     }
@@ -63,7 +66,11 @@ public class PauseMenu : MonoBehaviour
                 break;
 
             case GameManager.GameState.Paused:
-                if (IsSubPanelOpen())
+                if (gameSettings != null && gameSettings.IsOpen)
+                {
+                    gameSettings.Cancel();
+                }
+                else if (IsSubPanelOpen())
                 {
                     BackToPauseMenu();
                 }
@@ -96,6 +103,16 @@ public class PauseMenu : MonoBehaviour
         if (!IsGamePaused())
             return;
 
+        if (gameSettings != null)
+        {
+            SetPausePanelActive(false);
+            SetPanelActive(controlsPanel, false);
+            SetPanelActive(settingsPanel, false);
+            HideGameplayPresentationForSettings();
+            gameSettings.Open();
+            return;
+        }
+
         if (settingsPanel == null)
         {
             Debug.LogWarning("No Settings Panel has been assigned.", this);
@@ -106,6 +123,12 @@ public class PauseMenu : MonoBehaviour
         SetPanelActive(controlsPanel, false);
         SetPanelActive(settingsPanel, true);
         HideGameplayPresentationForSettings();
+    }
+
+    private void OnDestroy()
+    {
+        if (gameSettings != null)
+            gameSettings.Closed -= BackToPauseMenu;
     }
 
     public void BackToPauseMenu()
@@ -161,6 +184,7 @@ public class PauseMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 1f;
+        GameManager.ClearSavedProgress();
         SceneManager.LoadScene(mainMenuSceneName);
     }
 

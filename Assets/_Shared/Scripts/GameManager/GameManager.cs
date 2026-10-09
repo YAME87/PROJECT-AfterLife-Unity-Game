@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +11,14 @@ public class GameManager : MonoBehaviour
     public float currentOxygen;
     public float normalOxygenConsumptionRate = 1f;
     public float currentOxygenConsumptionRate;
+    public float currentToxicity;
+    public float toxicityRecoveryRate = 2f;
+    public float currentToxicityExposureRate;
+
+    [Header("Forest Tutorial")]
+    [SerializeField, Min(0f)] private float tutorialStartingOxygen = 15f;
+    [SerializeField] private string tutorialFirstPlantName = "Flow1";
+    public bool IsTutorialOxygenPaused { get; private set; }
 
     [SerializeField] private FilterEffect filterEffect;
 
@@ -39,12 +48,26 @@ public class GameManager : MonoBehaviour
         Playing,
         Paused,
         MissionComplete,
-        Failed
+        Failed,
+        Dialogue,
+        Ending
     }
 
     public GameState currentState;
+    public event Action MissionSurveyCompleted;
 
     private float timeScaleBeforePause = 1f;
+    private bool deathEffectRequested;
+    private static MissionProgress? pendingProgress;
+
+    private struct MissionProgress
+    {
+        public float oxygen;
+        public float toxicity;
+        public int common;
+        public int rare;
+        public int epic;
+    }
 
     private void Awake()
     {
@@ -63,12 +86,41 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         InitialiseGameState();
+        if (filterEffect == null)
+        {
+            filterEffect = FindFirstObjectByType<FilterEffect>();
+        }
+
+        if (pendingProgress.HasValue)
+        {
+            MissionProgress progress = pendingProgress.Value;
+            pendingProgress = null;
+            currentOxygen = Mathf.Clamp(progress.oxygen, 0f, maxOxygen);
+            currentToxicity = Mathf.Clamp(progress.toxicity, 0f, maxOxygen - currentOxygen);
+            currentCommonResourceCount = progress.common;
+            currentRareResourceCount = progress.rare;
+            currentEpicResourceCount = progress.epic;
+        }
+        else if (SceneManager.GetActiveScene().name == "scene_forest")
+        {
+            currentOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
+            IsTutorialOxygenPaused = true;
+        }
     }
 
     private void Update()
     {
         if (currentState != GameState.Playing)
             return;
+
+        if (IsTutorialOxygenPaused)
+            return;
+
+        float toxicityChange = (currentToxicityExposureRate > 0f
+            ? currentToxicityExposureRate
+            : -toxicityRecoveryRate) * Time.deltaTime;
+        currentToxicity = Mathf.Clamp(currentToxicity + toxicityChange, 0f, maxOxygen);
+        currentOxygen = Mathf.Min(currentOxygen, maxOxygen - currentToxicity);
 
         currentOxygen = Mathf.Max(
             0f,
@@ -86,7 +138,7 @@ public class GameManager : MonoBehaviour
         if (filterEffect == null)
             return;
 
-        filterEffect.SetDead(currentOxygen <= 0f);
+        filterEffect.SetDead(deathEffectRequested || currentState == GameState.MissionComplete || currentOxygen <= 0f);
 
         filterEffect.SetState(
             currentOxygen < 10f ? FilterEffect.EffectState.Critical :
@@ -100,7 +152,19 @@ public class GameManager : MonoBehaviour
         if (currentState != GameState.Playing)
             return;
 
-        currentOxygen = Mathf.Clamp(currentOxygen + amount, 0f, maxOxygen);
+        if (amount > 0f)
+        {
+            // The first part fills empty space. Any overlap clears toxicity but
+            // leaves that part of the bar empty, as described in the GDD.
+            float freeSpace = Mathf.Max(0f, maxOxygen - currentOxygen - currentToxicity);
+            float restoredOxygen = Mathf.Min(amount, freeSpace);
+            currentOxygen += restoredOxygen;
+            currentToxicity = Mathf.Max(0f, currentToxicity - (amount - restoredOxygen));
+        }
+        else
+        {
+            currentOxygen = Mathf.Max(0f, currentOxygen + amount);
+        }
 
         if (currentOxygen <= 0f)
         {
@@ -144,6 +208,14 @@ public class GameManager : MonoBehaviour
         CheckMissionProgress();
     }
 
+    public bool CompleteTutorialScan(GameObject source)
+    {
+        bool startsTimer = IsTutorialOxygenPaused && source != null &&
+                           source.name == tutorialFirstPlantName;
+        if (startsTimer) IsTutorialOxygenPaused = false;
+        return startsTimer;
+    }
+
     //Hazadrous area
     public void SetOxygenConsumptionRate(float rate)
     {
@@ -157,6 +229,36 @@ public class GameManager : MonoBehaviour
     public void ResetOxygenConsumptionRate()
     {
         SetOxygenConsumptionRate(normalOxygenConsumptionRate);
+    }
+
+    public void SetToxicityExposureRate(float rate)
+    {
+        currentToxicityExposureRate = Mathf.Max(0f, rate);
+    }
+
+    public void LoadLevel(string sceneName)
+    {
+        if (currentState != GameState.Playing ||
+            !Application.CanStreamedLevelBeLoaded(sceneName))
+        {
+            Debug.LogWarning("Cannot load gameplay scene: " + sceneName, this);
+            return;
+        }
+
+        pendingProgress = new MissionProgress
+        {
+            oxygen = currentOxygen,
+            toxicity = currentToxicity,
+            common = currentCommonResourceCount,
+            rare = currentRareResourceCount,
+            epic = currentEpicResourceCount
+        };
+        SceneManager.LoadScene(sceneName);
+    }
+
+    public static void ClearSavedProgress()
+    {
+        pendingProgress = null;
     }
 
     //Mission Progress Check
@@ -177,9 +279,49 @@ public class GameManager : MonoBehaviour
         if (currentState != GameState.Playing)
             return;
 
-        currentState = GameState.MissionComplete;
+        currentState = GameState.Ending;
+        Time.timeScale = 0f;
+        if (MissionSurveyCompleted != null)
+        {
+            MissionSurveyCompleted.Invoke();
+        }
+        else
+        {
+            CompleteEnding();
+        }
+    }
 
+    public void CompleteEnding()
+    {
+        if (currentState != GameState.Ending)
+            return;
+
+        currentState = GameState.MissionComplete;
         Debug.Log("Mission Complete!");
+    }
+
+    public void ShowDeathEffect()
+    {
+        deathEffectRequested = true;
+    }
+
+    public bool BeginDialogue()
+    {
+        if (currentState != GameState.Playing)
+            return false;
+
+        currentState = GameState.Dialogue;
+        Time.timeScale = 0f;
+        return true;
+    }
+
+    public void EndDialogue()
+    {
+        if (currentState != GameState.Dialogue)
+            return;
+
+        Time.timeScale = 1f;
+        currentState = GameState.Playing;
     }
 
     private void FailMission()
@@ -217,6 +359,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        ClearSavedProgress();
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -224,19 +367,20 @@ public class GameManager : MonoBehaviour
     //Reset game
     public void ResetGame()
     {
-        Time.timeScale = 1f;
-        InitialiseGameState();
-
-        Debug.Log("GAME RESET");
+        RestartGame();
     }
 
     private void InitialiseGameState()
     {
         currentOxygen = Mathf.Max(0f, maxOxygen);
+        currentToxicity = 0f;
+        currentToxicityExposureRate = 0f;
+        deathEffectRequested = false;
         currentOxygenConsumptionRate = Mathf.Max(0f, normalOxygenConsumptionRate);
         currentCommonResourceCount = 0;
         currentRareResourceCount = 0;
         currentEpicResourceCount = 0;
+        IsTutorialOxygenPaused = false;
         currentState = GameState.Playing;
         timeScaleBeforePause = 1f;
     }
@@ -245,6 +389,8 @@ public class GameManager : MonoBehaviour
     {
         maxOxygen = Mathf.Max(0f, maxOxygen);
         normalOxygenConsumptionRate = Mathf.Max(0f, normalOxygenConsumptionRate);
+        toxicityRecoveryRate = Mathf.Max(0f, toxicityRecoveryRate);
+        tutorialStartingOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
 
         requiredCommonResourceAmount = Mathf.Max(0, requiredCommonResourceAmount);
         requiredRareResourceAmount = Mathf.Max(0, requiredRareResourceAmount);

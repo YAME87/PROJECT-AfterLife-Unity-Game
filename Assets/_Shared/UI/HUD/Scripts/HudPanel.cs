@@ -20,6 +20,7 @@ namespace Kings.UI
 
         [Header("HUD Data")]
         [SerializeField, Range(0f, 1f)] private float progress = 0.72f;
+        [SerializeField, Range(0f, 1f)] private float toxicityProgress;
         [SerializeField, Min(0f)] private float remainingSeconds = 600f;
         [SerializeField] private bool countDown = true;
         [SerializeField] private string information = "INFORMATION";
@@ -38,6 +39,7 @@ namespace Kings.UI
         [SerializeField] private Color textColor = new Color(0.91f, 0.98f, 1f, 1f);
         [SerializeField] private Color trackColor = new Color(0.76f, 0.96f, 0.98f, 0.9f);
         [SerializeField] private Color progressColor = new Color(0.18f, 0.93f, 0.55f, 1f);
+        [SerializeField] private Color toxicityColor = new Color(0.83f, 0.25f, 0.41f, 1f);
         [SerializeField] private Color completedColor = new Color(0.18f, 0.93f, 0.55f, 1f);
 
         [Header("Progress Bar")]
@@ -51,6 +53,8 @@ namespace Kings.UI
 
         private RectTransform progressFill;
         private Image progressGraphic;
+        private RectTransform toxicityFill;
+        private Image toxicityGraphic;
         private TextMeshProUGUI timerText;
         private TextMeshProUGUI informationText;
         private RectTransform checklistContent;
@@ -108,6 +112,12 @@ namespace Kings.UI
         public void SetProgress(float value)
         {
             progress = Mathf.Clamp01(value);
+            RefreshProgress();
+        }
+
+        public void SetToxicityProgress(float value)
+        {
+            toxicityProgress = Mathf.Clamp01(value);
             RefreshProgress();
         }
 
@@ -174,6 +184,12 @@ namespace Kings.UI
             progressFill.offsetMax = Vector2.zero;
             progressGraphic = progressFill.gameObject.AddComponent<Image>();
             ConfigureImage(progressGraphic, progressColor, progressCornerRadius);
+
+            toxicityFill = CreateRect("Toxicity Fill", track, new Vector2(1f - toxicityProgress, 0f), Vector2.one, Vector2.zero, Vector2.zero);
+            toxicityFill.offsetMin = Vector2.zero;
+            toxicityFill.offsetMax = Vector2.zero;
+            toxicityGraphic = toxicityFill.gameObject.AddComponent<Image>();
+            ConfigureImage(toxicityGraphic, toxicityColor, progressCornerRadius);
         }
 
         private void BuildChecklist()
@@ -219,6 +235,7 @@ namespace Kings.UI
                 SetRect(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(42f, 0f), Vector2.zero);
                 label.color = item.completed ? new Color(textColor.r, textColor.g, textColor.b, 0.62f) : textColor;
             }
+
         }
 
         private void CreateCheckmark(RectTransform parent)
@@ -278,6 +295,12 @@ namespace Kings.UI
 
             progressFill.anchorMax = new Vector2(Mathf.Max(0.018f, progress), 1f);
             progressGraphic.color = progressColor;
+            if (toxicityFill != null && toxicityGraphic != null)
+            {
+                toxicityFill.anchorMin = new Vector2(1f - toxicityProgress, 0f);
+                toxicityGraphic.color = toxicityColor;
+                toxicityGraphic.enabled = toxicityProgress > 0.001f;
+            }
         }
 
         private void RefreshTimer()

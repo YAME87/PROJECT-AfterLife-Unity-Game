@@ -59,6 +59,8 @@ public sealed class StartSequence : MonoBehaviour
             return;
         }
 
+        GameManager.ClearSavedProgress();
+        Time.timeScale = 1f;
         playing = true;
         StartCoroutine(Run());
     }

@@ -9,6 +9,8 @@ public sealed class KingsHudController : MonoBehaviour
     private int lastRareCount = -1;
     private int lastEpicCount = -1;
     private GameManager.GameState? lastState;
+    private bool lastHazardActive;
+    private bool lastTutorialPaused;
 
     private void Awake()
     {
@@ -28,6 +30,9 @@ public sealed class KingsHudController : MonoBehaviour
             : 0f;
 
         hud.SetProgress(oxygenProgress);
+        hud.SetToxicityProgress(gameManager.maxOxygen > 0f
+            ? gameManager.currentToxicity / gameManager.maxOxygen
+            : 0f);
         hud.SetRemainingSeconds(gameManager.currentOxygen);
 
         if (lastCommonCount != gameManager.currentCommonResourceCount ||
@@ -40,10 +45,14 @@ public sealed class KingsHudController : MonoBehaviour
             lastEpicCount = gameManager.currentEpicResourceCount;
         }
 
-        if (lastState != gameManager.currentState)
+        bool hazardActive = gameManager.currentToxicityExposureRate > 0f;
+        if (lastState != gameManager.currentState || lastHazardActive != hazardActive ||
+            lastTutorialPaused != gameManager.IsTutorialOxygenPaused)
         {
             RefreshInformation(gameManager.currentState);
             lastState = gameManager.currentState;
+            lastHazardActive = hazardActive;
+            lastTutorialPaused = gameManager.IsTutorialOxygenPaused;
         }
     }
 
@@ -62,7 +71,12 @@ public sealed class KingsHudController : MonoBehaviour
         switch (state)
         {
             case GameManager.GameState.Playing:
-                hud.SetInformation("INFORMATION", "Find and scan the six resource samples");
+                if (GameManager.Instance != null && GameManager.Instance.IsTutorialOxygenPaused)
+                    hud.SetInformation("TUTORIAL", "Scan the first plant to start your oxygen timer");
+                else if (GameManager.Instance != null && GameManager.Instance.currentToxicityExposureRate > 0f)
+                    hud.SetInformation("TOXIC REGION", "Toxicity is rising; leave the fog");
+                else
+                    hud.SetInformation("INFORMATION", "Scan any two Common, two Rare and two Epic samples");
                 break;
             case GameManager.GameState.Paused:
                 hud.SetInformation("MISSION PAUSED", "Resume when ready");
