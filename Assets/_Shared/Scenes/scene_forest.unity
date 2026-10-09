@@ -3692,7 +3692,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1397435263}
   gameAudio: {fileID: 1114540055}
   dialogue: {fileID: 589574784}
-  musicSources: []
+  musicSources:
+  - {fileID: 1428221531}
 --- !u!114 &1176650381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3708,7 +3709,6 @@ MonoBehaviour:
   dialogue: {fileID: 589574784}
   gameAudio: {fileID: 1114540055}
   playLandingOnStart: 0
-  advanceToDesertAfterForestSurvey: 1
   footstepInterval: 0.48
 --- !u!1001 &1184903708
 PrefabInstance:
@@ -3784,7 +3784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3966404008957326292, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: InitialModule.maxNumParticles
-      value: 151
+      value: 61
       objectReference: {fileID: 0}
     - target: {fileID: 3966404008957326292, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -3796,7 +3796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3966404008957326292, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 15
+      value: 4.95
       objectReference: {fileID: 0}
     - target: {fileID: 4452079933880457006, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: radius
@@ -3804,7 +3804,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4452079933880457006, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: density
-      value: 3
+      value: 0.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 4452079933880457006, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
+      propertyPath: boundarySoftness
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6993740855480666597, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: ShapeModule.m_Scale.x
@@ -3816,7 +3820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6993740855480666597, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: InitialModule.maxNumParticles
-      value: 478
+      value: 169
       objectReference: {fileID: 0}
     - target: {fileID: 6993740855480666597, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -3828,7 +3832,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6993740855480666597, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 42
+      value: 13.860001
       objectReference: {fileID: 0}
     - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: ShapeModule.m_Scale.x
@@ -3840,11 +3844,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: InitialModule.maxNumParticles
-      value: 100
+      value: 44
       objectReference: {fileID: 0}
     - target: {fileID: 7407909137302521905, guid: 15dca3c22558d4704982e339f63d2149, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 12
+      value: 3.96
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4382,8 +4386,8 @@ Transform:
   m_GameObject: {fileID: 1333267042}
   serializedVersion: 2
   m_LocalRotation: {x: -0.11110301, y: -0.3179853, z: -0.40655172, w: 0.8492687}
-  m_LocalPosition: {x: 63.1686, y: 36.69, z: 86.639015}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 62.86, y: 36.69, z: 86.639015}
+  m_LocalScale: {x: 1.82, y: 1.78, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -6979,6 +6983,74 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1777459545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1777459547}
+  - component: {fileID: 1777459546}
+  - component: {fileID: 1777459548}
+  m_Layer: 0
+  m_Name: CaveTransition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1777459546
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1777459547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 45.73, y: 53, z: 197.3}
+  m_LocalScale: {x: 4.66, y: 4.2, z: 1.33}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1777459548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1777459545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 219f5a1ce96a841c6b40d4de7db65b38, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ForestToDesert
+  fadeDuration: 0.8
+  forestMusic: {fileID: 1428221531}
 --- !u!1001 &1781446372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7245,7 +7317,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1397435263}
   gameAudio: {fileID: 1114540055}
   dialogue: {fileID: 589574784}
-  musicSources: []
+  musicSources:
+  - {fileID: 1428221531}
 --- !u!4 &1889813856
 Transform:
   m_ObjectHideFlags: 0
@@ -8258,6 +8331,7 @@ SceneRoots:
   - {fileID: 1539845533}
   - {fileID: 5056492514027501855}
   - {fileID: 434529537}
+  - {fileID: 1777459547}
   - {fileID: 613955221}
   - {fileID: 1934879720}
   - {fileID: 2037019275}

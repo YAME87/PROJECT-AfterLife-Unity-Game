@@ -898,7 +898,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 1397435263}
   gameAudio: {fileID: 1114540055}
   dialogue: {fileID: 589574784}
-  musicSources: []
+  musicSources:
+  - {fileID: 1251399459}
 --- !u!114 &231987949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -914,7 +915,6 @@ MonoBehaviour:
   dialogue: {fileID: 589574784}
   gameAudio: {fileID: 1114540055}
   playLandingOnStart: 0
-  advanceToDesertAfterForestSurvey: 0
   footstepInterval: 0.48
 --- !u!1 &266083082
 GameObject:
@@ -4128,6 +4128,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1251399458}
   - component: {fileID: 1251399459}
+  - component: {fileID: 1900000002}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged
@@ -4150,6 +4151,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 896949710}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1251399457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a84e8e776f047f6a2827b5e8d612b63, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SceneMusicFadeIn
+  duration: 1.5
 --- !u!82 &1251399459
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4162,7 +4176,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b740e6ab7537c77449e8e1bfe42f19a8, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
@@ -7112,6 +7126,103 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2216739272787813691}
   m_Mesh: {fileID: -8392053801704962583, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+--- !u!1001 &1900000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1000000001, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_Name
+      value: FadeCanvas_FadeIn
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000002, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5b1f0c2e7a9d4e6f8c3a1d2b4e6f7a90, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -7163,3 +7274,4 @@ SceneRoots:
   - {fileID: 589574783}
   - {fileID: 1114540054}
   - {fileID: 1397435262}
+  - {fileID: 1900000001}
