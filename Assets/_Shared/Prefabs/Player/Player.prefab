@@ -232,8 +232,8 @@ MonoBehaviour:
   scanViewEffects: {fileID: 0}
   controlState: {fileID: 0}
   inputBindings: {fileID: 0}
-  normalFieldOfView: 60
-  scanFieldOfView: 50
+  normalFieldOfView: 50
+  scanFieldOfView: 40
   transitionDuration: 0.3
   startInScanView: 0
 --- !u!114 &5089567836525461796
@@ -425,7 +425,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 50
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
