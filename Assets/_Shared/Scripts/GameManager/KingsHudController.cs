@@ -61,12 +61,18 @@ public sealed class KingsHudController : MonoBehaviour
 
     private void RefreshResourceChecklist(GameManager gameManager)
     {
-        hud.SetChecklistItem(0, "COMMON SAMPLE 1", gameManager.currentCommonResourceCount >= 1);
-        hud.SetChecklistItem(1, "COMMON SAMPLE 2", gameManager.currentCommonResourceCount >= 2);
-        hud.SetChecklistItem(2, "RARE SAMPLE 1", gameManager.currentRareResourceCount >= 1);
-        hud.SetChecklistItem(3, "RARE SAMPLE 2", gameManager.currentRareResourceCount >= 2);
-        hud.SetChecklistItem(4, "EPIC SAMPLE 1", gameManager.currentEpicResourceCount >= 1);
-        hud.SetChecklistItem(5, "EPIC SAMPLE 2", gameManager.currentEpicResourceCount >= 2);
+        hud.SetChecklistItem(0, "MINERAL DEPOSIT",
+            gameManager.HasCollected(GameManager.RequiredResource.MineralDeposit));
+        hud.SetChecklistItem(1, "FOSSILS",
+            gameManager.HasCollected(GameManager.RequiredResource.Fossils));
+        hud.SetChecklistItem(2, "ANCIENT TECH FRAGMENT",
+            gameManager.HasCollected(GameManager.RequiredResource.AncientTechFragment));
+        hud.SetChecklistItem(3, "ALIEN FLORA SAMPLE",
+            gameManager.HasCollected(GameManager.RequiredResource.AlienFloraSample));
+        hud.SetChecklistItem(4, "ENERGY GENERATOR",
+            gameManager.HasCollected(GameManager.RequiredResource.EnergyGenerator));
+        hud.SetChecklistItem(5, "ENVIRONMENTAL DATA",
+            gameManager.HasCollected(GameManager.RequiredResource.EnvironmentalData));
     }
 
     private void RefreshInformation(GameManager.GameState state)

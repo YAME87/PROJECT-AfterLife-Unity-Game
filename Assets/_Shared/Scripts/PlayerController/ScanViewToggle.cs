@@ -18,8 +18,8 @@ namespace Afterlife.Player
         [SerializeField] private PlayerInputBindings inputBindings;
 
         [Header("View Settings")]
-        [SerializeField, Range(20f, 120f)] private float normalFieldOfView = 60f;
-        [SerializeField, Range(20f, 120f)] private float scanFieldOfView = 45f;
+        [SerializeField, Range(20f, 120f)] private float normalFieldOfView = 50f;
+        [SerializeField, Range(20f, 120f)] private float scanFieldOfView = 40f;
         [SerializeField, Range(0.05f, 1.5f)] private float transitionDuration = 0.3f;
         [SerializeField] private bool startInScanView;
 

@@ -7,7 +7,9 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
 {
     [SerializeField] private GameManager.ResourceRarity rarity =
         GameManager.ResourceRarity.Common;
-
+    [SerializeField] private GameManager.RequiredResource requiredResource =
+        GameManager.RequiredResource.None;
+    
     [Header("Scan Completion Visual")]
     [SerializeField] private Renderer resourceRenderer;
     [SerializeField] private Material scannedMaterial;
@@ -53,7 +55,7 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         }
 
         collected = true;
-        manager.CollectResource(rarity);
+        manager.CollectResource(rarity, requiredResource);
         CompleteScanVisual();
         if (rarity == GameManager.ResourceRarity.Tutorial) ShowTutorialPlantGlow();
 

@@ -54,7 +54,7 @@ public sealed class GameResultUI : MonoBehaviour
     public void RestartGame()
     {
         if (GameManager.Instance != null)
-            GameManager.Instance.RestartGame();
+            GameManager.Instance.RetryCurrentScene();
         else if (Application.CanStreamedLevelBeLoaded("scene_forest"))
         {
             GameManager.ClearSavedProgress();

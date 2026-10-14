@@ -18,9 +18,15 @@ namespace Afterlife.Player
         public const string HeadBobPreference =
             "Afterlife.Player.HeadBobEnabled";
 
+        // Bump when the FOV defaults change: saved FOV values from an older
+        // version are dropped once, so every player starts from the new defaults.
+        public const string FovDefaultsVersionPreference =
+            "Afterlife.Player.FovDefaultsVersion";
+        public const int CurrentFovDefaultsVersion = 2;
+
         public const float FallbackMouseSensitivity = 0.08f;
-        public const float FallbackNormalFieldOfView = 60f;
-        public const float FallbackScanFieldOfView = 45f;
+        public const float FallbackNormalFieldOfView = 50f;
+        public const float FallbackScanFieldOfView = 40f;
 
         [Header("References")]
         [SerializeField] private FirstPersonLook firstPersonLook;
@@ -49,7 +55,24 @@ namespace Afterlife.Player
         {
             FindReferencesIfNeeded();
             RememberDefaults();
+            MigrateFovPreferences();
             ApplySavedSettings();
+        }
+
+        private static void MigrateFovPreferences()
+        {
+            if (PlayerPrefs.GetInt(FovDefaultsVersionPreference, 0) >=
+                CurrentFovDefaultsVersion)
+            {
+                return;
+            }
+
+            PlayerPrefs.DeleteKey(NormalFovPreference);
+            PlayerPrefs.DeleteKey(ScanFovPreference);
+            PlayerPrefs.SetInt(
+                FovDefaultsVersionPreference,
+                CurrentFovDefaultsVersion);
+            PlayerPrefs.Save();
         }
 
         public void SetMouseSensitivity(float value)
