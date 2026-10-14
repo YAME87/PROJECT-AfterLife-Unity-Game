@@ -169,8 +169,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Player.FirstPersonMovement
   controlState: {fileID: 0}
   inputBindings: {fileID: 0}
-  walkSpeed: 4
-  runSpeed: 7
+  walkSpeed: 5.5
+  runSpeed: 10
   jumpHeight: 1.2
   gravity: -20
   groundedVelocity: -2

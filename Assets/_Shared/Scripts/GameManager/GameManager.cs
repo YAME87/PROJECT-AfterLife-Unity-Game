@@ -15,6 +15,9 @@ public class GameManager : MonoBehaviour
     public float toxicityRecoveryRate = 2f;
     public float currentToxicityExposureRate;
 
+    [Header("Retry")]
+    [SerializeField, Min(0f)] private float retryMinimumOxygen = 20f;
+
     [Header("Forest Tutorial")]
     [SerializeField, Min(0f)] private float tutorialStartingOxygen = 15f;
     [SerializeField, Min(0f)] private float tutorialPlantOxygenReward = 30f;
@@ -37,6 +40,26 @@ public class GameManager : MonoBehaviour
     public float epicOxygenReward = 90f;
     private const float OxygenCanisterReward = 15f;
 
+    // The six named resources the GDD requires. None = any other pickup.
+    public enum RequiredResource
+    {
+        None,
+        AncientTechFragment,
+        AlienFloraSample,
+        MineralDeposit,
+        Fossils,
+        EnergyGenerator,
+        EnvironmentalData
+    }
+
+    private int collectedResourceMask;
+
+    public bool HasCollected(RequiredResource resource)
+    {
+        return resource != RequiredResource.None &&
+               (collectedResourceMask & (1 << (int)resource)) != 0;
+    }
+    
     public enum ResourceRarity
     {
         Common,
@@ -63,6 +86,8 @@ public class GameManager : MonoBehaviour
     private float timeScaleBeforePause = 1f;
     private bool deathEffectRequested;
     private static MissionProgress? pendingProgress;
+    // Progress this scene was entered with; null when it began as a fresh run.
+    private static MissionProgress? sceneEntryProgress;
 
     private struct MissionProgress
     {
@@ -71,6 +96,7 @@ public class GameManager : MonoBehaviour
         public int common;
         public int rare;
         public int epic;
+        public int collectedMask;
     }
 
     private void Awake()
@@ -99,16 +125,24 @@ public class GameManager : MonoBehaviour
         {
             MissionProgress progress = pendingProgress.Value;
             pendingProgress = null;
+            // Remember what this scene started with, so Retry can replay it.
+            sceneEntryProgress = progress;
             currentOxygen = Mathf.Clamp(progress.oxygen, 0f, maxOxygen);
             currentToxicity = Mathf.Clamp(progress.toxicity, 0f, maxOxygen - currentOxygen);
             currentCommonResourceCount = progress.common;
             currentRareResourceCount = progress.rare;
             currentEpicResourceCount = progress.epic;
+            collectedResourceMask = progress.collectedMask;
         }
-        else if (SceneManager.GetActiveScene().name == "scene_forest")
+        else
         {
-            currentOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
-            IsTutorialOxygenPaused = true;
+            // A fresh run: nothing carried over, so Retry also starts fresh.
+            sceneEntryProgress = null;
+            if (SceneManager.GetActiveScene().name == "scene_forest")
+            {
+                currentOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
+                IsTutorialOxygenPaused = true;
+            }
         }
     }
 
@@ -181,10 +215,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void CollectResource(ResourceRarity rarity)
+    public void CollectResource(ResourceRarity rarity, RequiredResource resource = RequiredResource.None)
     {
         if (currentState != GameState.Playing)
             return;
+        if (resource != RequiredResource.None)
+            collectedResourceMask |= 1 << (int)resource;
 
         float oxygenReward;
 
@@ -268,7 +304,8 @@ public class GameManager : MonoBehaviour
             toxicity = currentToxicity,
             common = currentCommonResourceCount,
             rare = currentRareResourceCount,
-            epic = currentEpicResourceCount
+            epic = currentEpicResourceCount,
+            collectedMask = collectedResourceMask
         };
         SceneManager.LoadScene(sceneName);
     }
@@ -374,6 +411,24 @@ public class GameManager : MonoBehaviour
         Debug.Log("GAME RESUMED");
     }
 
+    // Retry after dying: reload this scene and restore the status it was entered
+    // with (forest: tutorial start; desert: as it was at the cave entrance).
+    // The desert restart never starts below retryMinimumOxygen, so a player who
+    // entered almost out of air is not stuck in a death loop.
+    public void RetryCurrentScene()
+    {
+        pendingProgress = sceneEntryProgress;
+        if (pendingProgress.HasValue)
+        {
+            MissionProgress progress = pendingProgress.Value;
+            progress.oxygen = Mathf.Max(progress.oxygen, retryMinimumOxygen);
+            pendingProgress = progress;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
     public void RestartGame()
     {
         ClearSavedProgress();
@@ -397,6 +452,7 @@ public class GameManager : MonoBehaviour
         currentCommonResourceCount = 0;
         currentRareResourceCount = 0;
         currentEpicResourceCount = 0;
+        collectedResourceMask = 0;
         IsTutorialOxygenPaused = false;
         HasTutorialPlantBeenScanned = false;
         currentState = GameState.Playing;
