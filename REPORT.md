@@ -92,7 +92,7 @@ For each task, the observer records: <br>
 
 **Examples of resources in the game**
 
-T6 "complete the mission survey" means scanning six resources that count towards the checklist: two Common, two Rare, and two Epic. This is the core of the game. Players do not have to find six specific objects, because the levels contain more eligible resources. The tutorial plant and oxygen canisters do not count towards the checklist.
+T6 "complete the mission survey" means scanning six resources that count towards the checklist: two Common, two Rare, and two Epic. This is the core of the game. The tutorial plant and oxygen canisters do not count towards the checklist.
 
 | ID | Resource                       | What makes it different                                  | What it mainly tests                |
 |----|--------------------------------|----------------------------------------------------------|-------------------------------------|
@@ -106,10 +106,9 @@ T6 "complete the mission survey" means scanning six resources that count towards
 For every resource, the observer records:
 
 - **Found:** yes / no
-- **Time found:** time since the game started
 - **Order:** which number it was found in (1st–6th)
 - **Assists:** number of hints needed before finding it
-- **Oxygen deaths:** number of deaths while searching for it
+
 
 > This table will be updated if the resource placement changes before testing.
 
