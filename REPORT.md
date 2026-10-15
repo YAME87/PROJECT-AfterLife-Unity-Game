@@ -454,6 +454,3 @@ TODO - see specification for details
   https://doi.org/10.1145/3549507
 - Nielsen, J., & Landauer, T. K. (1993). A mathematical model of the finding of usability problems. In *Proceedings of the INTERACT ’93 and CHI ’93     conference on human factors in computing systems* (pp. 206–213). Association for Computing Machinery. https://doi.org/10.1145/169059.169166
 - Nielsen, J. (2000, March 18). *Why you only need to test with 5 users*. Nielsen Norman Group. https://www.nngroup.com/articles/why-you-only-need-     to-test-with-5-users/
-
-
-TODO - see specification for details
