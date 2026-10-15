@@ -162,16 +162,16 @@ so the follow-ups differ between participants.
 
 **Data collected**
 
-| Data                                                                          | Type                       | How it is collected                                                        |
-|-------------------------------------------------------------------------------|----------------------------|----------------------------------------------------------------------------|
+| Data                                                                      | Type                       | How it is collected                                                        |
+|---------------------------------------------------------------------------|----------------------------|----------------------------------------------------------------------------|
 | Task result (T1–T6): unprompted / after prompt / not completed, time, assists | Quantitative               | Observation sheet (timestamp)                                              |
-| Observed behaviours (O1–O4) and when                                          | Quantitative               | Observation sheet (timestamp)                                              |
-| Per resource (R1–R6): found, time found, order, assists, oxygen deaths        | Quantitative               | Observation sheet, one row per resource                                    |
-| Number of oxygen deaths and where they happened                               | Quantitative               | Observation sheet, marked on a printed map                                 |
-| Path taken between resources                                                  | Qualitative                | Drawn on a printed map, checked against the screen recording               |
+| Observed behaviours (O1–O4) and when                                      | Quantitative               | Observation sheet                                         |
+| Per resource (R1–R6): found, order, assists                               | Quantitative               | Observation sheet, one row per resource                                    |
+| Number of oxygen deaths and where they happened                           | Quantitative               | Observation sheet, marked on a printed map                                 |
+| Path taken between resources                                              | Qualitative                | Drawn on a printed map, checked against the screen recording               |
 | Stuck points: where on the map the player was stuck or lost for more than 20s | Quantitative / qualitative | Screen recording review after the session (see Stuck-point tracking below) |
-| Think-aloud comments and visible reactions (frustration, surprise)            | Qualitative                | Screen and voice recording, observer notes                                 |
-| Interview answers                                                             | Qualitative                | Interview audio recording, observer notes                                  |
+| Think-aloud comments and visible reactions (frustration, surprise)        | Qualitative                | Screen and voice recording, observer notes                                 |
+| Interview answers                                                         | Qualitative                | Interview audio recording, observer notes                                  |
 
 
 **Stuck-point tracking**
@@ -182,19 +182,6 @@ walking in circles, going back the way they came, standing still, or saying that
 1. **During the session:** the observer only writes down the timestamp whenever the player looks stuck, so they can keep
    watching.
 2. **After the session:** the observer replays the recording at each timestamp and fills in one row per stuck point.
-
-Example:
-
-| Field                              | Example                                                       |
-|------------------------------------|---------------------------------------------------------------|
-| Participant                        | A3                                                            |
-| Time in recording                  | 04:10 – 05:25                                                 |
-| Map location (level and grid cell) | Forest, C4 (river fork)                                       |
-| Duration                           | 75s                                                           |
-| Looking for                        | R2 Alien flora sample                                         |
-| What happened                      | Followed the river instead of the main road, then turned back |
-| Likely cause                       | No landmark at the fork                                       |
-| Assist given                       | Yes                                                           |
 
 **Tools**
 
@@ -348,7 +335,7 @@ The quantitative data answers three questions.
 | Data             | What we calculate                                                                                            | What it tells us                                                                  |
 |------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | Tasks T1–T6      | For each task: how many players did it on their own, needed a prompt, or did not finish, and the median time | Which task the game does not teach well enough                                    |
-| Behaviours O1–O4 | How many players showed each behaviour, and when                                                             | Whether players understand the objective, scan mode, interaction and oxygen without being told |
+| Behaviours O1–O4 | How many players showed each behaviour                                                            | Whether players understand the objective, scan mode, interaction and oxygen without being told |
 
 **3. Could players find each resource? (both groups)**
 
@@ -357,7 +344,6 @@ Each of the six resources (R1–R6) gets its own set of numbers, so we can see e
 | For each resource                                            | Group   | What it tells us                                    |
 |--------------------------------------------------------------|---------|-----------------------------------------------------|
 | **Find rate:** how many of the 5 players found it            | A and B | Whether players miss this resource                  |
-| **Search time:** time from the previous resource to this one | A       | Whether this part of the route takes too long       |
 | **Assists and oxygen deaths** while searching for it         | A       | Whether players need help or run out of oxygen here |
 | **Difficulty rating** (1–5)                                  | B       | How hard players felt it was to find                |
 
@@ -370,27 +356,28 @@ We will also make two visuals:
 
 - Transcribe the key think-aloud quotes, interview answers and open-ended questionnaire answers onto sticky notes
   (Miro / FigJam), then group them into themes in an **affinity diagram**.
-- Tag each **issue** with its **frequency** and **severity**:
-    - **Critical:** blocks progress or causes the player to quit
-    - **Major:** causes repeated frustration or misunderstanding
-    - **Minor:** cosmetic or a small annoyance
+
+- Tag each **issue** with its **frequency** and **severity** the severity will be based on reserchers' objective:
+    - **Critical (3):** blocks progress or causes the player to quit
+    - **Major (2):** causes repeated frustration or misunderstanding
+    - **Minor (1):** cosmetic or a small annoyance
 
 #### Success Criteria
 
 These targets tell us whether a goal is met. A goal that misses its target becomes a candidate for changes.
 
-| Goal   | Metric                                                                              | Target             |
-|--------|-------------------------------------------------------------------------------------|--------------------|
-| G1     | Group A players who scan their first resource (R1) within 2 minutes without assists | ≥ 4 of 5           |
-| G1, G2 | Mean miniPXI score for Ease of Control, Clarity of Goals and Progress Feedback (Group B) | ≥ +1 each (scale −3 to +3) |
-| G5     | Mean miniPXI score for Curiosity and Immersion (Group B)                            | ≥ +1 each          |
-| G1, G2 | Median Likert score for control and oxygen statements (Group B)                     | ≥ 4 / 5            |
-| G3     | Mean miniPXI score for Challenge (Group B)                                          | ≥ +1               |
-| G3     | Average oxygen deaths per player in the forest                                      | ≤ 1                |
-| G4     | Players who find **each** resource R1–R6 (checked per resource)                     | ≥ 4 of 5 per group |
-| G4     | Median "how hard was it to find" rating for each resource (Group B)                 | ≤ 3 / 5            |
-| G4     | Players who reach the desert within 15 minutes                                      | ≥ 4 of 5 per group |
-| G5     | Players who correctly describe the ending (interview and questionnaire)             | ≥ 3 of 5 per group |
+| Goal   | Metric                                                                                            | Target                     |
+|--------|---------------------------------------------------------------------------------------------------|----------------------------|
+| G1     | Group A players who scan their first resource in turtoiral stage within 2 minutes without assists | ≥ 4 of 5                   |
+| G1, G2 | Mean miniPXI score for Ease of Control, Clarity of Goals and Progress Feedback (Group B)          | ≥ +1 each (scale −3 to +3) |
+| G5     | Mean miniPXI score for Curiosity and Immersion (Group B)                                          | ≥ +1 each                  |
+| G1, G2 | Median Likert score for control and oxygen statements (Group B)                                   | ≥ 4 / 5                    |
+| G3     | Mean miniPXI score for Challenge (Group B)                                                        | ≥ +1                       |
+| G3     | Average oxygen deaths per player in the forest  (GroupA)                                                   | ≤ 1                        |
+| G3     | Average oxygen deaths per player in the desert  (GroupA)                                          | ≤ 3                        |
+| G4     | Players who find **each** resource R1–R6 (checked per resource)                                   | ≥ 4 of 5 per group         |
+| G4     | Median "how hard was it to find" rating for each resource (Group B)                               | ≤ 3 / 5                    |
+| G5     | Players who correctly describe the ending (interview and questionnaire)                           | ≥ 3 of 5 per group         |
 
 #### Necessary Changes
 
