@@ -181,12 +181,19 @@ observed behaviour or a missed quantitative target.
 
 **Stuck-point tracking**
 
-A player counts as **stuck** when they make no progress towards a resource for more than **60 seconds**, for example
-walking in circles, going back the way they came, standing still, or saying that they are lost.
+A player is **stuck** when they ask for the hints
 
-1. **During the session:** the observer only writes down the timestamp whenever the player looks stuck, so they can keep
-   watching.
-2. **After the session:** the observer replays the recording at each timestamp and fills in one row per stuck point.
+1. **During the session:** mark the player's **map grid cell** and note **what they were asking**. The timestamp is only
+   used to find the moment in the recording.
+2. **After the session:** replay each timestamp to check the location and fill in one row per stuck point.
+
+**When a participant asks for help**
+
+The facilitator does not answer questions like "where is it?". We answard them: "If you are the gamemaker, where will you put the target?"
+
+- The question counts as a **stuck point**. Record the map cell and what the player was asking.
+- Still stuck after **60 seconds**: give one standard hint and record it as an **assist**.
+- About to give up: the hint can be given earlier, recorded as an assist with the note "early".
 
 **Tools**
 
