@@ -169,7 +169,7 @@ so the follow-ups differ between participants.
 | Per resource (R1–R6): found, order, assists                                   | Quantitative               | Observed      | Observation sheet, one row per resource                                    |
 | Number of oxygen deaths and where they happened                               | Quantitative               | Observed      | Observation sheet, marked on a printed map                                 |
 | Path taken between resources                                                  | Qualitative                | Observed      | Drawn on a printed map, checked against the screen recording               |
-| Stuck points: where on the map the player was stuck or lost for more than 20s | Quantitative / qualitative | Observed      | Screen recording review after the session (see Stuck-point tracking below) |
+| Stuck points: where on the map the player was stuck or lost for more than 60s | Quantitative / qualitative | Observed      | Screen recording review after the session (see Stuck-point tracking below) |
 | Think-aloud comments and visible reactions (frustration, surprise)            | Qualitative                | Observed      | Screen and voice recording, observer notes                                 |
 | Interview answers                                                             | Qualitative                | Self-reported | Interview audio recording, observer notes                                  |
 | Issue log: one row per issue with severity, frequency and evidence            | Qualitative                | Both          | Filled in after the affinity diagram (see Data Analysis)                   |
@@ -181,7 +181,7 @@ observed behaviour or a missed quantitative target.
 
 **Stuck-point tracking**
 
-A player counts as **stuck** when they make no progress towards a resource for more than **20 seconds**, for example
+A player counts as **stuck** when they make no progress towards a resource for more than **60 seconds**, for example
 walking in circles, going back the way they came, standing still, or saying that they are lost.
 
 1. **During the session:** the observer only writes down the timestamp whenever the player looks stuck, so they can keep
