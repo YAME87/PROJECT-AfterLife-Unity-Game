@@ -162,16 +162,21 @@ so the follow-ups differ between participants.
 
 **Data collected**
 
-| Data                                                                      | Type                       | How it is collected                                                        |
-|---------------------------------------------------------------------------|----------------------------|----------------------------------------------------------------------------|
-| Task result (T1–T6): unprompted / after prompt / not completed, time, assists | Quantitative               | Observation sheet (timestamp)                                              |
-| Observed behaviours (O1–O4) and when                                      | Quantitative               | Observation sheet                                         |
-| Per resource (R1–R6): found, order, assists                               | Quantitative               | Observation sheet, one row per resource                                    |
-| Number of oxygen deaths and where they happened                           | Quantitative               | Observation sheet, marked on a printed map                                 |
-| Path taken between resources                                              | Qualitative                | Drawn on a printed map, checked against the screen recording               |
-| Stuck points: where on the map the player was stuck or lost for more than 20s | Quantitative / qualitative | Screen recording review after the session (see Stuck-point tracking below) |
-| Think-aloud comments and visible reactions (frustration, surprise)        | Qualitative                | Screen and voice recording, observer notes                                 |
-| Interview answers                                                         | Qualitative                | Interview audio recording, observer notes                                  |
+| Data                                                                          | Type                       | Evidence      | How it is collected                                                        |
+|-------------------------------------------------------------------------------|----------------------------|---------------|----------------------------------------------------------------------------|
+| Task result (T1–T6): unprompted / after prompt / not completed, time, assists | Quantitative               | Observed      | Observation sheet (timestamp)                                              |
+| Observed behaviours (O1–O4) and when                                          | Quantitative               | Observed      | Observation sheet                                                          |
+| Per resource (R1–R6): found, order, assists                                   | Quantitative               | Observed      | Observation sheet, one row per resource                                    |
+| Number of oxygen deaths and where they happened                               | Quantitative               | Observed      | Observation sheet, marked on a printed map                                 |
+| Path taken between resources                                                  | Qualitative                | Observed      | Drawn on a printed map, checked against the screen recording               |
+| Stuck points: where on the map the player was stuck or lost for more than 20s | Quantitative / qualitative | Observed      | Screen recording review after the session (see Stuck-point tracking below) |
+| Think-aloud comments and visible reactions (frustration, surprise)            | Qualitative                | Observed      | Screen and voice recording, observer notes                                 |
+| Interview answers                                                             | Qualitative                | Self-reported | Interview audio recording, observer notes                                  |
+| Issue log: one row per issue with severity, frequency and evidence            | Qualitative                | Both          | Filled in after the affinity diagram (see Data Analysis)                   |
+
+**Evidence:** *Observed* data (behaviour seen in the recording or on the observation sheet) can support a **Critical**
+rating. *Self-reported* data (interview and questionnaire opinions) is capped at **Major** unless it is backed by
+observed behaviour or a missed quantitative target.
 
 
 **Stuck-point tracking**
@@ -358,35 +363,37 @@ We will also make two visuals:
   (Miro / FigJam), then group them into themes in an **affinity diagram**.
 
 - Tag each **issue** with its **frequency** and **severity** the severity will be based on reserchers' objective:
-    - **Critical (3):** blocks progress or causes the player to quit
-    - **Major (2):** causes repeated frustration or misunderstanding
-    - **Minor (1):** cosmetic or a small annoyance
+    - **Critical:** blocks progress or causes the player to quit
+    - **Major:** causes repeated frustration or misunderstanding
+    - **Minor:** cosmetic or a small annoyance
 
 #### Success Criteria
 
 These targets tell us whether a goal is met. A goal that misses its target becomes a candidate for changes.
 
-| Goal   | Metric                                                                                            | Target                     |
-|--------|---------------------------------------------------------------------------------------------------|----------------------------|
-| G1     | Group A players who scan their first resource in turtoiral stage within 2 minutes without assists | ≥ 4 of 5                   |
+| Goal   | Metric                                                                                            | Target                    |
+|--------|---------------------------------------------------------------------------------------------------|---------------------------|
+| G1     | Group A players who scan their first resource in turtoiral stage within 2 minutes without assists | ≥ 4 of 5                  |
 | G1, G2 | Mean miniPXI score for Ease of Control, Clarity of Goals and Progress Feedback (Group B)          | ≥ +1 each (scale −3 to +3) |
-| G5     | Mean miniPXI score for Curiosity and Immersion (Group B)                                          | ≥ +1 each                  |
-| G1, G2 | Median Likert score for control and oxygen statements (Group B)                                   | ≥ 4 / 5                    |
-| G3     | Mean miniPXI score for Challenge (Group B)                                                        | ≥ +1                       |
-| G3     | Average oxygen deaths per player in the forest  (GroupA)                                                   | ≤ 1                        |
-| G3     | Average oxygen deaths per player in the desert  (GroupA)                                          | ≤ 3                        |
-| G4     | Players who find **each** resource R1–R6 (checked per resource)                                   | ≥ 4 of 5 per group         |
-| G4     | Median "how hard was it to find" rating for each resource (Group B)                               | ≤ 3 / 5                    |
-| G5     | Players who correctly describe the ending (interview and questionnaire)                           | ≥ 3 of 5 per group         |
+| G5     | Mean miniPXI score for Curiosity and Immersion (Group B)                                          | ≥ +1 each                 |
+| G1, G2 | Median Likert score for control and oxygen statements (Group B)                                   | ≥ 4 / 5                   |
+| G3     | Mean miniPXI score for Challenge (Group B)                                                        | ≥ +1                      |
+| G3     | Average oxygen deaths per player in the forest  (GroupA)                                          | ≤ 2 times / person        |
+| G3     | Average oxygen deaths per player in the desert  (GroupA)                                          | ≤ 3 times / person                      |
+| G4     | Players who find **each** resource R1–R6 (checked per resource)                                   | ≥ 4 of 5 per group        |
+| G4     | Median "how hard was it to find" rating for each resource (Group B)                               | ≤ 3 / 5                   |
+| G5     | Players who correctly describe the ending (interview and questionnaire)                           | ≥ 3 of 5 per group        |
 
 #### Necessary Changes
 
-1. Rank issues by **severity × frequency**
-2. Critical issues, and major issues seen in at least 2 participants, go on the change list.
-3. Any resource (R1–R6) found by **2 or fewer of 5** participants in a group, and any map location where **3 or more of
-   5** Group A players got stuck, counts as a critical issue (it means players generally cannot find the resource or the way).
-4. Major design changes are only made if the evaluation shows a significant design problem. Otherwise the focus stays on
-   polish, as the specification requires.
+1. Changes are driven mainly by the **quantitative results**. 
+2. Any resource (R1–R6) found by **2 or fewer of 5** participants in a group, and any map location where **3 or more of
+   5** Group A players got stuck, counts as a critical issue.
+3. Issues from think-aloud comments, interviews and open-text answers are tagged by severity and frequency.
+   **Critical** issues are placed first on the change list, then **major** issues seen in at least 2 participants.
+   Because these issues rely on what players said, the team decides in the analysis meeting, by judgement, which of
+   them are changed.
+4. Major design changes are only made if the evaluation shows a significant design problem.
 
 > Acknowledgement: some participants may use a language other than English during the evaluation. In that case, we
 > will translate their answers with an LLM.
