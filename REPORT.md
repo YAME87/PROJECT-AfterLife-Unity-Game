@@ -32,17 +32,24 @@ back to one of these goals.
 
 ### Evaluation Techniques
 
-We will use two techniques, each with a **different group of 5 participants**, following [Nielsen’s](#references-and-external-resources) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](#references-and-external-resources) (1993). each member will also find a backup candidate so the two sets of results do not affect each other.
+We will use two techniques, each with a **different group of 5 participants**, following [Nielsen’s](#references-and-external-resources) (2000) recommendation for small, iterative usability tests, based on the model developed by [Nielsen and Landauer](#references-and-external-resources) (1993). Each member will also find a backup candidate so the two sets of results do not affect each other.
 
-1. **Think-Aloud followed by a Semi-Structured Interview** (observational): Group A, 5 participants
-2. **Questionnaire** (querying): Group B, 5 participants  (Haider et al., 2022)
+#### Group A: Think-Aloud + Semi-Structured Interview (observational)
 
-|             | Technique 1: Think-Aloud + Semi-Structured Interview                                                                                                       | Technique 2: Questionnaire with miniPXI (Haider et al., 2022) )                                                                                                       |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Group**   | Group A: 5 university students                                                                                                                             | Group B: External friends of group members                                                                                                                            |
-| **Setting** | In person, run by a facilitator and an observer from the team                                                                                              | Remote and unmoderated, played through the WebGL link                                                                                                                 |
-| **Why**     | Think-aloud shows *where* and *why* players get confused while it happens (G1, G2, G4, G5). The interview right afterwards asks about moments we observed. | Gives comparable scores on controls, difficulty and story (G3, G5) from players who have no facilitator present, which is closer to how the final game will be played. |
-| **Length**  | About 25 minutes (15 min play + about 8 min interview)                                                                                                     | About 25 minutes (15 min play + 10 min form)                                                                                                                          |
+- **Participants:** 5 university students
+- **Setting:** In person, run by a facilitator and an observer from the team
+- **Why:** Think-aloud shows *where* and *why* players get confused while it happens (G1, G2, G4, G5). The interview
+  right afterwards asks about moments we observed.
+- **Length:** About 25 minutes (15 min play + about 8 min interview)
+
+#### Group B: Questionnaire with miniPXI (querying)
+
+- **Participants:** 5 external friends of group members
+- **Setting:** Remote and unmoderated, played through the WebGL link
+- **Why:** Gives comparable scores on controls, difficulty and story (G3, G5) from players who have no facilitator
+  present, which is closer to how the final game will be played. The questionnaire uses the miniPXI
+  ([Haider et al., 2022](#references-and-external-resources)).
+- **Length:** About 25 minutes (15 min play + 10 min form)
 
 #### Tasks for think-aloud observation
 
@@ -112,40 +119,7 @@ For every resource, the observer records:
 
 > This table will be updated if the resource placement changes before testing.
 
-### Participants
-
-#### Target
-
-The target audience in the GDD is **18–25-year-old casual to intermediate players** who like exploration or story-driven
-games. However, to follow research policies, we adjusted the participant age range to **20–30**.
-
-| Criterion         | Requirement                                                      | 
-|-------------------|------------------------------------------------------------------|
-| Age               | 20–30                                                            | 
-| Gaming experience | Plays video games at least occasionally (casual to intermediate) | 
-| Familiarity       | Has never played or watched our game before                      | 
-| Exclusions        | Team members, and anyone who has seen the game in development    | 
-
-#### Recruitment
-
-| Group                                 | Who                                               | How                                                                                                              |
-|---------------------------------------|---------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| **Group A** (Think-Aloud + Interview) | University students and friends                   | Each team member invites people from their own network.                                                          |
-| **Group B** (Questionnaire)           | Online friends and friends outside the university | Team members send the WebGL link and Google Form through social media and messaging apps from their own network. |
-
-#### Ethics and Consent
-
-- Participants are told the purpose of the test, that they can stop at any time, and that the **game is being tested,
-  not them**.
-- Screen and voice are recorded only with verbal consent. Recordings are stored in the team's private drive and deleted
-  after the project.
-- The names of participants stay anonymous.
-
-### Data Collection
-
-#### Group A: Think-Aloud + Semi-Structured Interview
-
-**Interview guide**
+#### Interview guide
 
 Every participant is asked the core questions. The facilitator then follows up on what was observed during the session,
 so the follow-ups differ between participants.
@@ -160,61 +134,30 @@ so the follow-ups differ between participants.
 | "In your own words, what happened at the end?"     | "How did you feel about it? Did anything earlier hint at it?"           | G5    |
 | "If you could change one thing, what would it be?" | "Why that one?"                                                         | All   |
 
-**Data collected**
-
-| Data                                                                          | Type                       | Evidence      | How it is collected                                                        |
-|-------------------------------------------------------------------------------|----------------------------|---------------|----------------------------------------------------------------------------|
-| Task result (T1–T6): unprompted / after prompt / not completed, time, assists | Quantitative               | Observed      | Observation sheet (timestamp)                                              |
-| Observed behaviours (O1–O4) and when                                          | Quantitative               | Observed      | Observation sheet                                                          |
-| Per resource (R1–R6): found, order, assists                                   | Quantitative               | Observed      | Observation sheet, one row per resource                                    |
-| Number of oxygen deaths and where they happened                               | Quantitative               | Observed      | Observation sheet, marked on a printed map                                 |
-| Path taken between resources                                                  | Qualitative                | Observed      | Drawn on a printed map, checked against the screen recording               |
-| Stuck points: where on the map the player was stuck or lost for more than 60s | Quantitative / qualitative | Observed      | Screen recording review after the session (see Stuck-point tracking below) |
-| Think-aloud comments and visible reactions (frustration, surprise)            | Qualitative                | Observed      | Screen and voice recording, observer notes                                 |
-| Interview answers                                                             | Qualitative                | Self-reported | Interview audio recording, observer notes                                  |
-| Issue log: one row per issue with severity, frequency and evidence            | Qualitative                | Both          | Filled in after the affinity diagram (see Data Analysis)                   |
-
-**Evidence:** *Observed* data (behaviour seen in the recording or on the observation sheet) can support a **Critical**
-rating. *Self-reported* data (interview and questionnaire opinions) is capped at **Major** unless it is backed by
-observed behaviour or a missed quantitative target.
-
-
-**Stuck-point tracking**
-
-A player is **stuck** when they ask for the hints
-
-1. **During the session:** mark the player's **map grid cell** and note **what they were asking**. The timestamp is only
-   used to find the moment in the recording.
-2. **After the session:** replay each timestamp to check the location and fill in one row per stuck point.
-
-**When a participant asks for help**
-
-The facilitator does not answer questions like "where is it?". We answard them: "If you are the gamemaker, where will you put the target?"
-
-- The question counts as a **stuck point**. Record the map cell and what the player was asking.
-- Still stuck after **60 seconds**: give one standard hint and record it as an **assist**.
-- About to give up: the hint can be given earlier, recorded as an assist with the note "early".
-
-**Tools**
-
-- **OBS Studio** to record the screen and microphone
-- **Observation sheet** with a task checklist (T1–T6), a behaviour checklist (O1–O4), one row per resource (R1–R6), and an event log: timestamp, event type, note
-- **Top-down map** of each level, with the six resource locations and a labelled grid (A1, A2, B1, ...), for
-  drawing the player's path and marking deaths and stuck points
-
-#### Group B: Post-Play Questionnaire (Querying)
+#### Questions for questionnaire
 
 Participants receive the WebGL link and a **Google Form**, play for up to 15 minutes, then fill in the form. The form
 has two parts: a **standard scale** first, then **our own questions**.
 
-**Part 1: Standard scale**
+**Completion code**
+
+To make sure respondents actually played the game, the game shows a **completion code** when a session ends. The
+participant enters it in the Google Form, which checks it against the valid codes.
+
+| Scenario                                      | Code              | Form response |
+|-----------------------------------------------|-------------------|---------------|
+| 1. Finishes the game                          | Starts with **W** | Counted       |
+| 2. Does not finish within 15 minutes          | Starts with **T** | Counted       |
+| 3. Quits before finishing                     | No code is given  | Not counted   |
+
+**Standard scale**
 
 
 | Scale                            | What it measures                                                                                                                                                      | Items                                 | Score                                      | Goals  |
 |----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|--------------------------------------------|--------|
 | **miniPXI** (short Player Experience Inventory; [Haider et al., 2022](#references-and-external-resources)) | Player experience in games: 5 functional constructs (such as ease of control and clarity of goals), 5 psychosocial constructs (such as curiosity and immersion), and enjoyment. We use it instead of a general usability scale because it is designed for games. | 11 statements, 7-point agree–disagree | One score per construct, from −3 to +3 | G1–G5 |
 
-**Part 2: Our own questions**
+**Our own questions**
 
 | Section              | Example questions                                                                                      | Format                             | Goals     |
 |----------------------|--------------------------------------------------------------------------------------------------------|------------------------------------|-----------|
@@ -227,7 +170,7 @@ has two parts: a **standard scale** first, then **our own questions**.
 | Story and atmosphere | "The world felt immersive." / "In your own words, what happened at the end?"                           | 5-point Likert / open text         | G5        |
 | Overall              | Most enjoyable part, most frustrating part, one thing you would change, overall rating (1–10)          | Open text / scale                  | All       |
 
-#### Full Questionnaire
+##### Full Questionnaire
 
 The Google Form follows this order: **Section A** (screening) → play the game → **Sections B–D**. Click each section
 to expand it.
@@ -328,6 +271,93 @@ For each resource, the form shows a screenshot of it.
 | D12 | Any other comments?                              | Open text (optional) |
 
 </details>
+
+### Participants
+
+#### Target
+
+The target audience in the GDD is **18–25-year-old casual to intermediate players** who like exploration or story-driven
+games. However, to follow research policies, we adjusted the participant age range to **20–30**.
+
+| Criterion         | Requirement                                                      | 
+|-------------------|------------------------------------------------------------------|
+| Age               | 20–30                                                            | 
+| Gaming experience | Plays video games at least occasionally (casual to intermediate) | 
+| Familiarity       | Has never played or watched our game before                      | 
+| Exclusions        | Team members, and anyone who has seen the game in development    | 
+
+#### Recruitment
+
+| Group                                 | Who                                               | How                                                                                                              |
+|---------------------------------------|---------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| **Group A** (Think-Aloud + Interview) | University students and friends                   | Each team member invites people from their own network.                                                          |
+| **Group B** (Questionnaire)           | Online friends and friends outside the university | Team members send the WebGL link and Google Form through social media and messaging apps from their own network. |
+
+#### Ethics and Consent
+
+- Participants are told the purpose of the test, that they can stop at any time, and that the **game is being tested,
+  not them**.
+- Screen and voice are recorded only with verbal consent. Recordings are stored in the team's private drive and deleted
+  after the project.
+- The names of participants stay anonymous.
+
+### Data Collection
+
+#### Group A: Think-Aloud + Semi-Structured Interview
+
+**Data collected**
+
+| Data                                                                          | Type                       | Evidence      | How it is collected                                                        |
+|-------------------------------------------------------------------------------|----------------------------|---------------|----------------------------------------------------------------------------|
+| Task result (T1–T6): unprompted / after prompt / not completed, time, assists | Quantitative               | Observed      | Observation sheet (timestamp)                                              |
+| Observed behaviours (O1–O4) and when                                          | Quantitative               | Observed      | Observation sheet                                                          |
+| Per resource (R1–R6): found, order, assists                                   | Quantitative               | Observed      | Observation sheet, one row per resource                                    |
+| Number of oxygen deaths and where they happened                               | Quantitative               | Observed      | Observation sheet, marked on a printed map                                 |
+| Path taken between resources                                                  | Qualitative                | Observed      | Drawn on a printed map, checked against the screen recording               |
+| Stuck points: where on the map the player was stuck or lost for more than 60s | Quantitative / qualitative | Observed      | Screen recording review after the session (see Stuck-point tracking below) |
+| Think-aloud comments and visible reactions (frustration, surprise)            | Qualitative                | Observed      | Screen and voice recording, observer notes                                 |
+| Interview answers                                                             | Qualitative                | Self-reported | Interview audio recording, observer notes                                  |
+| Issue log: one row per issue with severity, frequency and evidence            | Qualitative                | Both          | Filled in after the affinity diagram (see Data Analysis)                   |
+
+**Evidence:** *Observed* data (behaviour seen in the recording or on the observation sheet) can support a **Critical**
+rating. *Self-reported* data (interview and questionnaire opinions) is capped at **Major** unless it is backed by
+observed behaviour or a missed quantitative target.
+
+
+**Stuck-point tracking**
+
+A player is **stuck** when they ask for the hints
+
+1. **During the session:** mark the player's **map grid cell** and note **what they were asking**. The timestamp is only
+   used to find the moment in the recording.
+2. **After the session:** replay each timestamp to check the location and fill in one row per stuck point.
+
+**When a participant asks for help**
+
+The facilitator does not answer questions like "where is it?". We answard them: "If you are the gamemaker, where will you put the target?"
+
+- The question counts as a **stuck point**. Record the map cell and what the player was asking.
+- Still stuck after **60 seconds**: give one standard hint and record it as an **assist**.
+- About to give up: the hint can be given earlier, recorded as an assist with the note "early".
+
+**Tools**
+
+- **OBS Studio** to record the screen and microphone
+- **Observation sheet** with a task checklist (T1–T6), a behaviour checklist (O1–O4), one row per resource (R1–R6), and an event log: timestamp, event type, note
+- **Top-down map** of each level, with the six resource locations and a labelled grid (A1, A2, B1, ...), for
+  drawing the player's path and marking deaths and stuck points
+
+#### Group B: Questionnaire (Querying)
+
+All answers come from the Google Form and are **self-reported**:
+
+| Data                                                                   | Type                       | How it is collected                      |
+|------------------------------------------------------------------------|----------------------------|------------------------------------------|
+| miniPXI scores (11 constructs, −3 to +3)                               | Quantitative               | Google Form, Section B                   |
+| Likert answers on controls, oxygen, difficulty, navigation, atmosphere | Quantitative               | Google Form, Section C                   |
+| Number of oxygen deaths, desert reached, ending seen                   | Quantitative               | Google Form, Section C                   |
+| Per resource (R1–R6): found, how hard to find (1–5)                    | Quantitative               | Google Form, Section D                   |
+| Open-text answers (hardest resource, most enjoyable and frustrating part, one change) | Qualitative | Google Form, Section D                   |
 
 ### Data Analysis
 
