@@ -102,3 +102,11 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
 Assets/Resources*
+
+# TextMeshPro dynamic font atlases
+# The *SDF.asset font files use Dynamic atlas population, so Unity rewrites them
+# whenever text renders on a dev's machine. They must stay tracked (scenes reference
+# them), so .gitignore alone cannot hide those edits. Each dev runs once:
+#   git ls-files -z "*SDF.asset" | xargs -0 git update-index --skip-worktree
+# To commit an intentional font change, undo it first:
+#   git ls-files -z "*SDF.asset" | xargs -0 git update-index --no-skip-worktree
