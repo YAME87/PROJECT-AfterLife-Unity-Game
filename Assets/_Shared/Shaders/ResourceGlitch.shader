@@ -15,12 +15,16 @@ Shader "Custom/ResourceGlitchLit"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderType"="Transparent" "Queue"="Transparent" "IgnoreProjector"="True" }
         LOD 100
 
         Pass
         {
             Tags { "LightMode"="ForwardBase" }
+
+            // Base Color alpha controls the transparency.
+            Blend SrcAlpha OneMinusSrcAlpha
+            ZWrite Off
 
             CGPROGRAM
             #pragma vertex vert
@@ -30,7 +34,7 @@ Shader "Custom/ResourceGlitchLit"
             #pragma multi_compile_fwdbase
 
             #include "UnityCG.cginc"
-            #include "Lighting.cginc"
+          
 
             struct appdata
             {
@@ -152,18 +156,10 @@ Shader "Custom/ResourceGlitchLit"
                 float normalDotLight = saturate(dot(normalDirection, lightDirection));
 
                 float3 ambientLight = UNITY_LIGHTMODEL_AMBIENT.rgb * AMBIENT_STRENGTH;
-                float3 directLight = _LightColor0.rgb * normalDotLight;
-                float3 litColour = albedo * (ambientLight + directLight);
+                
 
-                if (isGlitch)
-                {
-                    litColour *= GLITCH_BRIGHTNESS;
-                }
-
-                fixed4 col = fixed4(
-                    litColour,
-                    textureColour.a * _Color.a
-                );
+                fixed4 col = fixed4(_Color.rgb, _Color.a * textureColour.a);
+                
 
                 UNITY_APPLY_FOG(i.fogCoord, col);
                 return col;

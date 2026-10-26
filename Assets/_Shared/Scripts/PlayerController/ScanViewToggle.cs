@@ -23,7 +23,13 @@ namespace Afterlife.Player
         [SerializeField, Range(0.05f, 1.5f)] private float transitionDuration = 0.3f;
         [SerializeField] private bool startInScanView;
 
+        [Header("Scanner Reveal")]
+        [Tooltip("Only objects within this distance of the player show the scanner "
+                 + "reveal. 0 = no limit. Applies to every ScannerRevealTarget.")]
+        [SerializeField, Min(0f)] private float revealDistance = 30f;
+
         public bool IsScanViewActive { get; private set; }
+        public float RevealDistance => revealDistance;
         public float NormalFieldOfView => normalFieldOfView;
         public float ScanFieldOfView => scanFieldOfView;
         public float TransitionDuration => transitionDuration;

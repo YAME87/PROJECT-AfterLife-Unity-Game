@@ -1,5 +1,6 @@
 using Afterlife.Interaction;
 using Afterlife.Player;
+using Afterlife.Scanning;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -9,24 +10,11 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         GameManager.ResourceRarity.Common;
     [SerializeField] private GameManager.RequiredResource requiredResource =
         GameManager.RequiredResource.None;
-    
-    [Header("Scan Completion Visual")]
-    [SerializeField] private Renderer resourceRenderer;
-    [SerializeField] private Material scannedMaterial;
-    [SerializeField] private GameObject scanEffectObject;
 
     private bool collected;
 
     public GameManager.ResourceRarity Rarity => rarity;
     public bool IsCollected => collected;
-
-    private void Awake()
-    {
-        if (resourceRenderer == null)
-        {
-            resourceRenderer = GetComponent<Renderer>();
-        }
-    }
 
     public void Scan(GameObject scanner)
     {
@@ -56,23 +44,15 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
 
         collected = true;
         manager.CollectResource(rarity, requiredResource);
-        CompleteScanVisual();
+        // The scanned material and effect live on ScannerRevealTarget.
+        if (TryGetComponent(out ScannerRevealTarget revealTarget))
+        {
+            revealTarget.MarkScanned();
+        }
+
         if (rarity == GameManager.ResourceRarity.Tutorial) ShowTutorialPlantGlow();
 
         Debug.Log("Successfully scanned " + rarity + " resource: " + name, this);
-    }
-
-    private void CompleteScanVisual()
-    {
-        if (resourceRenderer != null && scannedMaterial != null)
-        {
-            resourceRenderer.sharedMaterial = scannedMaterial;
-        }
-
-        if (scanEffectObject != null)
-        {
-            scanEffectObject.SetActive(false);
-        }
     }
 
     private void ShowTutorialPlantGlow()
