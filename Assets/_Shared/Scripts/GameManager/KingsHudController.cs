@@ -5,9 +5,6 @@ using UnityEngine;
 public sealed class KingsHudController : MonoBehaviour
 {
     private HudPanel hud;
-    private int lastCommonCount = -1;
-    private int lastRareCount = -1;
-    private int lastEpicCount = -1;
     private GameManager.GameState? lastState;
     private bool lastHazardActive;
     private bool lastTutorialPaused;
@@ -36,16 +33,6 @@ public sealed class KingsHudController : MonoBehaviour
             : 0f);
         hud.SetRemainingSeconds(gameManager.currentOxygen);
 
-        if (lastCommonCount != gameManager.currentCommonResourceCount ||
-            lastRareCount != gameManager.currentRareResourceCount ||
-            lastEpicCount != gameManager.currentEpicResourceCount)
-        {
-            RefreshResourceChecklist(gameManager);
-            lastCommonCount = gameManager.currentCommonResourceCount;
-            lastRareCount = gameManager.currentRareResourceCount;
-            lastEpicCount = gameManager.currentEpicResourceCount;
-        }
-
         bool hazardActive = gameManager.currentToxicityExposureRate > 0f;
         if (lastState != gameManager.currentState || lastHazardActive != hazardActive ||
             lastTutorialPaused != gameManager.IsTutorialOxygenPaused ||
@@ -57,22 +44,6 @@ public sealed class KingsHudController : MonoBehaviour
             lastTutorialPaused = gameManager.IsTutorialOxygenPaused;
             lastTutorialScanned = gameManager.HasTutorialPlantBeenScanned;
         }
-    }
-
-    private void RefreshResourceChecklist(GameManager gameManager)
-    {
-        hud.SetChecklistItem(0, "MINERAL DEPOSIT",
-            gameManager.HasCollected(GameManager.RequiredResource.MineralDeposit));
-        hud.SetChecklistItem(1, "FOSSILS",
-            gameManager.HasCollected(GameManager.RequiredResource.Fossils));
-        hud.SetChecklistItem(2, "ANCIENT TECH FRAGMENT",
-            gameManager.HasCollected(GameManager.RequiredResource.AncientTechFragment));
-        hud.SetChecklistItem(3, "ALIEN FLORA SAMPLE",
-            gameManager.HasCollected(GameManager.RequiredResource.AlienFloraSample));
-        hud.SetChecklistItem(4, "ENERGY GENERATOR",
-            gameManager.HasCollected(GameManager.RequiredResource.EnergyGenerator));
-        hud.SetChecklistItem(5, "ENVIRONMENTAL DATA",
-            gameManager.HasCollected(GameManager.RequiredResource.EnvironmentalData));
     }
 
     private void RefreshInformation(GameManager.GameState state)
@@ -87,7 +58,7 @@ public sealed class KingsHudController : MonoBehaviour
                 else if (GameManager.Instance != null && GameManager.Instance.currentToxicityExposureRate > 0f)
                     hud.SetInformation("TOXIC REGION", "Toxicity is rising; leave the fog");
                 else
-                    hud.SetInformation("INFORMATION", "Scan any two Common, two Rare and two Epic samples");
+                    hud.SetInformation("INFORMATION", "Scan the samples you find. Hold E for the resource book");
                 break;
             case GameManager.GameState.Paused:
                 hud.SetInformation("MISSION PAUSED", "Resume when ready");

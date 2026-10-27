@@ -72,6 +72,13 @@ namespace Afterlife.Player
 
         private void Update()
         {
+            // Anything that takes over the screen (dialogue, ending, pause, death)
+            // closes scan view; it stays closed until Q is pressed again.
+            if (IsScanViewActive && IsGameOutOfPlay())
+            {
+                SetScanView(false);
+            }
+
             bool scanPressed = false;
 
             if (CanProcessGameplayInput())
@@ -187,6 +194,13 @@ namespace Afterlife.Player
             playerCamera.fieldOfView = value;
         }
 
+        private static bool IsGameOutOfPlay()
+        {
+            global::GameManager manager = global::GameManager.Instance;
+            return manager != null &&
+                   manager.currentState != global::GameManager.GameState.Playing;
+        }
+
         private bool CanProcessGameplayInput()
         {
             if (controlState != null)
@@ -207,7 +221,8 @@ namespace Afterlife.Player
                 return;
             }
 
-            transitionElapsedTime += Time.deltaTime;
+            // Unscaled, so the view still eases back while a dialogue holds Time.timeScale at 0.
+            transitionElapsedTime += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(transitionElapsedTime / transitionDuration);
 
             // Smoothstep easing starts and ends gently instead of moving at a constant speed.

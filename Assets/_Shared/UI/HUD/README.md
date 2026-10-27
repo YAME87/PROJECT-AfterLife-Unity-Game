@@ -20,7 +20,6 @@ Keep a reference to `Kings.UI.HudPanel`, then call:
 hud.SetProgress(currentOxygen / maxOxygen);
 hud.SetRemainingSeconds(timeLeft);
 hud.SetInformation("OXYGEN LOW", "Return to the habitat");
-hud.SetChecklistItem(0, "COLLECT BLUE SAMPLE", true);
 ```
 
 `SetProgress` accepts a value from 0 to 1. The bar changes from green to amber
@@ -30,7 +29,7 @@ if gameplay time scale changes.
 ## Editing
 
 HUD content and colours are serialized on the `Kings HUD` object. After editing
-the checklist in the Inspector, use the component context menu `Rebuild HUD` to
+them in the Inspector, use the component context menu `Rebuild HUD` to
 refresh the generated child objects.
 
 Drag any Unity Font asset imported from a `.ttf` or `.otf` file into the

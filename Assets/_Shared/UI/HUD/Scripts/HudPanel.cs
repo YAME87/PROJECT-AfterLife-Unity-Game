@@ -11,13 +11,6 @@ namespace Kings.UI
     [RequireComponent(typeof(RectTransform))]
     public sealed class HudPanel : MonoBehaviour
     {
-        [Serializable]
-        public sealed class ChecklistItem
-        {
-            public string label = "PRODUCT";
-            public bool completed;
-        }
-
         [Header("HUD Data")]
         [SerializeField, Range(0f, 1f)] private float progress = 0.72f;
         [SerializeField, Range(0f, 1f)] private float toxicityProgress;
@@ -25,22 +18,12 @@ namespace Kings.UI
         [SerializeField] private bool countDown = true;
         [SerializeField] private string information = "INFORMATION";
         [SerializeField] private string informationDetail = "Find the six missing samples";
-        [SerializeField] private List<ChecklistItem> checklist = new List<ChecklistItem>
-        {
-            new ChecklistItem { label = "PRODUCT 1", completed = true },
-            new ChecklistItem { label = "PRODUCT 2" },
-            new ChecklistItem { label = "PRODUCT 3" },
-            new ChecklistItem { label = "PRODUCT 4" },
-            new ChecklistItem { label = "PRODUCT 5" },
-            new ChecklistItem { label = "PRODUCT 6" }
-        };
 
         [Header("Palette")]
         [SerializeField] private Color textColor = new Color(0.91f, 0.98f, 1f, 1f);
         [SerializeField] private Color trackColor = new Color(0.76f, 0.96f, 0.98f, 0.9f);
         [SerializeField] private Color progressColor = new Color(0.18f, 0.93f, 0.55f, 1f);
         [SerializeField] private Color toxicityColor = new Color(0.83f, 0.25f, 0.41f, 1f);
-        [SerializeField] private Color completedColor = new Color(0.18f, 0.93f, 0.55f, 1f);
 
         [Header("Progress Bar")]
         [SerializeField, Min(0f)] private float progressCornerRadius = 21f;
@@ -56,7 +39,6 @@ namespace Kings.UI
         private Charles.UI.HudStatusBarGraphic statusBar;
         private TextMeshProUGUI timerText;
         private TextMeshProUGUI informationText;
-        private RectTransform checklistContent;
         private TMP_FontAsset resolvedFont;
         private bool built;
 
@@ -133,18 +115,6 @@ namespace Kings.UI
             RefreshInformation();
         }
 
-        public void SetChecklistItem(int index, string label, bool completed)
-        {
-            if (index < 0 || index >= checklist.Count)
-            {
-                return;
-            }
-
-            checklist[index].label = label;
-            checklist[index].completed = completed;
-            RebuildChecklist();
-        }
-
         [ContextMenu("Rebuild HUD")]
         public void Build()
         {
@@ -164,7 +134,6 @@ namespace Kings.UI
             root.offsetMax = Vector2.zero;
 
             BuildProgressBar();
-            BuildChecklist();
             BuildTimer();
             BuildInformation();
             built = true;
@@ -199,79 +168,6 @@ namespace Kings.UI
                 image.sprite = statusIcons[i];
                 image.raycastTarget = false;
             }
-        }
-
-        private void BuildChecklist()
-        {
-            float height = 60f + checklist.Count * 44f;
-            RectTransform panel = CreateRect("Checklist", transform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-20f, -34f), new Vector2(420f, height));
-
-            TextMeshProUGUI heading = CreateText("Heading", panel, "OBJECTIVES", 26f, FontStyles.Bold, TextAlignmentOptions.MidlineLeft);
-            SetRect(heading.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -52f), Vector2.zero);
-
-            checklistContent = CreateRect("Items", panel, new Vector2(0f, 0f), new Vector2(1f, 1f), Vector2.zero, Vector2.zero);
-            checklistContent.offsetMin = Vector2.zero;
-            checklistContent.offsetMax = new Vector2(0f, -60f);
-            RebuildChecklist();
-        }
-
-        private void RebuildChecklist()
-        {
-            if (checklistContent == null)
-            {
-                return;
-            }
-
-            ClearChildren(checklistContent);
-            for (int i = 0; i < checklist.Count; i++)
-            {
-                ChecklistItem item = checklist[i];
-                float top = -i * 44f;
-                RectTransform row = CreateRect($"Item {i + 1}", checklistContent, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, top), new Vector2(0f, 40f));
-
-                RectTransform box = CreateRect("Check", row, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(24f, 24f));
-                Image boxGraphic = box.gameObject.AddComponent<Image>();
-                ConfigureImage(boxGraphic, item.completed ? completedColor : new Color(textColor.r, textColor.g, textColor.b, 0.28f), 4f);
-
-                if (item.completed)
-                {
-                    TextMeshProUGUI tick = CreateText("Tick", box, "✓", 18f, FontStyles.Bold, TextAlignmentOptions.Center);
-                    SetRect(tick.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-                    CreateCheckmark(box);
-                }
-
-                TextMeshProUGUI label = CreateText("Label", row, item.label, 22f, FontStyles.Normal, TextAlignmentOptions.MidlineLeft);
-                SetRect(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(42f, 0f), Vector2.zero);
-                label.color = item.completed ? new Color(textColor.r, textColor.g, textColor.b, 0.62f) : textColor;
-            }
-
-        }
-
-        private void CreateCheckmark(RectTransform parent)
-        {
-            CreateCheckmarkStroke("Check Short", parent, new Vector2(-3.5f, -1f), new Vector2(8f, 2.5f), -45f);
-            CreateCheckmarkStroke("Check Long", parent, new Vector2(3f, 1f), new Vector2(14f, 2.5f), 50f);
-        }
-
-        private void CreateCheckmarkStroke(
-            string objectName,
-            RectTransform parent,
-            Vector2 position,
-            Vector2 size,
-            float angle)
-        {
-            RectTransform stroke = CreateRect(
-                objectName,
-                parent,
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                position,
-                size);
-            stroke.localRotation = Quaternion.Euler(0f, 0f, angle);
-
-            Image graphic = stroke.gameObject.AddComponent<Image>();
-            graphic.color = textColor;
-            graphic.raycastTarget = false;
         }
 
         private void BuildTimer()
