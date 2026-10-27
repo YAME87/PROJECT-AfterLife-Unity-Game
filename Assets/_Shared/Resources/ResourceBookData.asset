@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e9b627d0213e9f2b9626c5158941dc, type: 3}
+  m_Name: ResourceBookData
+  m_EditorClassIdentifier: 
+  frameSprite: {fileID: 21300000, guid: afd727809059d2e4d888755b72968cb1, type: 3}
+  panelSize: {x: 1760, y: 990}
+  contentPadding: {x: 130, y: 110}
+  entries:
+  - resource: 3
+    title: MINERAL DEPOSIT
+    description: PLACEHOLDER - describe the mineral deposit here.
+    picture: {fileID: 0}
+  - resource: 4
+    title: FOSSILS
+    description: PLACEHOLDER - describe the fossils here.
+    picture: {fileID: 0}
+  - resource: 1
+    title: ANCIENT TECH FRAGMENT
+    description: PLACEHOLDER - describe the ancient tech fragment here.
+    picture: {fileID: 0}
+  - resource: 2
+    title: ALIEN FLORA SAMPLE
+    description: PLACEHOLDER - describe the alien flora sample here.
+    picture: {fileID: 0}
+  - resource: 5
+    title: ENERGY GENERATOR
+    description: PLACEHOLDER - describe the energy generator here.
+    picture: {fileID: 0}
+  - resource: 6
+    title: ENVIRONMENTAL DATA
+    description: PLACEHOLDER - describe the environmental data here.
+    picture: {fileID: 0}
