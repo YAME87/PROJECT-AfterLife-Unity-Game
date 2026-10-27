@@ -206,11 +206,6 @@ MonoBehaviour:
   playerCamera: {fileID: 3179898739118403062}
   scanViewToggle: {fileID: 0}
   controlState: {fileID: 0}
-  inputBindings: {fileID: 0}
-  interactionDistance: 30
-  interactionLayers:
-    serializedVersion: 2
-    m_Bits: 65
   scanDistance: 30
   scanLayers:
     serializedVersion: 2
@@ -236,6 +231,7 @@ MonoBehaviour:
   scanFieldOfView: 40
   transitionDuration: 0.3
   startInScanView: 0
+  revealDistance: 30
 --- !u!114 &5089567836525461796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,7 +312,7 @@ MonoBehaviour:
   runKey: 51
   jumpKey: 1
   scanViewKey: 31
-  interactKey: 20
+  resourceBookKey: 19
 --- !u!114 &9110000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -563,6 +559,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 449282938479515584, guid: 9eef0bb692e01b644b9fdb0527bd73d6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 608516890163053995, guid: 9eef0bb692e01b644b9fdb0527bd73d6, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -682,6 +682,10 @@ PrefabInstance:
     - target: {fileID: 3468280105204034993, guid: 9eef0bb692e01b644b9fdb0527bd73d6, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3468280105204034993, guid: 9eef0bb692e01b644b9fdb0527bd73d6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3516205091355705365, guid: 9eef0bb692e01b644b9fdb0527bd73d6, type: 3}
       propertyPath: m_Layer
@@ -904,9 +908,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1390874910001912313, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2675239340645614860, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2909819760879206691, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2941266030679964235, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
       propertyPath: m_Name
@@ -919,6 +931,10 @@ PrefabInstance:
     - target: {fileID: 3432267440818207761, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490891181291384141, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4523625355869125046, guid: 4f019e42778a8d048b90c20338032f2b, type: 3}
       propertyPath: m_Layer
