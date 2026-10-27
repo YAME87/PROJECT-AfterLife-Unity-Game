@@ -413,7 +413,7 @@ Before the player can respond, Mission Authority remotely activates the implante
 | Move | W / A / S / D |
 | Look around | Mouse move (default sensitivity) |
 | Scan or unlock a resource | Q to switch to scan mode / left mouse button to scan |
-| Interact | F |
+| Resource Book (hold) | E |
 | Pause | ESC |
 | Run | Shift |
 | Jump | Space |

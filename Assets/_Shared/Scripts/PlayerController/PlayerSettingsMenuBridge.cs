@@ -33,7 +33,7 @@ namespace Afterlife.Player
             PlayerInputAction.Jump,
             PlayerInputAction.ScanView,
             PlayerInputAction.Run,
-            PlayerInputAction.Interact
+            PlayerInputAction.ResourceBook
         };
 
         private static readonly string[] KeyTextNames =
@@ -236,6 +236,10 @@ namespace Afterlife.Player
                 TMP_Text value = FindText(controlPage, ControlValueNames[index]);
                 if (label == null || value == null)
                     return false;
+
+                // The settings prefab still names this row "Interact"; E now opens the book.
+                if (ControlLabelNames[index] == "Interact")
+                    label.text = "Resource Book";
 
                 float rowY = -(index + 2) * 55f;
                 PositionTextRow(label, rowY, false);

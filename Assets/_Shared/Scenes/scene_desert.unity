@@ -380,7 +380,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueId: tornado
   triggerOnEnter: 1
-  triggerOnInteract: 0
   triggerOnlyOnce: 1
 --- !u!135 &93467168
 SphereCollider:
@@ -2492,6 +2491,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c1a79358dde19f34aaf856658c08d72e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 785907727}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c1a79358dde19f34aaf856658c08d72e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 785907729}
   m_SourcePrefab: {fileID: 100100000, guid: c1a79358dde19f34aaf856658c08d72e, type: 3}
 --- !u!1 &785907726 stripped
 GameObject:
@@ -2535,6 +2537,28 @@ CapsuleCollider:
   m_Height: 11.731001
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &785907729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785907726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc334163b671849baba502958056b3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Scanning.ScannerRevealTarget
+  scanViewToggle: {fileID: 407907865}
+  targetRenderers: []
+  overlayMaterial: {fileID: 2100000, guid: 568e1c1435957dc45abab9304aa3c74e, type: 2}
+  fitHeightToBounds: 1
+  scannedMaterial: {fileID: 2100000, guid: ef41352d427d5114187b125219434dff, type: 2}
+  scanEffectObject: {fileID: 0}
+  revealDuration: 1.1
+  concealDuration: 0.45
+  normalRevealProgress: 0
+  scanRevealProgress: 1
 --- !u!1 &790682113
 GameObject:
   m_ObjectHideFlags: 0
@@ -8810,7 +8834,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueId: dead_body_2
   triggerOnEnter: 1
-  triggerOnInteract: 0
   triggerOnlyOnce: 1
 --- !u!1 &1142358513
 GameObject:
