@@ -14,6 +14,7 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
     private bool collected;
 
     public GameManager.ResourceRarity Rarity => rarity;
+    public GameManager.RequiredResource RequiredResource => requiredResource;
     public bool IsCollected => collected;
 
     public void Scan(GameObject scanner)
@@ -37,7 +38,8 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
     {
         GameManager manager = GameManager.Instance;
         if (collected || manager == null ||
-            manager.currentState != GameManager.GameState.Playing)
+            manager.currentState != GameManager.GameState.Playing ||
+            !manager.CanCollect(requiredResource))
         {
             return;
         }

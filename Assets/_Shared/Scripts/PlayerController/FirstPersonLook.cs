@@ -23,6 +23,8 @@ namespace Afterlife.Player
 
         public float MouseSensitivity => mouseSensitivity;
         public float MaximumPitch => maximumPitch;
+        public float Yaw => transform.eulerAngles.y;
+        public float Pitch => pitch;
 
         private void Awake()
         {
@@ -105,6 +107,20 @@ namespace Afterlife.Player
 
             pitch = Mathf.Clamp(pitch - pitchChange, -maximumPitch, maximumPitch);
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
+
+        /// <summary>
+        /// Points the view directly, for scripted camera turns. Mouse look carries on from here.
+        /// </summary>
+        public void SetLookAngles(float yaw, float pitchDegrees)
+        {
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            pitch = Mathf.Clamp(pitchDegrees, -maximumPitch, maximumPitch);
+
+            if (cameraPivot != null)
+            {
+                cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            }
         }
 
         public void SetMouseSensitivity(float value)
