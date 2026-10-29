@@ -1,11 +1,21 @@
 using UnityEngine;
 
+// Decides the HUD icon and the colour of the toxicity part of the oxygen bar.
+public enum HazardType
+{
+    Toxic,
+    Fire
+}
+
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Collider))]
 public sealed class HazardousArea : MonoBehaviour
 {
+    [SerializeField] private HazardType type = HazardType.Toxic;
     [SerializeField, Min(1f)] private float oxygenConsumptionMultiplier = 3f;
     [SerializeField, Min(0f)] private float toxicityPerSecond = 3f;
+
+    public HazardType Type => type;
 
     private void Start()
     {

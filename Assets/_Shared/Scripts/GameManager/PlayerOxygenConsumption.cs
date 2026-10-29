@@ -12,6 +12,7 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
     {
         public float oxygenMultiplier;
         public float toxicityPerSecond;
+        public HazardType type;
     }
 
     private readonly Dictionary<HazardousArea, HazardEffect> activeHazards = new();
@@ -38,11 +39,11 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
         }
 
         float movementMultiplier = movement.IsRunning ? runningMultiplier : 1f;
-        GetHazardEffects(out float hazardMultiplier, out float toxicityRate);
+        GetHazardEffects(out float hazardMultiplier, out float toxicityRate, out HazardType hazardType);
         float targetRate =
             gameManager.normalOxygenConsumptionRate * movementMultiplier * hazardMultiplier;
 
-        gameManager.SetToxicityExposureRate(toxicityRate);
+        gameManager.SetToxicityExposureRate(toxicityRate, hazardType);
 
         if (!Mathf.Approximately(targetRate, lastAppliedRate))
         {
@@ -58,7 +59,8 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
             activeHazards[area] = new HazardEffect
             {
                 oxygenMultiplier = Mathf.Max(1f, multiplier),
-                toxicityPerSecond = Mathf.Max(0f, toxicityPerSecond)
+                toxicityPerSecond = Mathf.Max(0f, toxicityPerSecond),
+                type = area.Type
             };
             lastAppliedRate = -1f;
         }
@@ -72,17 +74,23 @@ public sealed class PlayerOxygenConsumption : MonoBehaviour
         }
     }
 
-    private void GetHazardEffects(out float highestMultiplier, out float toxicityRate)
+    // The strongest area wins; its type is what the HUD shows.
+    private void GetHazardEffects(out float highestMultiplier, out float toxicityRate, out HazardType type)
     {
         highestMultiplier = 1f;
         toxicityRate = 0f;
+        type = HazardType.Toxic;
 
         foreach (KeyValuePair<HazardousArea, HazardEffect> hazard in activeHazards)
         {
             if (hazard.Key != null)
             {
                 highestMultiplier = Mathf.Max(highestMultiplier, hazard.Value.oxygenMultiplier);
-                toxicityRate = Mathf.Max(toxicityRate, hazard.Value.toxicityPerSecond);
+                if (hazard.Value.toxicityPerSecond > toxicityRate)
+                {
+                    toxicityRate = hazard.Value.toxicityPerSecond;
+                    type = hazard.Value.type;
+                }
             }
         }
     }

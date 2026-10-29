@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public float currentToxicity;
     public float toxicityRecoveryRate = 2f;
     public float currentToxicityExposureRate;
+    public HazardType currentHazardType;
 
     [Header("Retry")]
     [SerializeField, Min(0f)] private float retryMinimumOxygen = 20f;
@@ -314,9 +315,10 @@ public class GameManager : MonoBehaviour
         SetOxygenConsumptionRate(normalOxygenConsumptionRate);
     }
 
-    public void SetToxicityExposureRate(float rate)
+    public void SetToxicityExposureRate(float rate, HazardType type = HazardType.Toxic)
     {
         currentToxicityExposureRate = Mathf.Max(0f, rate);
+        currentHazardType = type;
     }
 
     public void LoadLevel(string sceneName)
