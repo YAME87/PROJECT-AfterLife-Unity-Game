@@ -8363,7 +8363,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 36853756532956382, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_Color.a
-      value: 0.09803922
+      value: 0.19607843
       objectReference: {fileID: 0}
     - target: {fileID: 466827251575142074, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_AnchorMax.x

@@ -1,6 +1,8 @@
 # Project AFTERLIFE — Game Design Document
 
-
+<p align="left">
+  <img src="Images/intorClip.png" width="500"><br>
+  </p>
 ## Table of Contents
 
 - [Document Information](#document-information)
