@@ -5,7 +5,6 @@ using Charles.SettingsAudio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 // Connects the reusable Charles dialogue/audio prefabs to a gameplay scene.
 [DefaultExecutionOrder(100)]
@@ -17,6 +16,8 @@ public sealed class GameFlowController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float footstepInterval = 0.48f;
 
     [Header("Ending (chip detonates, then cut back to the cabin)")]
+    [Tooltip("The FadeOverlay CanvasGroup of the scene's FadeCanvas prefab.")]
+    [SerializeField] private CanvasGroup fadeOverlay;
     [SerializeField] private string cabinSceneName = "StartScene_P";
     [SerializeField, Min(0f)] private float deathHoldTime = 1.5f;
     [SerializeField, Min(0f)] private float endingFadeTime = 1.2f;
@@ -168,7 +169,10 @@ public sealed class GameFlowController : MonoBehaviour
         if (endingStarted) return;
         endingStarted = true;
 
-        if (!Application.CanStreamedLevelBeLoaded(cabinSceneName))
+        if (fadeOverlay == null)
+            Debug.LogError("GameFlowController needs its Fade Overlay assigned for the ending.", this);
+
+        if (fadeOverlay == null || !Application.CanStreamedLevelBeLoaded(cabinSceneName))
         {
             Debug.LogWarning("Ending scene is not in the Scene List: " + cabinSceneName, this);
             gameManager.ShowDeathEffect();
@@ -186,31 +190,12 @@ public sealed class GameFlowController : MonoBehaviour
         if (gameAudio != null) gameAudio.PlayBoom();
         yield return new WaitForSecondsRealtime(deathHoldTime);
 
-        GameObject canvasObject = new GameObject("Ending Fade", typeof(RectTransform),
-            typeof(Canvas), typeof(CanvasGroup));
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 600;
-        CanvasGroup group = canvasObject.GetComponent<CanvasGroup>();
-        group.alpha = 0f;
-        group.blocksRaycasts = true;
-
-        GameObject imageObject = new GameObject("Black Overlay", typeof(RectTransform),
-            typeof(CanvasRenderer), typeof(Image));
-        RectTransform rect = imageObject.GetComponent<RectTransform>();
-        rect.SetParent(canvasObject.transform, false);
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-        imageObject.GetComponent<Image>().color = Color.black;
-
         for (float t = 0f; t < endingFadeTime; t += Time.unscaledDeltaTime)
         {
-            group.alpha = Mathf.Clamp01(t / endingFadeTime);
+            fadeOverlay.alpha = Mathf.Clamp01(t / endingFadeTime);
             yield return null;
         }
-        group.alpha = 1f;
+        fadeOverlay.alpha = 1f;
         yield return new WaitForSecondsRealtime(blackHoldTime);
 
         // The cabin scene plays the next recruit's greeting, then returns to the menu.

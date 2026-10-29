@@ -42,6 +42,8 @@ public sealed class ResourceBookPanel : MonoBehaviour
 
     private static bool hooked;
 
+    public bool IsOpen => isOpen;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Hook()
     {

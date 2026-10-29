@@ -1,84 +1,106 @@
+using Afterlife.Player;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
-// Small, temporary prompts during the first forest encounter.
+// The forest's only teaching: how to check what to collect (resource book) and how
+// to put on the scanning goggles. Movement, run and jump are left for players to find
+// themselves. Each prompt stays until the player has done what it asks.
 public sealed class ForestTutorialHints : MonoBehaviour
 {
+    [SerializeField] private CanvasGroup panel;
+    [SerializeField] private TextMeshProUGUI label;
     [SerializeField, Min(0.05f)] private float fadeDuration = 0.6f;
+    [Tooltip("Seconds of play before the first prompt appears.")]
+    [SerializeField, Min(0f)] private float startDelay = 2f;
 
-    private CanvasGroup movementHint;
+    private PlayerInputBindings bindings;
+    private ScanViewToggle scanView;
+    private ResourceBookPanel resourceBook;
+
+    private bool bookOpened;
+    private bool scanOpened;
+    private float playingTime;
+    private string shownMessage;
 
     private void Start()
     {
-        if (SceneManager.GetActiveScene().name != "scene_forest")
+        if (panel == null || label == null)
         {
+            Debug.LogError("ForestTutorialHints needs its Panel and Label assigned.", this);
             enabled = false;
             return;
         }
 
-        GameObject canvasObject = new GameObject("Forest Tutorial Hints", typeof(RectTransform),
-            typeof(Canvas), typeof(CanvasScaler));
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 90;
-        CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
-
-        movementHint = CreateHint(canvasObject.transform, "Movement and scanning",
-            "WASD  MOVE     SHIFT  RUN     SPACE  JUMP\nQ  SCAN MODE     LEFT CLICK  SCAN\nHOLD E  RESOURCE BOOK");
-        movementHint.alpha = 1f;
+        panel.alpha = 0f;
     }
 
     private void Update()
     {
         GameManager manager = GameManager.Instance;
-        if (manager == null || movementHint == null) return;
+        if (manager == null || panel == null) return;
 
         bool playing = manager.currentState == GameManager.GameState.Playing;
-        bool showMovement = playing && !manager.HasTutorialPlantBeenScanned;
+        if (playing) playingTime += Time.unscaledDeltaTime;
+
+        FindReferences();
+        if (resourceBook != null && resourceBook.IsOpen) bookOpened = true;
+        if (scanView != null && scanView.IsScanViewActive) scanOpened = true;
+
+        string message = playing && playingTime >= startDelay ? ChooseMessage(manager) : null;
+
+        // Fade out, swap the words while invisible, then fade the new prompt in.
         float step = Time.unscaledDeltaTime / fadeDuration;
-        movementHint.alpha = Mathf.MoveTowards(movementHint.alpha, showMovement ? 1f : 0f, step);
+        if (message != shownMessage)
+        {
+            panel.alpha = Mathf.MoveTowards(panel.alpha, 0f, step);
+            if (panel.alpha <= 0.01f)
+            {
+                shownMessage = message;
+                label.text = message ?? string.Empty;
+            }
+        }
+        else
+        {
+            panel.alpha = Mathf.MoveTowards(panel.alpha, message != null ? 1f : 0f, step);
+        }
     }
 
-    private static CanvasGroup CreateHint(Transform parent, string name, string message)
+    private string ChooseMessage(GameManager manager)
     {
-        GameObject panel = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer),
-            typeof(Image), typeof(CanvasGroup));
-        RectTransform rect = panel.GetComponent<RectTransform>();
-        rect.SetParent(parent, false);
-        rect.anchorMin = new Vector2(0f, 1f);
-        rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 1f);
-        rect.anchoredPosition = new Vector2(28f, -100f);
-        rect.sizeDelta = new Vector2(620f, 150f);
+        // The book covers the screen while it is held, so no prompt behind it.
+        if (resourceBook != null && resourceBook.IsOpen) return null;
 
-        Image background = panel.GetComponent<Image>();
-        background.color = new Color(0.01f, 0.04f, 0.025f, 0.78f);
-        background.raycastTarget = false;
-        CanvasGroup group = panel.GetComponent<CanvasGroup>();
-        group.blocksRaycasts = false;
-        group.interactable = false;
+        if (!bookOpened)
+            return Prompt("Hold \"" + KeyLabel(PlayerInputAction.ResourceBook) + "\"",
+                "check what resource you need to collect.");
 
-        GameObject label = new GameObject("Text", typeof(RectTransform),
-            typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-        RectTransform labelRect = label.GetComponent<RectTransform>();
-        labelRect.SetParent(rect, false);
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(16f, 10f);
-        labelRect.offsetMax = new Vector2(-16f, -10f);
-        TextMeshProUGUI text = label.GetComponent<TextMeshProUGUI>();
-        text.text = message;
-        text.fontSize = 26f;
-        text.color = new Color(0.55f, 1f, 0.72f);
-        text.alignment = TextAlignmentOptions.MidlineLeft;
-        text.enableWordWrapping = false;
-        text.raycastTarget = false;
-        return group;
+        if (!scanOpened || (!scanView.IsScanViewActive && !manager.HasTutorialPlantBeenScanned))
+            return Prompt("Press \"" + KeyLabel(PlayerInputAction.ScanView) + "\"",
+                "open your scanning goggles");
+
+        return null;
+    }
+
+    // The key is large and bold; the explanation sits on the line below at normal size.
+    private static string Prompt(string keys, string detail = "")
+    {
+        string title = "<size=40><b>" + keys + "</b></size>";
+        return detail.Length > 0 ? title + "\n" + detail : title;
+    }
+
+    private string KeyLabel(PlayerInputAction action)
+    {
+        Key key = bindings != null
+            ? bindings.GetBinding(action)
+            : PlayerInputBindings.GetSavedOrDefaultBinding(action);
+        return key.ToString().Replace("Digit", "").ToUpperInvariant();
+    }
+
+    private void FindReferences()
+    {
+        if (bindings == null) bindings = FindFirstObjectByType<PlayerInputBindings>();
+        if (scanView == null) scanView = FindFirstObjectByType<ScanViewToggle>();
+        if (resourceBook == null) resourceBook = FindFirstObjectByType<ResourceBookPanel>();
     }
 }
