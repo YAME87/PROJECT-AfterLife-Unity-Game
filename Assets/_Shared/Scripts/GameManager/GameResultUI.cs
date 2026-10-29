@@ -1,12 +1,17 @@
 using Afterlife.Scanning;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public sealed class GameResultUI : MonoBehaviour
 {
     [Header("Result Panels")]
     [SerializeField] private GameObject missionCompletePanel;
     [SerializeField] private GameObject missionFailedPanel;
+
+    [Header("Buttons (drag in, no OnClick needed)")]
+    [SerializeField] private Button retryButton;
+    [SerializeField] private Button[] mainMenuButtons;
 
     [Header("Gameplay Presentation")]
     [SerializeField] private GameObject gameplayHud;
@@ -16,6 +21,13 @@ public sealed class GameResultUI : MonoBehaviour
     [SerializeField] private string mainMenuSceneName = "StartScene_P";
 
     private GameManager.GameState? lastState;
+
+    private void Awake()
+    {
+        if (retryButton != null) retryButton.onClick.AddListener(RestartGame);
+        foreach (Button button in mainMenuButtons)
+            if (button != null) button.onClick.AddListener(ReturnToMainMenu);
+    }
 
     private void Start()
     {

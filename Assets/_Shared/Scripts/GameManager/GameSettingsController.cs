@@ -2,147 +2,364 @@ using System;
 using Afterlife.Player;
 using Charles.Dialogue;
 using Charles.SettingsAudio;
+using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-// Applies Charles's settings draft to real audio sources and persists it for WebGL.
+// The Configure screen. All layout lives in the scene; this only reads the
+// Slider / Button references it is given, so the screen can be restyled freely.
 public sealed class GameSettingsController : MonoBehaviour
 {
-    [SerializeField] private SettingsPanel settingsPanel;
+    [Serializable]
+    public class SliderRow
+    {
+        public Slider slider;
+        public TMP_Text valueLabel;
+    }
+
+    [Serializable]
+    public class KeyRow
+    {
+        public PlayerInputAction action;
+        public Button button;
+        public TMP_Text label;
+    }
+
+    [Header("Screen (keep this script OFF this object)")]
+    [SerializeField] private GameObject root;
+
+    [Header("Audio Sliders (0 - 1)")]
+    [SerializeField] private SliderRow masterVolume;
+    [SerializeField] private SliderRow musicVolume;
+    [SerializeField] private SliderRow effectsVolume;
+    [SerializeField] private SliderRow dialogueVolume;
+
+    [Header("Player Sliders")]
+    [SerializeField] private SliderRow fieldOfView;
+    [SerializeField] private SliderRow mouseSensitivity;
+
+    [Header("Key Rebinding")]
+    [SerializeField] private KeyRow[] keys;
+
+    [Header("Buttons")]
+    [SerializeField] private Button applyButton;
+    [SerializeField] private Button cancelButton;
+    [SerializeField] private Button resetButton;
+
+    [Header("Audio Targets (found automatically if empty)")]
     [SerializeField] private GameAudio gameAudio;
-    [SerializeField] private DialogueSystem dialogue;
+    [FormerlySerializedAs("dialogue")]
+    [SerializeField] private DialogueSystem dialogueSystem;
     [SerializeField] private AudioSource[] musicSources;
 
     private const string Prefix = "afterlife.settings.";
-    private SettingsDraft current;
-    private PlayerSettingsMenuBridge playerSettingsBridge;
+    private const float MinimumFieldOfView = 30f;
+    private const float MaximumFieldOfView = 90f;
+    private const float MinimumSensitivity = 0.02f;
+    private const float MaximumSensitivity = 0.20f;
 
-    public bool IsOpen => settingsPanel != null && settingsPanel.presentation != null &&
-                          settingsPanel.presentation.activeSelf;
+    private static int escapeConsumedFrame = -1;
+
+    private PlayerInputAction? listeningAction;
+    private readonly System.Collections.Generic.Dictionary<PlayerInputAction, Key> pendingKeys =
+        new System.Collections.Generic.Dictionary<PlayerInputAction, Key>();
+
+    public static bool EscapeConsumedThisFrame => escapeConsumedFrame == Time.frameCount;
+
+    public bool IsOpen => root != null && root.activeSelf;
 
     public event Action Closed;
 
     private void Awake()
     {
-        if (settingsPanel == null) settingsPanel = FindFirstObjectByType<SettingsPanel>();
         if (gameAudio == null) gameAudio = FindFirstObjectByType<GameAudio>();
-        if (dialogue == null) dialogue = FindFirstObjectByType<DialogueSystem>();
+        if (dialogueSystem == null) dialogueSystem = FindFirstObjectByType<DialogueSystem>();
 
-        playerSettingsBridge = GetComponent<PlayerSettingsMenuBridge>();
-        if (playerSettingsBridge == null)
-            playerSettingsBridge = gameObject.AddComponent<PlayerSettingsMenuBridge>();
-        playerSettingsBridge.Initialize(settingsPanel);
-
-        current = new SettingsDraft
+        Configure(fieldOfView, MinimumFieldOfView, MaximumFieldOfView, true);
+        Configure(mouseSensitivity, MinimumSensitivity, MaximumSensitivity, false);
+        foreach (SliderRow row in AllRows())
         {
-            masterVolume = PlayerPrefs.GetFloat(Prefix + "master", 0.8f),
-            musicVolume = PlayerPrefs.GetFloat(Prefix + "music", 0.6f),
-            effectsVolume = PlayerPrefs.GetFloat(Prefix + "effects", 0.8f),
-            dialogueVolume = PlayerPrefs.GetFloat(Prefix + "dialogue", 0.8f),
-            language = "English"
-        };
-        Apply(current);
-    }
+            if (row.slider != null)
+                row.slider.onValueChanged.AddListener(_ => RefreshLabels());
+        }
 
-    private void OnEnable()
-    {
-        if (settingsPanel == null) return;
-        settingsPanel.ConfirmRequested.AddListener(OnConfirmed);
-        settingsPanel.CancelRequested.AddListener(OnCancelled);
+        if (applyButton != null) applyButton.onClick.AddListener(Apply);
+        if (cancelButton != null) cancelButton.onClick.AddListener(Cancel);
+        if (resetButton != null) resetButton.onClick.AddListener(ResetToDefaults);
+
+        if (keys != null)
+        {
+            foreach (KeyRow row in keys)
+            {
+                if (row.button == null) continue;
+                KeyRow captured = row;
+                row.button.onClick.AddListener(() => BeginRebind(captured.action));
+            }
+        }
+
+        ApplyAudio(SavedVolume("master", 0.8f), SavedVolume("music", 0.6f),
+                   SavedVolume("effects", 0.8f), SavedVolume("dialogue", 0.8f));
     }
 
     private void Start()
     {
-        EnsureFullScreenBackground();
-        if (settingsPanel != null && settingsPanel.presentation != null)
-            settingsPanel.presentation.SetActive(false);
+        if (root != null) root.SetActive(false);
     }
 
-    private void EnsureFullScreenBackground()
+    private void Update()
     {
-        if (settingsPanel == null || settingsPanel.display == null) return;
-        RectTransform canvas = settingsPanel.display.transform.parent as RectTransform;
-        if (canvas == null || canvas.Find("Full Screen Green Background") != null) return;
-
-        GameObject backdrop = new GameObject("Full Screen Green Background",
-            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        RectTransform rect = backdrop.GetComponent<RectTransform>();
-        rect.SetParent(canvas, false);
-        rect.SetAsFirstSibling();
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
-
-        Image image = backdrop.GetComponent<Image>();
-        image.color = new Color(0.13333334f, 0.65882355f, 0.23529412f, 1f);
-        image.raycastTarget = false;
-    }
-
-    private void OnDisable()
-    {
-        if (settingsPanel == null) return;
-        settingsPanel.ConfirmRequested.RemoveListener(OnConfirmed);
-        settingsPanel.CancelRequested.RemoveListener(OnCancelled);
+        if (IsOpen && listeningAction.HasValue)
+            ReadRebindKey();
     }
 
     public void Open()
     {
-        if (settingsPanel == null)
+        if (root == null)
         {
-            Debug.LogWarning("No Charles SettingsPanel is assigned.", this);
+            Debug.LogWarning("GameSettingsController has no Root assigned.", this);
             return;
         }
 
-        settingsPanel.SetDraft(current);
-        settingsPanel.Open();
+        LoadSavedValues();
+        root.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
-    public void Cancel()
+    public void Apply()
     {
-        if (settingsPanel != null) settingsPanel.Cancel();
-    }
+        PlayerPrefs.SetFloat(Prefix + "master", Value(masterVolume, 0.8f));
+        PlayerPrefs.SetFloat(Prefix + "music", Value(musicVolume, 0.6f));
+        PlayerPrefs.SetFloat(Prefix + "effects", Value(effectsVolume, 0.8f));
+        PlayerPrefs.SetFloat(Prefix + "dialogue", Value(dialogueVolume, 0.8f));
+        ApplyAudio(Value(masterVolume, 0.8f), Value(musicVolume, 0.6f),
+                   Value(effectsVolume, 0.8f), Value(dialogueVolume, 0.8f));
 
-    private void OnConfirmed(SettingsDraft draft)
-    {
-        current = draft.Copy();
-        Apply(current);
-        PlayerPrefs.SetFloat(Prefix + "master", current.masterVolume);
-        PlayerPrefs.SetFloat(Prefix + "music", current.musicVolume);
-        PlayerPrefs.SetFloat(Prefix + "effects", current.effectsVolume);
-        PlayerPrefs.SetFloat(Prefix + "dialogue", current.dialogueVolume);
-        PlayerPrefs.Save();
-        Closed?.Invoke();
-    }
-
-    private void OnCancelled()
-    {
-        Closed?.Invoke();
-    }
-
-    private void Apply(SettingsDraft draft)
-    {
-        AudioListener.volume = Mathf.Clamp01(draft.masterVolume);
-        if (gameAudio != null)
+        float fov = Value(fieldOfView, PlayerSettingsAdapter.FallbackNormalFieldOfView);
+        float sensitivity = Value(mouseSensitivity, PlayerSettingsAdapter.FallbackMouseSensitivity);
+        PlayerSettingsAdapter adapter = FindFirstObjectByType<PlayerSettingsAdapter>();
+        if (adapter != null)
         {
-            SetSourceVolume(gameAudio.windSource, draft.effectsVolume);
-            SetSourceVolume(gameAudio.tornadoSource, draft.effectsVolume);
-            SetSourceVolume(gameAudio.warningSource, draft.effectsVolume);
-            SetSourceVolume(gameAudio.effectsSource, draft.effectsVolume);
+            adapter.SetNormalFieldOfView(fov);
+            adapter.SetMouseSensitivity(sensitivity);
+        }
+        else
+        {
+            PlayerPrefs.SetFloat(PlayerSettingsAdapter.NormalFovPreference, fov);
+            PlayerPrefs.SetFloat(PlayerSettingsAdapter.SensitivityPreference, sensitivity);
         }
 
-        if (dialogue != null)
-            SetSourceVolume(dialogue.voiceSource, draft.dialogueVolume);
+        PlayerInputBindings bindings = FindFirstObjectByType<PlayerInputBindings>();
+        foreach (var pair in pendingKeys)
+        {
+            if (bindings != null)
+                bindings.SetBinding(pair.Key, pair.Value);
+            else
+                PlayerPrefs.SetInt(PlayerInputBindings.GetPreferenceKey(pair.Key), (int)pair.Value);
+        }
+
+        PlayerPrefs.Save();
+        Close();
+    }
+
+    public void Cancel()
+    {
+        Close();
+    }
+
+    // Puts defaults on screen only; the player still has to press Apply.
+    public void ResetToDefaults()
+    {
+        Set(masterVolume, 0.8f);
+        Set(musicVolume, 0.6f);
+        Set(effectsVolume, 0.8f);
+        Set(dialogueVolume, 0.8f);
+        Set(fieldOfView, PlayerSettingsAdapter.FallbackNormalFieldOfView);
+        Set(mouseSensitivity, PlayerSettingsAdapter.FallbackMouseSensitivity);
+
+        if (keys != null)
+            foreach (KeyRow row in keys)
+                pendingKeys[row.action] = PlayerInputBindings.GetDefaultBinding(row.action);
+
+        listeningAction = null;
+        RefreshLabels();
+    }
+
+    private void Close()
+    {
+        listeningAction = null;
+        if (root != null) root.SetActive(false);
+        Closed?.Invoke();
+    }
+
+    private void LoadSavedValues()
+    {
+        Set(masterVolume, SavedVolume("master", 0.8f));
+        Set(musicVolume, SavedVolume("music", 0.6f));
+        Set(effectsVolume, SavedVolume("effects", 0.8f));
+        Set(dialogueVolume, SavedVolume("dialogue", 0.8f));
+
+        PlayerSettingsAdapter adapter = FindFirstObjectByType<PlayerSettingsAdapter>();
+        Set(fieldOfView, adapter != null
+            ? adapter.NormalFieldOfView
+            : PlayerPrefs.GetFloat(PlayerSettingsAdapter.NormalFovPreference,
+                                   PlayerSettingsAdapter.FallbackNormalFieldOfView));
+        Set(mouseSensitivity, adapter != null
+            ? adapter.MouseSensitivity
+            : PlayerPrefs.GetFloat(PlayerSettingsAdapter.SensitivityPreference,
+                                   PlayerSettingsAdapter.FallbackMouseSensitivity));
+
+        PlayerInputBindings bindings = FindFirstObjectByType<PlayerInputBindings>();
+        pendingKeys.Clear();
+        if (keys != null)
+        {
+            foreach (KeyRow row in keys)
+            {
+                pendingKeys[row.action] = bindings != null
+                    ? bindings.GetBinding(row.action)
+                    : PlayerInputBindings.GetSavedOrDefaultBinding(row.action);
+            }
+        }
+
+        listeningAction = null;
+        RefreshLabels();
+    }
+
+    private void RefreshLabels()
+    {
+        SetText(masterVolume, Percent(masterVolume));
+        SetText(musicVolume, Percent(musicVolume));
+        SetText(effectsVolume, Percent(effectsVolume));
+        SetText(dialogueVolume, Percent(dialogueVolume));
+        SetText(fieldOfView, Mathf.RoundToInt(Value(fieldOfView, 0f)) + " deg");
+        SetText(mouseSensitivity, Value(mouseSensitivity, 0f).ToString("0.00"));
+
+        if (keys == null) return;
+        foreach (KeyRow row in keys)
+        {
+            TMP_Text text = KeyLabel(row);
+            if (text == null || !pendingKeys.TryGetValue(row.action, out Key key)) continue;
+            text.text = listeningAction == row.action ? "Press key..." : FormatKey(key);
+        }
+    }
+
+    private void BeginRebind(PlayerInputAction action)
+    {
+        listeningAction = action;
+        RefreshLabels();
+    }
+
+    private void ReadRebindKey()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        foreach (KeyControl control in keyboard.allKeys)
+        {
+            if (!control.wasPressedThisFrame) continue;
+
+            Key key = control.keyCode;
+            if (key == Key.Escape)
+            {
+                // Esc only cancels the rebind, it must not also close the screen.
+                escapeConsumedFrame = Time.frameCount;
+                listeningAction = null;
+            }
+            else if (PlayerInputBindings.IsValidBinding(key))
+            {
+                SetPendingKey(listeningAction.Value, key);
+            }
+            RefreshLabels();
+            return;
+        }
+    }
+
+    // A key already used by another action is swapped, so no action ends up unbound.
+    private void SetPendingKey(PlayerInputAction action, Key newKey)
+    {
+        Key previous = pendingKeys[action];
+        foreach (KeyRow row in keys)
+        {
+            if (row.action != action && pendingKeys[row.action] == newKey)
+            {
+                pendingKeys[row.action] = previous;
+                break;
+            }
+        }
+        pendingKeys[action] = newKey;
+        listeningAction = null;
+    }
+
+    private void ApplyAudio(float master, float music, float effects, float dialogueLevel)
+    {
+        AudioListener.volume = Mathf.Clamp01(master);
+        if (gameAudio != null)
+        {
+            SetSourceVolume(gameAudio.windSource, effects);
+            SetSourceVolume(gameAudio.tornadoSource, effects);
+            SetSourceVolume(gameAudio.warningSource, effects);
+            SetSourceVolume(gameAudio.effectsSource, effects);
+        }
+
+        if (dialogueSystem != null)
+            SetSourceVolume(dialogueSystem.voiceSource, dialogueLevel);
 
         if (musicSources != null)
             foreach (AudioSource source in musicSources)
-                SetSourceVolume(source, draft.musicVolume);
+                SetSourceVolume(source, music);
     }
+
+    private static float SavedVolume(string key, float fallback) =>
+        PlayerPrefs.GetFloat(Prefix + key, fallback);
 
     private static void SetSourceVolume(AudioSource source, float value)
     {
         if (source != null) source.volume = Mathf.Clamp01(value);
+    }
+
+    private SliderRow[] AllRows() =>
+        new[] { masterVolume, musicVolume, effectsVolume, dialogueVolume, fieldOfView, mouseSensitivity };
+
+    private static void Configure(SliderRow row, float min, float max, bool wholeNumbers)
+    {
+        if (row == null || row.slider == null) return;
+        row.slider.minValue = min;
+        row.slider.maxValue = max;
+        row.slider.wholeNumbers = wholeNumbers;
+    }
+
+    private static float Value(SliderRow row, float fallback) =>
+        row != null && row.slider != null ? row.slider.value : fallback;
+
+    private static void Set(SliderRow row, float value)
+    {
+        if (row != null && row.slider != null) row.slider.SetValueWithoutNotify(value);
+    }
+
+    private static void SetText(SliderRow row, string text)
+    {
+        if (row != null && row.valueLabel != null) row.valueLabel.text = text;
+    }
+
+    private static string Percent(SliderRow row) => Mathf.RoundToInt(Value(row, 0f) * 100f) + "%";
+
+    private static TMP_Text KeyLabel(KeyRow row) =>
+        row.label != null ? row.label
+        : row.button != null ? row.button.GetComponentInChildren<TMP_Text>(true)
+        : null;
+
+    private static string FormatKey(Key key)
+    {
+        return key switch
+        {
+            Key.LeftShift => "Shift",
+            Key.RightShift => "Right Shift",
+            Key.LeftCtrl => "Ctrl",
+            Key.RightCtrl => "Right Ctrl",
+            _ => key.ToString()
+        };
     }
 }

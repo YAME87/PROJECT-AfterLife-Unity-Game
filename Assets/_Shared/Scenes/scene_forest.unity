@@ -4105,6 +4105,7 @@ MonoBehaviour:
   currentToxicity: 0
   toxicityRecoveryRate: 2
   currentToxicityExposureRate: 0
+  currentHazardType: 0
   retryMinimumOxygen: 20
   tutorialStartingOxygen: 15
   tutorialPlantOxygenReward: 30
@@ -4146,9 +4147,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21220f706e9746d2b88d907032549667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSettingsController
-  settingsPanel: {fileID: 1397435263}
+  root: {fileID: 0}
+  masterVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  musicVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  effectsVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  dialogueVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  fieldOfView:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  mouseSensitivity:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  keys: []
+  applyButton: {fileID: 0}
+  cancelButton: {fileID: 0}
+  resetButton: {fileID: 0}
   gameAudio: {fileID: 1114540055}
-  dialogue: {fileID: 589574784}
+  dialogueSystem: {fileID: 589574784}
   musicSources:
   - {fileID: 1428221531}
 --- !u!114 &1176650381
@@ -5321,11 +5344,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 153018028224698570, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 153018028224698570, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 153018028224698570, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_SizeDelta.x
@@ -5333,7 +5356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 153018028224698570, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -0.5341797
       objectReference: {fileID: 0}
     - target: {fileID: 308278318814101510, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -5402,6 +5425,10 @@ PrefabInstance:
     - target: {fileID: 4574627337124383509, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_Name
       value: SettingsPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574627337124383509, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5187930836457372367, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -5516,17 +5543,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
---- !u!114 &1397435263 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4450054471490678776, guid: fb34dcfeba11144b9af56b45c146bfec, type: 3}
-  m_PrefabInstance: {fileID: 1397435262}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 195c3777ab33c46a6bb396dedfea0bc6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Charles.SettingsAudio.SettingsPanel
 --- !u!1 &1401871503
 GameObject:
   m_ObjectHideFlags: 0
@@ -8192,9 +8208,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21220f706e9746d2b88d907032549667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameSettingsController
-  settingsPanel: {fileID: 1397435263}
+  root: {fileID: 0}
+  masterVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  musicVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  effectsVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  dialogueVolume:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  fieldOfView:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  mouseSensitivity:
+    slider: {fileID: 0}
+    valueLabel: {fileID: 0}
+  keys: []
+  applyButton: {fileID: 0}
+  cancelButton: {fileID: 0}
+  resetButton: {fileID: 0}
   gameAudio: {fileID: 1114540055}
-  dialogue: {fileID: 589574784}
+  dialogueSystem: {fileID: 589574784}
   musicSources:
   - {fileID: 1428221531}
 --- !u!4 &1889813856
@@ -9383,6 +9421,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1607034898861956138, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1800890833153042593, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9574,6 +9616,10 @@ PrefabInstance:
     - target: {fileID: 4003000297543942349, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4490964733244874782, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4891535116854517324, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchorMax.y
@@ -9603,6 +9649,14 @@ PrefabInstance:
       propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4948477775080619388, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077853146612721960, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5245411100269862307, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -9722,6 +9776,10 @@ PrefabInstance:
     - target: {fileID: 5739476699331856891, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253066432274269831, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6357449813289039873, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchorMax.y
@@ -10050,6 +10108,10 @@ PrefabInstance:
     - target: {fileID: 8511815416421877146, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9065667877989975836, guid: 9a4f8a4c296ff864e9a81c38f9482243, type: 3}
+      propertyPath: m_overflowMode
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
