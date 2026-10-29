@@ -531,7 +531,7 @@ MonoBehaviour:
   criticalPulseSpeed: 1.05
   bloodTexture: {fileID: 2800000, guid: e8caaa4ac3f4240e68796bb5662cce9b, type: 3}
   isDead: 0
-  bloodOpacity: 0.262
+  bloodOpacity: 0.75
 --- !u!1001 &1764511712578956929
 PrefabInstance:
   m_ObjectHideFlags: 0

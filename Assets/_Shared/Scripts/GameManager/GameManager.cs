@@ -425,6 +425,13 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
     }
 
+    // Instant death (falling out of the map, etc.), independent of the oxygen level.
+    public void KillPlayer()
+    {
+        ShowDeathEffect();
+        FailMission();
+    }
+
     private void FailMission()
     {
         if (currentState != GameState.Playing)
@@ -432,7 +439,7 @@ public class GameManager : MonoBehaviour
 
         currentState = GameState.Failed;
 
-        Debug.Log("Mission Failed: Oxygen depleted.");
+        Debug.Log("Mission Failed.");
     }
 
     public void PauseGame()
