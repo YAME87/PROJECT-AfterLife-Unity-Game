@@ -46,6 +46,8 @@ public class PauseMenu : MonoBehaviour
 
     private void Start()
     {
+        if (gameSettings == null)
+            gameSettings = FindFirstObjectByType<GameSettingsController>(FindObjectsInactive.Include);
         if (gameSettings != null)
             gameSettings.Closed += BackToPauseMenu;
         FindGameplayUiIfNeeded();
@@ -128,7 +130,7 @@ public class PauseMenu : MonoBehaviour
     }
 
     // Called when the settings screen closes.
-    private void BackToPauseMenu()
+    public void BackToPauseMenu()
     {
         if (IsGamePaused())
             SetActive(pausePanel, true);

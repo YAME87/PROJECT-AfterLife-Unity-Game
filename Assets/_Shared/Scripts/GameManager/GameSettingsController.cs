@@ -77,6 +77,7 @@ public sealed class GameSettingsController : MonoBehaviour
     {
         if (gameAudio == null) gameAudio = FindFirstObjectByType<GameAudio>();
         if (dialogueSystem == null) dialogueSystem = FindFirstObjectByType<DialogueSystem>();
+        if (musicSources == null || musicSources.Length == 0) musicSources = FindMusicSources();
 
         Configure(fieldOfView, MinimumFieldOfView, MaximumFieldOfView, true);
         Configure(mouseSensitivity, MinimumSensitivity, MaximumSensitivity, false);
@@ -310,6 +311,14 @@ public sealed class GameSettingsController : MonoBehaviour
         if (musicSources != null)
             foreach (AudioSource source in musicSources)
                 SetSourceVolume(source, music);
+    }
+
+    // Scene music lives on an object called "Music" (same convention ForestToDesert uses).
+    private static AudioSource[] FindMusicSources()
+    {
+        GameObject music = GameObject.Find("Music");
+        AudioSource source = music != null ? music.GetComponent<AudioSource>() : null;
+        return source != null ? new[] { source } : new AudioSource[0];
     }
 
     private static float SavedVolume(string key, float fallback) =>

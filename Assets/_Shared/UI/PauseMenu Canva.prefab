@@ -1763,9 +1763,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 8578860194389901134}
   resumeButton: {fileID: 2761838950323959135}
-  settingsButton: {fileID: 0}
-  restartButton: {fileID: 0}
-  mainMenuButton: {fileID: 0}
+  settingsButton: {fileID: 6627592974807172801}
+  restartButton: {fileID: 4066048077611332127}
+  mainMenuButton: {fileID: 7836150801883962402}
   gameSettings: {fileID: 0}
   mainMenuSceneName: StartScene_P
   gameplayHud: {fileID: 0}
