@@ -19,7 +19,6 @@ Keep a reference to `Kings.UI.HudPanel`, then call:
 ```csharp
 hud.SetProgress(currentOxygen / maxOxygen);
 hud.SetRemainingSeconds(timeLeft);
-hud.SetInformation("OXYGEN LOW", "Return to the habitat");
 ```
 
 `SetProgress` accepts a value from 0 to 1. The bar changes from green to amber

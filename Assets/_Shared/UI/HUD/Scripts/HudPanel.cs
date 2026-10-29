@@ -16,8 +16,6 @@ namespace Kings.UI
         [SerializeField, Range(0f, 1f)] private float toxicityProgress;
         [SerializeField, Min(0f)] private float remainingSeconds = 600f;
         [SerializeField] private bool countDown = true;
-        [SerializeField] private string information = "INFORMATION";
-        [SerializeField] private string informationDetail = "Find the six missing samples";
 
         [Header("Palette")]
         [SerializeField] private Color textColor = new Color(0.91f, 0.98f, 1f, 1f);
@@ -38,7 +36,6 @@ namespace Kings.UI
 
         private Charles.UI.HudStatusBarGraphic statusBar;
         private TextMeshProUGUI timerText;
-        private TextMeshProUGUI informationText;
         private TMP_FontAsset resolvedFont;
         private bool built;
 
@@ -108,13 +105,6 @@ namespace Kings.UI
             RefreshTimer();
         }
 
-        public void SetInformation(string title, string detail = "")
-        {
-            information = title ?? string.Empty;
-            informationDetail = detail ?? string.Empty;
-            RefreshInformation();
-        }
-
         [ContextMenu("Rebuild HUD")]
         public void Build()
         {
@@ -135,7 +125,6 @@ namespace Kings.UI
 
             BuildProgressBar();
             BuildTimer();
-            BuildInformation();
             built = true;
             RefreshAll();
         }
@@ -177,18 +166,10 @@ namespace Kings.UI
             SetRect(timerText.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         }
 
-        private void BuildInformation()
-        {
-            RectTransform panel = CreateRect("Information", transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(580f, 76f));
-            informationText = CreateText("Information Text", panel, string.Empty, 24f, FontStyles.Bold, TextAlignmentOptions.Center);
-            SetRect(informationText.rectTransform, Vector2.zero, Vector2.one, new Vector2(0f, 7f), new Vector2(0f, -7f));
-        }
-
         private void RefreshAll()
         {
             RefreshProgress();
             RefreshTimer();
-            RefreshInformation();
         }
 
         private void RefreshProgress()
@@ -219,18 +200,6 @@ namespace Kings.UI
             int seconds = totalSeconds % 60;
             timerText.text = $"TIME  {minutes:00}:{seconds:00}";
             timerText.color = textColor;
-        }
-
-        private void RefreshInformation()
-        {
-            if (informationText == null)
-            {
-                return;
-            }
-
-            informationText.text = string.IsNullOrWhiteSpace(informationDetail)
-                ? information
-                : $"{information}\n<size=17>{informationDetail}</size>";
         }
 
         private TextMeshProUGUI CreateText(string objectName, Transform parent, string value, float fontSize, FontStyles style, TextAlignmentOptions alignment)
