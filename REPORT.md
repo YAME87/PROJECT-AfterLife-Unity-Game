@@ -466,8 +466,163 @@ runs the interview) and one observer (takes notes).
 
 ## Evaluation Report
 
-This section reports **Group B (questionnaire)**. Group A (think-aloud and interview) results are not included yet
-and are marked *pending* where the success criteria depend on them.
+This section reports the two groups in order: **Group A (think-aloud and interview, 4 participants so far)** first, then
+**Group B (questionnaire, 5 participants)**. The results of both groups are then combined into one issue log with
+proposed changes.
+
+A fifth Group A session has not been run yet, so every Group A figure is out of 4 and the success targets written "of 5"
+are scaled to percentages (see the notes in each table).
+
+### Group A: Participants and Data Quality
+
+Four participants have completed the think-aloud session and interview (n = 4). Participant codes are shortened to
+P1–P4 below.
+
+| Participant | Original code | Date | Session length (as written) |
+|-------------|---------------|------|-----------------------------|
+| P1 | P-1020-001 | 20 Oct 2026 | 11:56 – 12:12 |
+| P2 | A3 | 23 Oct 2026 | 1:34 pm – 1:46 pm |
+| P3 | A4 | 25 Oct 2026 | Start 2:37 pm, end not recorded |
+| P4 | P-1027-002 | 27 Oct 2026 | 15:48 – 16:10 |
+
+**Data issues.** The observation sheets are handwritten, so these readings need to be confirmed against the recordings.
+
+- P4's oxygen deaths are read as **16 (forest) / 5 (desert) / 21 (total)**; the digits for the forest count are hard to
+  read, but they add up to the written total.
+- P4's T5 time is read as 17:08, which is longer than the 15-minute limit (it may be 7:08). P4's session also runs 22
+  minutes by the recorded start and end times. T5 time for P4 is left out of the median.
+- P4's scan order for R4 and R5 is not clearly legible, so only "found" is used for P4 on those two resources.
+- P1's sheet marks T6 as *U* with a time of 1:50, but P1 did not find the Alien flora sample (R2). T6 is therefore counted as
+  **not completed** for P1.
+- The assist column uses ✓ and × without a legend. We read × as "no assist" and ✓ as "one assist"; this gives P1 one
+  assist on T2 and R6 and P4 one assist on T2.
+- T6 times for P2 (5:25) and P3 (9:00) are copied as written; P2's T6 time is shorter than their T5 time (9:45), so it
+  may be measured from a restart.
+- Under the plan, Group A participants could receive the standard hint after 60 seconds stuck and the "if you were the game maker, where
+  would you put it?" prompt. Their find rates are therefore **assisted**, unlike Group B.
+- P1's handwritten Chinese notes, P1's Chinese think-aloud subtitles and the interview transcripts were translated into English with an LLM, as the
+  plan states. The build version each participant played is *to be confirmed by the team*.
+
+### Group A: Quantitative Results
+
+#### Tasks T1–T6
+
+U = completed before the instruction, P = after the instruction, N = not completed. Times are elapsed play time.
+
+| Task | P1 | P2 | P3 | P4 | Completed unprompted | Median time |
+|------|----|----|----|----|----------------------|-------------|
+| T1 Start a new game | U 0:07 | U 0:23 | U 0:10 | U 0:20 | 4 of 4 | 0:15 |
+| T2 Scan the tutorial resource | U 1:44 (1 assist) | U 2:16 | U 2:00 | P 5:00 (1 assist) | 3 of 4 | 2:08 |
+| T3 Explore and stay alive | U 1:50 | U 4:45 | U 4:28 | U 3:23 | 4 of 4 | 3:56 |
+| T4 Interact with a body or object | U 2:00 | U 2:47 | U 3:07 | U 4:15 | 4 of 4 | 2:57 |
+| T5 Find the way into the desert | U 2:30 | P 9:45 (1 assist) | U 5:07 | U (time unclear) | 3 of 4 | 5:07 (3 times) |
+| T6 Complete the mission survey | N (see data issues) | U 5:25 | U 9:00 | N | 2 of 4 completed | — |
+
+T2 observations: P2 and P3 noticed the scan prompt and the oxygen increase; **P4 noticed neither** (P4's note: they did not
+know what the oxygen tank was).
+
+#### Observed behaviours O1–O4
+
+| Behaviour | Seen | Notes |
+|-----------|------|-------|
+| O1 Understands the need to find and scan resources | 4 of 4 | P2 and P3 said so aloud and scanned the tutorial sample |
+| O2 Uses Q scan mode and left click on their own | 3 of 4 on their own | P4 pressed Q only **after** the instruction |
+| O3 Approaches an object, triggers dialogue, notices it | 4 of 4 | P3: "Didn't they say no one was here?" |
+| O4 Mentions oxygen or changes behaviour because it is low | 4 of 4 | P3: "I'm dying, what do I do"; P4: "O2 consume too fast" |
+
+#### Resource discovery (G4)
+
+Found (order found, 1st–6th) per participant, next to the Group B find rate (Figure 2, in the Group B results below). Group A numbers are assisted.
+
+| Resource | P1 | P2 | P3 | P4 | Group A found | Group B found | Both groups |
+|----------|----|----|----|----|---------------|---------------|-------------|
+| R1 Ancient tech fragment | Y (1) | Y (1) | Y (1) | Y (1) | 4 of 4 | 2 of 5 | 6 of 9 |
+| R2 Alien flora sample | **N** | Y (2, 1 assist) | Y (2, 1 assist) | **N** | **2 of 4** | 2 of 5 | 4 of 9 |
+| R3 Mineral deposit | Y (3) | Y (4) | Y (3) | Y (4) | 4 of 4 | 4 of 5 | 8 of 9 |
+| R4 Fossils | Y (4) | Y (6) | Y (5) | Y | 4 of 4 | 4 of 5 | 8 of 9 |
+| R5 Energy generator | Y (2) | Y (3) | Y (4) | Y | 4 of 4 | 2 of 5 | 6 of 9 |
+| R6 Collectable environmental data | Y (5, 1 assist) | Y (5) | Y (6) | **N** | 3 of 4 | 2 of 5 | 5 of 9 |
+
+R2 (Alien flora sample) is the weakest resource in **both** groups. P1 entered the desert before reaching it and could not
+go back; P4 said they "can't find this one but know where it is located" (inside the toxic fog).
+
+#### Oxygen deaths
+
+| Participant | Forest | Desert | Total |
+|-------------|--------|--------|-------|
+| P1 | 2 | 10 | 12 |
+| P2 | 3 | 2 | 5 |
+| P3 | 6 | 5 | 11 |
+| P4 | 16 | 5 | 21 |
+| **Mean** | **6.75** | **5.5** | **12.25** |
+| **Median** | 4.5 | 5 | 11.5 |
+
+#### Stuck points
+
+| Participant | Level and cell | Time | Looking for | What happened | Assist |
+|-------------|----------------|------|-------------|---------------|--------|
+| P2 | Forest B3 | 4:25 | Next resource | Could not find the cave; did not realise there is a second map | Y |
+| P2 | Desert A2–A3 | 12:00 | Fossil | Could not easily locate the fossil | N |
+| P3 | Transition A2 | 6:20 | Exploring | Went to the second map before any scan and had to restart the game | Y |
+| P3 | Desert B2 | 12:30 | Fossil | Found the fossil but could not scan it | N |
+| P4 | G1, G2, H1, H2 (level not written) | 1:51 – 5:01 | Wandering | Beginner tutorial not noticed | Y |
+| P4 | D5 (level not written) | 8:32 | "Something in there" | The item was hard to find | Y |
+| P4 | H4 (level not written) | 15:24 | — | Dropped out of the map; needs a physical wall | N |
+
+P4 also wrote, without cells: "something inside the toxic fog" (11:09), "thought O2 tank is things to scan" (12:59) and
+"can't find the things inside the fog" (14:00). P1 has no stuck-point rows, but walked around the desert "for a long, long
+time" (interviewer note). **No map cell had 3 or more players stuck**; the fossil area (desert A2–A3 and B2) had 2.
+
+### Group A: Qualitative Results
+
+#### Interview answers (core questions)
+
+| Question | P1 | P2 | P3 | P4 |
+|----------|----|----|----|----|
+| How did you work out the controls? | Default WASD habits, glanced at Settings | Tutorial at the start; common keys | Tutorial panel, top-left | "Mouse problem, ignore"; did not know Space skips dialogue |
+| What did the bars mean? | "Information" unclear; objectives too subtle | Left: how far I can move; right: toxic area | Left: oxygen and life | Oxygen zone and poison zone; did not notice at first, then "kept staring" |
+| The time you had? | A bit short (they blame not knowing where things are) | Pretty good | Just right | "O2 depletes too fast" |
+| Was it clear where to go next? | Knew **what** to do, not **where** | "Not quite"; add a hint on where to scan | "Nah. Path wasn't clear" | "Bad at directions" |
+| Hardest resource | Fossil; the item in the tornado | Energy generator ("not look like it") and flora ("unclear in toxic") | Environmental data | The one in the toxic fog; two left |
+| The ending | Did not reach it | "Abandon body and no comment" (partly right) | "Dead and replaced by a clone of me" | Did not reach it |
+| One thing to change | Make scannable objects glow in scan mode | More cues on interactive items; cave more obvious and enterable only after scanning everything in the forest | Clearer map boundary (minimap, resource hints); vertical, more detailed tutorial panel | Slower oxygen depletion |
+
+P2 also suggested: hints on the bodies about the toxic area and resource locations, background story on the bodies, and a
+wider toxic area.
+
+#### Themes (affinity grouping)
+
+| Theme | Participants | Evidence | Representative evidence |
+|-------|--------------|----------|-------------------------|
+| **T-A. Cannot tell what is scannable** | 4 of 4 | Observed and self-reported | P3 found the fossil but could not scan it; P4 "Can I scan this?"; P1: "I basically had no way of knowing what could be scanned" |
+| **T-B. One-way cave catches players off guard** | 3 of 4 | Observed | P1 entered the desert by accident and could not collect R2; P3 restarted the game after entering the second map before any scan; P2 did not notice the cave (assist). P1's recording shows they read "There is no way back" only while crossing. |
+| **T-C. Where to go next is unclear** | 4 of 4 | Self-reported, plus P4 wandering for about 3 minutes | "Knew what to do, but not where" (P1) |
+| **T-D. Alien flora sample in the toxic fog** | 4 of 4 | Observed | 2 missed it, 2 needed an assist; P4 spent time "inside the toxic fog" |
+| **T-E. Tutorial and information are not noticed** | 3 of 4 | Observed and self-reported | P1 saw the bottom "information" text only halfway through the desert; P4 missed the beginner tutorial and Space-to-skip; P3 wants a more detailed tutorial |
+| **T-F. Oxygen runs out too quickly** | 2 of 4 (P1, P4); P2 and P3 said it was fine | Observed deaths plus self-report | Mean 12.25 deaths per player |
+| **T-G. Map boundary** | 3 of 4 | Observed (P4) and self-reported | P4 dropped out of the map; P3 asked for a clearer boundary; P1: "so this is the boundary" |
+| **T-H. Fossil is hard to identify** | 3 of 4 | Observed | Stuck points at desert A2–A3 and B2; P1: "not marked clearly enough" |
+| **T-I. Objectives do not say which area** | 2 of 4 | Observed and self-reported | P1 assumed all six objectives were in the desert; P3 noticed the checklist covers both maps |
+| **T-J. The tornado is not recognised as something to enter** | 2 of 4 | Self-reported | P1: "I originally thought it was a stone tower"; P3 rated environmental data hardest |
+| **T-K. Controls, oxygen and the story are understood** | 3 of 4 (controls and bars); P3 understood the ending | Observed and self-reported | P1 found the opening "reasonably OK"; P4 liked the toxic mechanism: "good" |
+| **T-L. Low oxygen warning is easy to miss** | 1 of 4 | Self-reported | P4: "sometimes I didn't notice the oxygen had run out, and then I died" |
+| **T-M. Mouse look and screen transitions feel choppy** | 1 of 4 | Self-reported | P4 (performance in the browser build) |
+
+### Group A: Success Criteria Results
+
+With 4 participants, a target of "≥ 4 of 5" is read as **≥ 80 %** (4 of 4) and "≥ 3 of 5" as **≥ 60 %** (3 of 4). The
+"2 or fewer of 5" critical rule is read as "half or fewer" (2 or fewer of 4).
+
+| Goal | Metric | Target | Result | Outcome |
+|------|--------|--------|--------|---------|
+| G1 | Scan the first resource in the tutorial within 2 minutes without an assist | ≥ 80 % | 1 of 4 (P3, at exactly 2:00) | **Not met** |
+| G3 | Oxygen deaths per player, forest | ≤ 2 | Mean 6.75 (1 of 4 within target) | **Not met** |
+| G3 | Oxygen deaths per player, desert | ≤ 3 | Mean 5.5 (1 of 4 within target) | **Not met** |
+| G4 | Players who found each of R1, R3, R4, R5 | ≥ 80 % | 4 of 4 each | **Met** |
+| G4 | Players who found R6 | ≥ 80 % | 3 of 4 (75 %) | Narrowly not met |
+| G4 | Players who found R2 | ≥ 80 % | 2 of 4 | **Not met** (critical rule) |
+| G5 | Players who correctly describe the ending | ≥ 60 % | 1 of 4 clearly (P3), 1 partly (P2) | **Not met** |
+| G1, G2 | Observed behaviours O1–O4 | (no target) | 4 of 4 for O1, O3, O4; 3 of 4 for O2 on their own | Informative |
 
 ### Group B: Participants and Data Quality
 
@@ -481,10 +636,10 @@ distinct completion code.
 | Comfort with keyboard and mouse (1–5) | 3, 3, 4, 5, 5 |
 | Played a first-person game before | 5 of 5 |
 | Had played or watched this game before | 0 of 5 |
-| Completion codes | **5 of 5 start with T** (did not finish within 15 minutes); counted |
+| Completion codes | **5 of 5 start with T** (did not finish within 15 minutes); |
 | Reached the desert (C14) | 3 of 5 |
 | Saw the ending (C15) | **0 of 5** |
-| Game build played | *To be confirmed by the team (date or commit)* |
+| Game build played |Commit 8aa1769|
 
 **Data issues.** All Group B answers are self-reported, and three inconsistencies are handled as follows.
 
@@ -573,7 +728,7 @@ sample."*
 | Requested changes: slower oxygen loss, a pause, camera and map edges | 3 of 5 | "Don't make oxygen be depleted so fast"; "Pause"; "The camera feels too close … The boundaries of the map are super obvious." |
 | Did not know where to go or what to scan | 1 of 5 | "I have no idea. I've just been scanning randomly …"; "I keep mashing the Q key and scanning randomly." |
 
-### Success Criteria Results (Group B part)
+### Group B: Success Criteria Results
 
 | Goal | Metric | Target | Result | Outcome |
 |------|--------|--------|--------|---------|
@@ -583,14 +738,14 @@ sample."*
 | G2 | Progress Feedback (miniPXI) | ≥ +1 | +0.6 | Not met |
 | G2 | Median of C4–C6 | ≥ 4 / 5 | 5, 5, 4 | **Met** |
 | G3 | Challenge (miniPXI) | ≥ +1 | +0.8 | Not met |
-| G3 | Oxygen deaths per player (Group A, forest / desert) | ≤ 2 / ≤ 3 | *Group A pending* (self-report: 4 of 5 reported 4 or more) | Not met on self-report |
+| G3 | Oxygen deaths per player (Group A, forest / desert) | ≤ 2 / ≤ 3 | Group A: mean 6.75 (forest), 5.5 (desert); Group B self-report: 4 of 5 reported 4 or more | **Not met** |
 | G4 | Players who found each of R1–R6 | ≥ 4 of 5 | R3, R4: 4 of 5; R1, R2, R5, R6: 2 of 5 | **Not met** for 4 of 6 |
 | G4 | Median difficulty once found, per resource | ≤ 3 | R1 and R6: 3.5; others ≤ 3 | Not met for 2 of 6 |
 | G5 | Curiosity (miniPXI) | ≥ +1 | +1.4 | **Met** |
 | G5 | Immersion (miniPXI) | ≥ +1 | +0.8 | Not met |
 | G5 | Players who correctly describe the ending | ≥ 3 of 5 | 0 of 5 saw the ending | **No data** |
 
-### Issues Found
+### Group B: Issues Found
 
 Severity follows the plan: a resource found by **2 or fewer of 5** participants is **Critical**. Other issues that rely on
 what players said are capped at **Major**.
@@ -606,14 +761,56 @@ what players said are capped at **Major**.
 | I7 | A participant asked for a pause | G1 | D10 | 1 of 5 | Minor |
 | I8 | Camera felt too close and map edges are obvious | G5 | D10 | 1 of 5 | Minor |
 
+### Combined Issue Log (Group A and Group B)
+
+Severity follows the plan: **observed** behaviour can support Critical; **self-reported** data is capped at Major unless it
+backs a missed quantitative target. The team confirms severity in the analysis meeting.
+
+| ID | Issue | Goals | Group A | Group B | Evidence | Severity |
+|----|-------|-------|---------|---------|----------|----------|
+| C1 | The one-way cave catches players unprepared: an accidental entry makes R2 unreachable or forces a restart | G4 | 3 of 4 | — | Observed | **Critical** |
+| C2 | Players cannot tell what is scannable (no feedback in scan mode) | G1, G4 | 4 of 4 | 1 of 5 ("scanning randomly"); C10 median 3 | Observed | **Critical** |
+| C3 | The Alien flora sample (toxic fog) is not found: 2 of 4 missed it, 2 needed an assist | G4, G5 | 2 of 4 found | 2 of 5 found | Observed, missed target | **Critical** |
+| C4 | R1, R5 and R6 were found by only 2 of 5 unassisted in Group B, and the tornado is not recognised as enterable | G4 | R6 found 3 of 4 (assisted) | R1, R5, R6: 2 of 5 | Missed target | **Critical** (Group B rule) |
+| C5 | Players do not know where to go next | G4 | 4 of 4 | C9 median 2; 4 of 5 rated ≤ 2 | Self-reported | Major |
+| C6 | Oxygen runs out too quickly and players die repeatedly | G3 | Mean 12.25 deaths; 2 of 4 say too fast | 4 of 5 reported 4 or more deaths | Observed deaths, self-report | Major |
+| C7 | Tutorial and information panels are not noticed; goals and progress feedback are only weakly clear | G1, G2 | 3 of 4 | Clarity of Goals +0.8, Progress Feedback +0.6 | Observed and self-reported | Major |
+| C8 | The map boundary is unclear and a player fell out of the map | G5 | 3 of 4 | 1 of 5 | Observed (P4) | Major |
+| C9 | The fossil is hard to identify | G4 | 3 of 4, two stuck points | R4 found 4 of 5 | Observed | Major |
+| C10 | The checklist does not say which area each resource is in | G2, G4 | 2 of 4 | — | Observed | Major |
+| C11 | Challenge felt uneven | G3 | — | Challenge +0.8, range −2 to +3 | Self-reported | Major |
+| C12 | The low oxygen warning is easy to miss | G2 | 1 of 4 | — | Self-reported | Minor |
+| C13 | Mouse look and screen transitions feel choppy in the browser | G1 | 1 of 4 | — | Self-reported | Minor |
+| C14 | Pause is not available or not found; Space to skip dialogue is not discoverable | G1 | 1 of 4 (Space) | 1 of 5 (pause) | Self-reported | Minor |
+| C15 | Camera felt too close | G5 | — | 1 of 5 | Self-reported | Minor |
+
+### Proposed Changes
+
+Following the plan, Critical issues come first. These are **proposals drawn from what participants suggested**; the team
+decides in the analysis meeting which to make.
+
+| Issue | Proposed change | Suggested by |
+|-------|-----------------|--------------|
+| C1 | Show a large, centred "no way back, gather everything first" message with a confirm step before the cave, make the cave easier to see, or only open it after the forest samples are scanned | P1, P2 |
+| C2 | Make scannable objects glow or highlight when the player is in scan mode | P1, P2, P3 |
+| C3 | Add a clear location hint for the Alien flora sample (for example on the bodies near the toxic area) and a visible cue inside the fog | P2, P4 |
+| C4 | Give the tornado a visible cue that it can be entered (a faint inner glow or a repeating sound) and make the energy generator easier to recognise | P1, P2 |
+| C5, C7 | Add resource-location hints, make the tutorial panel clearer, tell the player that Space skips dialogue | P2, P3, P4 |
+| C6 | Slow the oxygen drain a little and make the low-oxygen warning more distinct | P4 |
+| C8 | Add a physical wall or a clearer boundary, or a minimap | P3, P4 |
+| C10 | Label which area each checklist item belongs to | P1, P3 |
+
 ### Limitations
 
-- Only five participants answered and all were friends of the team, so results are indicative only.
-- All five completion codes start with T (not finished within 15 minutes), and nobody reached the ending, so the
-  ending itself was not evaluated.
-- The two figures that depend on Group A observation (oxygen deaths per area, first scan in the tutorial) are still
-  pending.
-- Open-ended answers were short, and one participant left all of them blank.
+- Only five participants answered the questionnaire and four took part in the think-aloud sessions, and all were friends
+  of the team, so results are indicative only.
+- Group A results come from handwritten sheets that have not all been checked against the recordings (see the data issues
+  above), and the facilitator gave hints, so find rates and times are assisted.
+- The build each participant played is not recorded; the game changed between 20 and 29 October.
+- In Group B, all five completion codes start with T (not finished within 15 minutes) and nobody reached the ending.
+  In Group A, only two of four reached the ending, so ending comprehension rests on very few answers.
+- A fifth Group A participant has not yet been run, so the "of 5" targets are read as percentages.
+- Group B open-ended answers were short, and one participant left all of them blank.
 
 ## Shaders and Special Effects
 
