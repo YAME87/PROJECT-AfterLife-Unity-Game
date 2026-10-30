@@ -399,7 +399,7 @@ We will also make two visuals:
 - Transcribe the key think-aloud quotes, interview answers and open-ended questionnaire answers onto sticky notes
   (Miro / FigJam), then group them into themes in an **affinity diagram**.
 
-- Tag each **issue** with its **frequency** and **severity** the severity will be based on reserchers' objective:
+- Tag each **issue** with its **frequency** and **severity** the severity will be based on researchers' objective:
     - **Critical:** blocks progress or causes the player to quit
     - **Major:** causes repeated frustration or misunderstanding
     - **Minor:** cosmetic or a small annoyance
@@ -410,7 +410,7 @@ These targets tell us whether a goal is met. A goal that misses its target becom
 
 | Goal   | Metric                                                                                            | Target                    |
 |--------|---------------------------------------------------------------------------------------------------|---------------------------|
-| G1     | Group A players who scan their first resource in turtoiral stage within 2 minutes without assists | ≥ 4 of 5                  |
+| G1     | Group A players who scan their first resource in tutorial stage within 2 minutes without assists | ≥ 4 of 5                  |
 | G1, G2 | Mean miniPXI score for Ease of Control, Clarity of Goals and Progress Feedback (Group B)          | ≥ +1 each (scale −3 to +3) |
 | G5     | Mean miniPXI score for Curiosity and Immersion (Group B)                                          | ≥ +1 each                 |
 | G1, G2 | Median Likert score for control and oxygen statements (Group B)                                   | ≥ 4 / 5                   |
@@ -466,7 +466,154 @@ runs the interview) and one observer (takes notes).
 
 ## Evaluation Report
 
-TODO - see specification for details
+This section reports **Group B (questionnaire)**. Group A (think-aloud and interview) results are not included yet
+and are marked *pending* where the success criteria depend on them.
+
+### Group B: Participants and Data Quality
+
+Five people completed the Google Form between 21 and 29 October 2026 (n = 5). All gave consent and entered a valid,
+distinct completion code.
+
+| Item | Result |
+|------|--------|
+| Age | 20–25: 3, 26–30: 2 |
+| Play frequency | Daily: 1, Weekly: 3, Monthly: 1 |
+| Comfort with keyboard and mouse (1–5) | 3, 3, 4, 5, 5 |
+| Played a first-person game before | 5 of 5 |
+| Had played or watched this game before | 0 of 5 |
+| Completion codes | **5 of 5 start with T** (did not finish within 15 minutes); counted |
+| Reached the desert (C14) | 3 of 5 |
+| Saw the ending (C15) | **0 of 5** |
+| Game build played | *To be confirmed by the team (date or commit)* |
+
+**Data issues.** All Group B answers are self-reported, and three inconsistencies are handled as follows.
+
+- Participants 1 and 5 gave a difficulty rating for resources they said they had **not** found. Participant 5's comment
+  shows they were rating how hard the search was; the same is assumed for participant 1. These values are **excluded**
+  from the "difficulty once found" figures.
+- Participant 3 said they did not reach the desert but reported finding the Mineral deposit and Fossils. Both answers
+  are kept as given.
+- No participant saw the ending, so the ending-comprehension criterion (G5) cannot be assessed from this group.
+
+With n = 5, all results below are given as counts (for example "2 of 5") and medians. They show direction, not
+statistical significance.
+
+### Group B: Results
+
+#### Player experience (miniPXI)
+
+Mean score of each construct, scale −3 to +3. Constructs marked **\*** have a success target of ≥ +1.
+
+<p align="left">
+  <img src="Images/eval-minipxi.svg" width="720" alt="Bar chart of the mean miniPXI score for each of the 11 constructs"><br>
+  <em>Figure 1: miniPXI construct means (Group B, n = 5)</em>
+</p>
+
+| Construct | Item | Mean | Range | Target | Result |
+|-----------|------|------|-------|--------|--------|
+| Audiovisual Appeal | B1 | +1.0 | −1 to +2 | — | — |
+| Challenge \* | B2 | +0.8 | −2 to +3 | ≥ +1 | **Not met** |
+| Ease of Control \* | B3 | **+1.6** | 0 to +3 | ≥ +1 | Met |
+| Clarity of Goals \* | B4 | +0.8 | −2 to +3 | ≥ +1 | **Not met** |
+| Progress Feedback \* | B5 | +0.6 | −1 to +3 | ≥ +1 | **Not met** |
+| Autonomy | B6 | +0.2 | −1 to +1 | — | — |
+| Curiosity \* | B7 | **+1.4** | −2 to +3 | ≥ +1 | Met |
+| Immersion \* | B8 | +0.8 | −2 to +3 | ≥ +1 | **Not met** |
+| Mastery | B9 | **−0.6** | −2 to +1 | — | — |
+| Meaning | B10 | +0.4 | −1 to +1 | — | — |
+| Enjoyment | B11 | +0.8 | −2 to +2 | — | — |
+
+Overall rating (D11, 1–10): 7, 7, 8, 7, 3 (mean 6.4, median 7).
+
+#### Our own questions (5-point Likert, 1 = strongly disagree, 5 = strongly agree)
+
+| Goal | Statement | Median | Range |
+|------|-----------|--------|-------|
+| G1 | C1. Understood how to move and look around without help | **5** | 4–5 |
+| G1 | C2. Easy to learn how to switch to scan mode | **5** | 4–5 |
+| G1 | C3. Easy to learn how to scan resources | **5** | 2–5 |
+| G2 | C4. Always understood how much oxygen was left | **5** | 3–5 |
+| G2 | C5. Understood that scanning restores oxygen | **5** | 3–5 |
+| G2 | C6. Understood what happened in a toxic area | **4** | 2–5 |
+| G3 | C7. Starting oxygen felt fair | 5 | 2–5 |
+| G3 | C8. Difficulty increased at a good pace | 4 | 3–5 |
+| G4 | C9. Usually knew where to go next | **2** | 1–3 |
+| G4 | C10. Resources easy to recognise once seen | 3 | 2–4 |
+| G5 | C11. The world felt immersive | 4 | 2–4 |
+| G5 | C12. Wanted to find out what happens next | 5 | 1–5 |
+
+**Oxygen deaths (C13, self-reported):** "4 or more" for 4 participants and "2" for 1 participant.
+
+#### Resource discovery (G4)
+
+<p align="left">
+  <img src="Images/eval-resource-find-rate.svg" width="720" alt="Bar chart of how many of 5 participants found each of the six required resources"><br>
+  <em>Figure 2: Resource find rate (Group B, n = 5)</em>
+</p>
+
+| Resource | Found | Difficulty once found (1–5, median) | Find-rate target (≥ 4 of 5) | Difficulty target (≤ 3) |
+|----------|-------|-------------------------------------|-----------------------------|-------------------------|
+| R1 Ancient tech fragment | **2 of 5** | 3.5 (n = 2) | Not met | Not met |
+| R2 Alien flora sample | **2 of 5** | 1.5 (n = 2) | Not met | Met |
+| R3 Mineral deposit | 4 of 5 | 2.5 (n = 4) | Met | Met |
+| R4 Fossils | 4 of 5 | 2 (n = 4) | Met | Met |
+| R5 Energy generator | **2 of 5** | 3 (n = 2) | Not met | Met |
+| R6 Collectable environmental data | **2 of 5** | 3.5 (n = 2) | Not met | Not met |
+
+The two participants who reached the desert and found five of the six resources (participants 2 and 5) both missed the
+**Alien flora sample**, and neither saw the ending. Participant 5 wrote: *"I still can't find any Alien flora
+sample."*
+
+#### Open-ended answers
+
+| Theme | Participants | Quotes (shortened) |
+|-------|--------------|--------------------|
+| Most enjoyable: dialogue, scanning, world and desert | 4 of 5 | "Dialogue"; "Scanning mechanism, 3D and freedom to explore"; "The environment of different world"; "This desert area is pretty cool." |
+| Most frustrating: running out of oxygen and restarting | 4 of 5 | "oxygen"; "Running out of oxygen"; "time too limited, not enough time to check the progress and design strategies"; "Starting over and over again." |
+| Requested changes: slower oxygen loss, a pause, camera and map edges | 3 of 5 | "Don't make oxygen be depleted so fast"; "Pause"; "The camera feels too close … The boundaries of the map are super obvious." |
+| Did not know where to go or what to scan | 1 of 5 | "I have no idea. I've just been scanning randomly …"; "I keep mashing the Q key and scanning randomly." |
+
+### Success Criteria Results (Group B part)
+
+| Goal | Metric | Target | Result | Outcome |
+|------|--------|--------|--------|---------|
+| G1 | Ease of Control (miniPXI) | ≥ +1 | +1.6 | **Met** |
+| G1 | Median of C1–C3 | ≥ 4 / 5 | 5, 5, 5 | **Met** |
+| G2 | Clarity of Goals (miniPXI) | ≥ +1 | +0.8 | Not met |
+| G2 | Progress Feedback (miniPXI) | ≥ +1 | +0.6 | Not met |
+| G2 | Median of C4–C6 | ≥ 4 / 5 | 5, 5, 4 | **Met** |
+| G3 | Challenge (miniPXI) | ≥ +1 | +0.8 | Not met |
+| G3 | Oxygen deaths per player (Group A, forest / desert) | ≤ 2 / ≤ 3 | *Group A pending* (self-report: 4 of 5 reported 4 or more) | Not met on self-report |
+| G4 | Players who found each of R1–R6 | ≥ 4 of 5 | R3, R4: 4 of 5; R1, R2, R5, R6: 2 of 5 | **Not met** for 4 of 6 |
+| G4 | Median difficulty once found, per resource | ≤ 3 | R1 and R6: 3.5; others ≤ 3 | Not met for 2 of 6 |
+| G5 | Curiosity (miniPXI) | ≥ +1 | +1.4 | **Met** |
+| G5 | Immersion (miniPXI) | ≥ +1 | +0.8 | Not met |
+| G5 | Players who correctly describe the ending | ≥ 3 of 5 | 0 of 5 saw the ending | **No data** |
+
+### Issues Found
+
+Severity follows the plan: a resource found by **2 or fewer of 5** participants is **Critical**. Other issues that rely on
+what players said are capped at **Major**.
+
+| ID | Issue | Goal | Evidence | Frequency | Severity |
+|----|-------|------|----------|-----------|----------|
+| I1 | Four of six required resources (R1, R2, R5, R6) were found by only 2 of 5 | G4 | Find rate (Figure 2) | 3 of 5 missed each | **Critical** |
+| I2 | The Alien flora sample blocks the ending: both participants who found the other five did not find it and did not see the ending | G4, G5 | D2a, C15, D7 | 2 of 5 | **Critical** |
+| I3 | Repeated oxygen deaths and restarts | G3 | C13, D9, D10 | 4 of 5 reported 4 or more deaths | Major |
+| I4 | Players do not know where to go next | G4 | C9 median 2, comments | 4 of 5 rated C9 ≤ 2 | Major |
+| I5 | Goals and progress feedback are only weakly clear | G2 | Clarity of Goals +0.8, Progress Feedback +0.6 | Below target | Major |
+| I6 | Challenge felt uneven: ratings from −2 to +3 | G3 | Challenge (miniPXI) | Spread of answers | Major |
+| I7 | A participant asked for a pause | G1 | D10 | 1 of 5 | Minor |
+| I8 | Camera felt too close and map edges are obvious | G5 | D10 | 1 of 5 | Minor |
+
+### Limitations
+
+- Only five participants answered and all were friends of the team, so results are indicative only.
+- All five completion codes start with T (not finished within 15 minutes), and nobody reached the ending, so the
+  ending itself was not evaluated.
+- The two figures that depend on Group A observation (oxygen deaths per area, first scan in the tutorial) are still
+  pending.
+- Open-ended answers were short, and one participant left all of them blank.
 
 ## Shaders and Special Effects
 

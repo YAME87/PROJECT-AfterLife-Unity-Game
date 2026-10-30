@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Resource find rate, Group B questionnaire (n = 5)</title>
+  <desc id="d">Number of the five participants who found each required resource. Mineral deposit and Fossils were found by 4 of 5. Ancient tech fragment, Alien flora sample, Energy generator and Collectable environmental data were found by 2 of 5. The target is 4 of 5.</desc>
+  <rect width="760" height="380" fill="#fcfcfb"/>
+  <text x="24" y="30" font-size="16" font-weight="600" fill="#0b0b0b">Resource find rate (Group B, n = 5)</text>
+  <text x="24" y="50" font-size="12" fill="#52514e">Participants who found each required resource. Dashed line = target (4 of 5).</text>
+
+  <!-- grid and axis (0..5, 88 px per participant) -->
+  <g stroke="#dcdbd5" stroke-width="1">
+    <line x1="270" y1="64" x2="270" y2="332"/>
+    <line x1="358" y1="64" x2="358" y2="332"/>
+    <line x1="446" y1="64" x2="446" y2="332"/>
+    <line x1="534" y1="64" x2="534" y2="332"/>
+    <line x1="710" y1="64" x2="710" y2="332"/>
+  </g>
+  <g font-size="11" fill="#52514e" text-anchor="middle">
+    <text x="270" y="350">0</text>
+    <text x="358" y="350">1</text>
+    <text x="446" y="350">2</text>
+    <text x="534" y="350">3</text>
+    <text x="622" y="350">4</text>
+    <text x="710" y="350">5</text>
+  </g>
+
+  <!-- target line at 4 -->
+  <line x1="622" y1="64" x2="622" y2="332" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="628" y="76" font-size="11" fill="#0b0b0b">Target 4 / 5</text>
+
+  <!-- row labels -->
+  <g font-size="13" fill="#0b0b0b" text-anchor="end">
+    <text x="256" y="95">R1 Ancient tech fragment</text>
+    <text x="256" y="139">R2 Alien flora sample</text>
+    <text x="256" y="183">R3 Mineral deposit</text>
+    <text x="256" y="227">R4 Fossils</text>
+    <text x="256" y="271">R5 Energy generator</text>
+    <text x="256" y="315">R6 Collectable environmental data</text>
+  </g>
+
+  <!-- bars: 2 of 5 = 176 px, 4 of 5 = 352 px; 2 px rounded data end -->
+  <g fill="#2a78d6">
+    <rect x="270" y="80" width="176" height="20" rx="3"/>
+    <rect x="270" y="124" width="176" height="20" rx="3"/>
+    <rect x="270" y="168" width="352" height="20" rx="3"/>
+    <rect x="270" y="212" width="352" height="20" rx="3"/>
+    <rect x="270" y="256" width="176" height="20" rx="3"/>
+    <rect x="270" y="300" width="176" height="20" rx="3"/>
+  </g>
+
+  <!-- value labels (text uses ink, not the series colour) -->
+  <g font-size="13" font-weight="600" fill="#0b0b0b">
+    <text x="454" y="95">2 / 5</text>
+    <text x="454" y="139">2 / 5</text>
+    <text x="630" y="183">4 / 5</text>
+    <text x="630" y="227">4 / 5</text>
+    <text x="454" y="271">2 / 5</text>
+    <text x="454" y="315">2 / 5</text>
+  </g>
+  <g font-size="12" fill="#52514e">
+    <text x="498" y="95">Critical (2 or fewer)</text>
+    <text x="498" y="139">Critical (2 or fewer)</text>
+    <text x="498" y="271">Critical (2 or fewer)</text>
+    <text x="498" y="315">Critical (2 or fewer)</text>
+  </g>
+</svg>
