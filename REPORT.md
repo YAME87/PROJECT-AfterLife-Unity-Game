@@ -872,6 +872,8 @@ The saved scene settings illustrate how one shader produces two different enviro
 
 **External resources**
 
+The fog's visual design was inspired by [Firewatch](https://www.firewatchgame.com/about/) (Campo Santo, 2016), particularly its use of coloured distance haze to create atmospheric depth. This informed the visual direction of our gradient fog.
+
 Technical references checked for this report are Unity's [camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html) and [OnRenderImage documentation](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnRenderImage.html). These explain the engine features used by the implementation. No shader-specific tutorial or third-party code attribution is recorded in the shader or its controller; any development references actually consulted should be added by the shader's author before submission.
 
 ### 2. Stylised Water Shader
@@ -948,6 +950,7 @@ TODO - see specification for details
 
 ## References and External Resources
 
+- Campo Santo. (2016). *Firewatch* [Video game]. [Official website](https://www.firewatchgame.com/about/). Visual reference for the gradient fog design, particularly coloured distance haze and atmospheric depth.
 - Haider, A., Harteveld, C., Johnson, D., Birk, M. V., Mandryk, R. L., Seif El-Nasr, M., Nacke, L. E., Gerling, K., &
   Vanden Abeele, V. (2022). miniPXI: Development and validation of an eleven-item measure of the Player Experience
   Inventory. *Proceedings of the ACM on Human-Computer Interaction*, 6(CHI PLAY), Article 244, 1–26.
