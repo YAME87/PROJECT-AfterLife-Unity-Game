@@ -22,11 +22,11 @@ namespace Afterlife.Player
         // version are dropped once, so every player starts from the new defaults.
         public const string FovDefaultsVersionPreference =
             "Afterlife.Player.FovDefaultsVersion";
-        public const int CurrentFovDefaultsVersion = 2;
+        public const int CurrentFovDefaultsVersion = 3;
 
         public const float FallbackMouseSensitivity = 0.08f;
-        public const float FallbackNormalFieldOfView = 50f;
-        public const float FallbackScanFieldOfView = 40f;
+        public const float FallbackNormalFieldOfView = 60f;
+        public const float FallbackScanFieldOfView = 50f;
 
         [Header("References")]
         [SerializeField] private FirstPersonLook firstPersonLook;
