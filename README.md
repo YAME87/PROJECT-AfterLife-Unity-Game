@@ -551,7 +551,7 @@ The visual style draws on stylised, low-poly look with less hand-paint texture, 
 | Stylized Environment Shader | 1. Simplified lighting<br>2. Flat colour blocks |
 | Rock / Terrain | 1. Smooth Shading<br>2. Smooth normals + diffuse lighting |
 | Sand | 1. Sand Ripple, or<br>2. Footstep Displacement (TBD) |
-| Water | 1. Specular Sparkle (posterized highlights)<br>2. Vertex Wave Displacement<br>3. Depth-based Foam at object edges<br>4. Depth-based colour gradient (deeper areas appear darker and obscure submerged objects) |
+| Water | 1. Specular sparkle (posterized highlights)<br>2. Animated normal-map waves, with world-space sampling for the ocean and UV-based flow for the river and waterfall<br>3. Depth-based foam at intersections<br>4. Depth-based shallow/deep colour gradient and distance colour fading |
 | Wind Vertex Shader | 1. Vertex animation<br>2. Sways grass/leaves |
 | Bioluminescent Flora Glow | 1. Constant low-intensity emissive glow<br>2. Reinforces the forest's fantastical atmosphere |
 | Shining Device Glow | 1. Scene 3 device<br>2. Glow effect |
@@ -562,7 +562,7 @@ The visual style draws on stylised, low-poly look with less hand-paint texture, 
 | Shader / Effect | Description |
 | --- | --- |
 | Region Colour Grading / Lighting Tint | 1. Shifts overall colour tone by region<br>2. Cool blue tint in the forest, warm red-orange tint in the desert |
-| Distance Fog | 1. Blends fog colour by distance for spatial depth<br>2. Fog tint follows the region (cool blue haze in forest, dusty warm haze in desert) |
+| Distance Fog | 1. Camera-depth-based gradient colours and exponential-squared fog coverage<br>2. Cool forest haze and warm desert dust through separate scene settings<br>3. Scrolling noise for rain haze or dust<br>4. Directional sun glow |
 | Ground Mist / Dust Storm | 1. Low-lying ground fog<br>2. Echoes the Tornado scene |
 | Environmental Particles | 1. Drifting leaves<br>2. Dust particles |
 | Shadow / Lighting Style | 1. Long shadows paired with region-based light colour<br>2. Reinforces solitude in the forest, tension in the desert |
@@ -684,97 +684,6 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 | | 1. Finished environment, lighting, shader.<br>2. Integrate everyone's system into a finished build. | Jia-Ying Lee | 1. Level is visually complete with lighting and shaders applied, difficulty is well-balanced.<br>2. Full game runs as one integrated build. |
 | | Actual HUD layout, well connected with the game system. | Chenqian Zhao | HUD displays live, accurate player / game state. |
 | | Complete narrative and dialogue that can be used in the dialogue box. | Chenqian Zhao | Dialogue box shows complete, finalized narrative text. |
-
-### Todo (Milestone 4)
-
-> Last updated 29/09/2026. Tick items off as they are merged into `main`.
-
-**Player**
-- [ ] Camera head-bob while moving
-- [ ] Footstep sounds, low-oxygen warning sound, scanner sound
-- [ ] Interaction with objects
-- [x] Expose FOV, mouse sensitivity and key bindings to the settings menu
-- [ ] Link the ending to the player: disable all player controls when the game ends
-
-**UI**
-- [ ] Helmet visor frame for the HUD (not decided yet: 3D model or a 2D visual frame)
-- [ ] Polish the UI and add icons (as much as possible)
-- [ ] Clean up the blood overlay texture (remove background)
-- [ ] Simplify the settings menu: keep Language, Controls and Audio only
-- [ ] Dialogue box and dialogue lines
-- [ ] Character dialogue voice
-- [ ] Ending screen presentation (black screen with specific text, or jump straight back to the start screen)
-- [ ] Volume control
-- [ ] "Test mode" option on the main menu that shows an arrow above every collectable as a hint
-- [ ] Background music
-- [ ] Toxicity bar display
-- [ ] HUD mission checklist uses the actual resource names (each collectable may need a public name field for the system to read)
-- [ ] In-game control instructions / tutorial prompts
-- [ ] Localisation text table
-
-**Audio**
-- [ ] Ending explosion sound
-- [ ] Spaceship engine sound
-
-**GM**
-- [ ] Apply the settings menu to the game
-- [ ] Connect the dialogue box UI to interactable story objects
-- [ ] Implement hazardous areas
-- [ ] Ambient sound (mainly world sounds)
-- [ ] Level connection between forest and desert
-- [ ] Weather system (decides when sandstorms, tornadoes and rain happen)
-- [ ] Mission success handling (e.g. force the player's health to zero, disable further control)
-- [ ] Implement `ResourceProximity` (to be discussed)
-- [ ] Tornado status effects
-- [ ] *(Optional)* Checkpoint system: a resource that only appears after all other collectables have appeared
-
-**Scene**
-- [ ] Finish planting the forest (many plants needed)
-- [ ] Model: Ancient tech fragment
-- [ ] Model: Alien flora sample
-- [ ] Model: Mineral deposit
-- [ ] Model: Fossils
-- [ ] Model: Energy generator
-- [ ] Model: Collectable environmental data
-- [ ] Model: dead bodies
-- [ ] Large rocks
-- [ ] Spaceship interior (main menu)
-- [ ] Place all collectables
-- [ ] Desert scene dressing
-- [ ] Model: shining device (Scene 3)
-- [ ] Place hazardous areas, dead bodies and landmarks (following the difficulty curve)
-- [ ] Lighting setup for forest / desert
-
-**Shader**
-- [ ] Water (waterfall, river, acid pool)
-- [ ] Rain fog
-- [ ] Sand
-- [ ] Gradient fog
-- [ ] Glowing plants (also needs to work with scanning)
-- [ ] Scanner effect redesign — Joey (to be discussed)
-- [ ] Monitor glitch
-- [ ] Sand dust or ground mist
-- [ ] Light beam
-- [ ] Atmosphere colour grading
-
-**Particle**
-- [ ] Sand tornado
-- [ ] Toxic gas
-- [ ] Raindrops
-- [ ] Sandstorm
-- [ ] Forest fireflies (small glowing points)
-
-### To Discuss with Junlin (Game Systems)
-
-> Raised while laying out the forest level (`scene_forest`). Needed before collectables and hazards can be balanced.
-
-- [x] **Max oxygen:** decided 60s (matches the GDD). Note: the saved `GameManager` in `scene_forest` still overrides it to 30; update the scene.
-- [ ] **Rarity rewards are capped:** `AddOxygen()` clamps oxygen to `maxOxygen` (60s), so an Epic (90s) reward can never give more than a Rare (60s). Raise the cap, or allow rewards to go over it?
-- [ ] **Extra oxygen pickups:** a small component that only calls `GameManager.AddOxygen(amount)` with a configurable amount (e.g. 10–15s) and does not count towards the mission quota. These optional pickups need their own "small and frequent" label so players can tell them apart from required resources. Used along the river path.
-- [x] **Oxygen on level change:** decided: oxygen carries over from forest to desert. → A refill is needed near the cave exit (Scene).
-- [ ] **Forest exit:** the cave at the end of the main road leads to the desert; this is where the forest → desert level connection goes.
-- [x] **Resource distribution:** decided: every resource named in the GDD is required (forest: Ancient tech fragment, Alien flora sample; desert: Mineral deposit, Fossils, Energy generator, Collectable environmental data), which matches the 2 Common / 2 Rare / 2 Epic quota. Anything else is an optional "small and frequent" extra oxygen pickup. → The Common resources currently in the forest scene should become extra oxygen pickups.
-- [ ] **Tornado trigger (desert finale):** the tornado appears, and throws out the Collectable environmental data inside it, only after the other 5 required resources have all been collected. Do not tie it to the Fossils: in the planned desert route (entrance → fossil skull landmark → Fossils → tall rocks → Energy generator) the Fossils are usually collected first, which would spawn the tornado too early. The tornado's appearance needs to be noticeable from anywhere in the desert (size, sound, movement), and it relates to the existing "Tornado status effects" task.
 
 ### Project 2 Timeline
 
