@@ -868,9 +868,13 @@ The saved scene settings illustrate how one shader produces two different enviro
 
 **Gameplay GIFs**
 
-**[Insert a GIF recorded during forest gameplay, showing nearby plants remaining clear while distant scenery fades into cool fog and the haze moves.]**
+Forest gameplay: cool distance fog softens the trees and scenery in the background.
 
-**[Insert a GIF recorded during desert gameplay, showing the warm moving dust layer and the change in fog colour when looking towards the sun.]**
+![Gradient fog during forest gameplay](Images/shader-forest-fog.gif)
+
+Desert gameplay: warm haze creates a dusty atmosphere and separates nearby rocks from distant landmarks.
+
+![Warm fog and dust during desert gameplay](Images/shader-desert-fog.gif)
 
 **External resources**
 
@@ -898,7 +902,7 @@ The shader is used by three materials assigned to water meshes in the [forest sc
 
 - [Ocean.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/Ocean.mat) is assigned to the `Ocean` object and uses world-space wave sampling for a broad water surface.
 - [River.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/River.mat) is assigned to the river mesh, including `River (1)`, and enables UV-flow mode so the animated surface follows the mesh's UV layout.
-- [WaterFall.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/WaterFall.mat) is assigned to the `Waterfall` mesh. It uses faster foam scrolling to suggest falling water.
+- [WaterFall.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/WaterFall.mat) is assigned to the `Waterfall` mesh. It uses animated surface patterns to suggest flowing water.
 
 These surfaces add movement and visual variety to the forest environment. Reusing one shader with different material parameters keeps the ocean, river and waterfall visually related while giving them distinct motion. Unity fog macros also blend the water's calculated surface colour with the scene's built-in fog settings.
 
@@ -932,15 +936,19 @@ The saved materials use these values:
 | Refraction strength | 0.0652 | 0.013 | 0.0289 |
 | Shininess / sparkle cutoff | 15 / 0.161 | 84 / 0.478 | 41 / 0.744 |
 
-For the river, the mesh's V coordinate must run along the intended flow direction. The saved waterfall material has a V tiling value of 0 for its normal samples, so the normal pattern does not vary along the mesh's V coordinate; its foam still scrolls using a separate UV calculation. Its density of 0 also disables the depth-driven transition towards the deep colour. These are material choices rather than separate shader implementations.
+For the river, the mesh's V coordinate must run along the intended flow direction. The saved waterfall material has a V tiling value of 0 for its normal samples, so the normal pattern does not vary along the mesh's V coordinate. The shader also has a separate scrolling-noise calculation for its foam mask; this does not establish that visible foam appears in the waterfall scene. Its density of 0 also disables the depth-driven transition towards the deep colour. These are material choices rather than separate shader implementations.
 
 The shader constructs its lighting normal around world up and reads the main light direction as a directional light, so its lighting approximation is best suited to broadly horizontal water under a directional sun. Applying it to a vertical waterfall reuses the animated visual treatment but does not produce a normal aligned to the waterfall mesh. No C# script updates the water's material parameters during gameplay; motion is driven by Unity's `_Time` and the saved material settings.
 
 **Gameplay GIFs**
 
-**[Insert a GIF recorded while walking beside the river, showing moving surface detail, foam around intersections and changing sparkles.]**
+Water gameplay: animated surface patterns and stylised highlights on the forest water.
 
-**[Insert a GIF recorded while approaching the waterfall, showing its faster scrolling foam and its connection to the surrounding water.]**
+![Animated water surface during gameplay](Images/shader-water.gif)
+
+Waterfall gameplay: the flowing surface effect on the waterfall and the water below it.
+
+![Waterfall surface animation during gameplay](Images/shader-waterfall.gif)
 
 **External resources**
 
