@@ -944,6 +944,16 @@ The shader constructs its lighting normal around world up and reads the main lig
 
 Technical references checked for this report are Unity's [GrabPass documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-GrabPass.html), which describes capturing the rendered background for subsequent sampling, and its [camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html). No specific tutorial or external shader-code source is recorded in `Water.shader`. The authors should add any tutorials, adapted code or externally sourced normal/noise textures actually used during development before submission.
 
+### 3. Particle System: Toxic Spore Fog
+
+The [Toxic Spore Fog prefab](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Generated/Forest%20Spore%20Fog.prefab) is used in both the forest and desert to make toxic areas visible to the player. Three overlapping particle systems combine to create a continuous patch of drifting fog with occasional glowing spores. This gives players a visual warning before they enter the area. The particles provide the visual effect, while a separate hazard trigger handles oxygen consumption and toxicity.
+
+To make the fog look substantial without obscuring the scene completely, the cloud particles are larger and emitted more frequently than the small glowing spores. Their **start speed is zero**, while the **Noise** module adds gentle, irregular movement without a strong directional flow. Longer **particle lifetimes** maintain continuous coverage, and **prewarming** ensures that the fog is visible when the scene starts. **Alpha and size over lifetime** allow individual particles to appear and fade gradually instead of abruptly popping in and out.
+
+The particles vary in initial lifetime, size and rotation, creating variation within the fog. Fixed random seeds keep the resulting pattern reproducible between runs. The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Scripts/SporeFog.cs) also allows the radius, height, density and boundary softness to be adjusted for each location. In the current scenes, the desert fog covers a wider area and uses a higher density than the smaller forest fog areas.
+
+**Gameplay demonstration:** [Insert a GIF from the playable forest or desert scene showing the player approaching and entering the fog.]
+
 ## Summary of Contributions
 
 TODO - see specification for details
