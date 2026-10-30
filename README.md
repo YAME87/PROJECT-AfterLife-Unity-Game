@@ -498,7 +498,7 @@ The player is rewarded with oxygen supply once they have scanned usable resource
 | Mineral deposit | Common (5) | 30s | Desert |
 | Fossils | Common (5) | 30s | Desert |
 | Energy generator | Epic (1) | 90s | Desert — only becomes visible with scanning glasses on |
-| Collectable environmental data | Epic (1) | 90s | Desert — optionally unlocked once all checkpoints are visited (TBD) |
+| Collectable environmental data | Epic (1) | 90s | Desert — only appears after the other five resources are collected |
 
 <p align="left">
   <img src="Images/appearence.png" width="500"><br>
