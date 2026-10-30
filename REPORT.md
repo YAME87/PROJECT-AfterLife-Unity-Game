@@ -874,7 +874,7 @@ Desert gameplay: warm haze creates a dusty atmosphere and separates nearby rocks
 
 The fog's visual design was inspired by [Firewatch](https://www.firewatchgame.com/about/) (Campo Santo, 2016), particularly its use of coloured distance haze to create atmospheric depth. This informed the visual direction of our gradient fog.
 
-Technical references checked for this report are Unity's [camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html) and [OnRenderImage documentation](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnRenderImage.html). These explain the engine features used by the implementation.
+Technical references checked for this report are Unity's [camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html) and [OnRenderImage documentation](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnRenderImage.html). 
 
 ### 2. Stylised Water Shader
 
