@@ -1,12 +1,21 @@
 using UnityEngine;
 
+// Decides the HUD icon and the colour of the toxicity part of the oxygen bar.
+public enum HazardType
+{
+    Toxic,
+    Fire
+}
+
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Collider))]
 public sealed class HazardousArea : MonoBehaviour
 {
+    [SerializeField] private HazardType type = HazardType.Toxic;
     [SerializeField, Min(1f)] private float oxygenConsumptionMultiplier = 3f;
     [SerializeField, Min(0f)] private float toxicityPerSecond = 3f;
-    [SerializeField] private Color boundaryColor = new Color(0.65f, 1f, 0.1f, 0.95f);
+
+    public HazardType Type => type;
 
     private void Start()
     {
@@ -26,8 +35,6 @@ public sealed class HazardousArea : MonoBehaviour
         line.numCornerVertices = 4;
         line.numCapVertices = 4;
         line.sharedMaterial = disc.sharedMaterial;
-        line.startColor = boundaryColor;
-        line.endColor = boundaryColor;
 
         Vector3 center = transform.TransformPoint(area.center) + Vector3.up * 0.9f;
         float radius = area.radius * Mathf.Max(
@@ -44,7 +51,6 @@ public sealed class HazardousArea : MonoBehaviour
     {
         CapsuleCollider area = GetComponent<CapsuleCollider>();
         if (area == null) return;
-        Gizmos.color = boundaryColor;
         Gizmos.DrawWireSphere(transform.TransformPoint(area.center),
             area.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x),
                                     Mathf.Abs(transform.lossyScale.z)));

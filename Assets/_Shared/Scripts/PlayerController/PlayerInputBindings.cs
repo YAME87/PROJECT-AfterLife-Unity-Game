@@ -13,7 +13,7 @@ namespace Afterlife.Player
         Run,
         Jump,
         ScanView,
-        Interact
+        ResourceBook
     }
 
     /// <summary>
@@ -35,7 +35,7 @@ namespace Afterlife.Player
 
         [Header("Actions")]
         [SerializeField] private Key scanViewKey = Key.Q;
-        [SerializeField] private Key interactKey = Key.F;
+        [SerializeField] private Key resourceBookKey = Key.E;
 
         public event Action<PlayerInputAction, Key> BindingChanged;
 
@@ -55,7 +55,7 @@ namespace Afterlife.Player
                 PlayerInputAction.Run => runKey,
                 PlayerInputAction.Jump => jumpKey,
                 PlayerInputAction.ScanView => scanViewKey,
-                PlayerInputAction.Interact => interactKey,
+                PlayerInputAction.ResourceBook => resourceBookKey,
                 _ => Key.None
             };
 
@@ -102,8 +102,8 @@ namespace Afterlife.Player
                 case PlayerInputAction.ScanView:
                     scanViewKey = key;
                     break;
-                case PlayerInputAction.Interact:
-                    interactKey = key;
+                case PlayerInputAction.ResourceBook:
+                    resourceBookKey = key;
                     break;
                 default:
                     return;
@@ -156,8 +156,8 @@ namespace Afterlife.Player
         public void RebindScanView(string keyName) =>
             TrySetBinding(PlayerInputAction.ScanView, keyName);
 
-        public void RebindInteract(string keyName) =>
-            TrySetBinding(PlayerInputAction.Interact, keyName);
+        public void RebindResourceBook(string keyName) =>
+            TrySetBinding(PlayerInputAction.ResourceBook, keyName);
 
         public void ResetToDefaults()
         {
@@ -217,8 +217,8 @@ namespace Afterlife.Player
                 case PlayerInputAction.ScanView:
                     scanViewKey = key;
                     break;
-                case PlayerInputAction.Interact:
-                    interactKey = key;
+                case PlayerInputAction.ResourceBook:
+                    resourceBookKey = key;
                     break;
             }
         }
@@ -239,7 +239,7 @@ namespace Afterlife.Player
                 PlayerInputAction.Run => Key.LeftShift,
                 PlayerInputAction.Jump => Key.Space,
                 PlayerInputAction.ScanView => Key.Q,
-                PlayerInputAction.Interact => Key.F,
+                PlayerInputAction.ResourceBook => Key.E,
                 _ => Key.None
             };
         }

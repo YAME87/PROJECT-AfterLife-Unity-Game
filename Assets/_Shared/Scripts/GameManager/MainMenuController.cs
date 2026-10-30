@@ -4,13 +4,16 @@ using UnityEngine.SceneManagement;
 public sealed class MainMenuController : MonoBehaviour
 {
     [SerializeField] private string gameplaySceneName = "TestScene";
-    [SerializeField] private GameObject settingsPanel;
+
+    // Found automatically (the SettingsMenu prefab) when left empty.
     [SerializeField] private GameSettingsController gameSettings;
 
     private void Start()
     {
+        if (gameSettings == null)
+            gameSettings = FindFirstObjectByType<GameSettingsController>(FindObjectsInactive.Include);
+
         Time.timeScale = 1f;
-        SetSettingsVisible(false);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -33,22 +36,17 @@ public sealed class MainMenuController : MonoBehaviour
 
     public void OpenSettings()
     {
-        if (gameSettings != null)
+        if (gameSettings == null)
         {
-            gameSettings.Open();
+            Debug.LogWarning("No SettingsMenu was found in this scene, so Settings cannot open.", this);
             return;
         }
-        SetSettingsVisible(true);
+        gameSettings.Open();
     }
 
     public void CloseSettings()
     {
-        if (gameSettings != null)
-        {
-            gameSettings.Cancel();
-            return;
-        }
-        SetSettingsVisible(false);
+        if (gameSettings != null) gameSettings.Cancel();
     }
 
     public void QuitGame()
@@ -58,13 +56,5 @@ public sealed class MainMenuController : MonoBehaviour
 #else
         Application.Quit();
 #endif
-    }
-
-    private void SetSettingsVisible(bool isVisible)
-    {
-        if (settingsPanel != null)
-        {
-            settingsPanel.SetActive(isVisible);
-        }
     }
 }

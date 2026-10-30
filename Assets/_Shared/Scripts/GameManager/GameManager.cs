@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public float currentToxicity;
     public float toxicityRecoveryRate = 2f;
     public float currentToxicityExposureRate;
+    public HazardType currentHazardType;
 
     [Header("Retry")]
     [SerializeField, Min(0f)] private float retryMinimumOxygen = 20f;
@@ -54,10 +55,28 @@ public class GameManager : MonoBehaviour
 
     private int collectedResourceMask;
 
+    // Every named resource except Environmental Data. Collecting all of these
+    // reveals the tornado; Environmental Data, found at its centre, ends the mission.
+    private const int SurveySampleMask =
+        (1 << (int)RequiredResource.AncientTechFragment) |
+        (1 << (int)RequiredResource.AlienFloraSample) |
+        (1 << (int)RequiredResource.MineralDeposit) |
+        (1 << (int)RequiredResource.Fossils) |
+        (1 << (int)RequiredResource.EnergyGenerator);
+
+    public bool AllSamplesReady { get; private set; }
+    public event Action AllSamplesCollected;
+
     public bool HasCollected(RequiredResource resource)
     {
         return resource != RequiredResource.None &&
                (collectedResourceMask & (1 << (int)resource)) != 0;
+    }
+
+    // Environmental Data can only be taken once the other samples are in.
+    public bool CanCollect(RequiredResource resource)
+    {
+        return resource != RequiredResource.EnvironmentalData || AllSamplesReady;
     }
     
     public enum ResourceRarity
@@ -85,6 +104,7 @@ public class GameManager : MonoBehaviour
 
     private float timeScaleBeforePause = 1f;
     private bool deathEffectRequested;
+    private int oxygenHoldCount;
     private static MissionProgress? pendingProgress;
     // Progress this scene was entered with; null when it began as a fresh run.
     private static MissionProgress? sceneEntryProgress;
@@ -133,6 +153,7 @@ public class GameManager : MonoBehaviour
             currentRareResourceCount = progress.rare;
             currentEpicResourceCount = progress.epic;
             collectedResourceMask = progress.collectedMask;
+            AllSamplesReady = (collectedResourceMask & SurveySampleMask) == SurveySampleMask;
         }
         else
         {
@@ -151,7 +172,7 @@ public class GameManager : MonoBehaviour
         if (currentState != GameState.Playing)
             return;
 
-        if (IsTutorialOxygenPaused)
+        if (IsTutorialOxygenPaused || oxygenHoldCount > 0)
             return;
 
         // Nothing drains while a conversation is on screen, however it was started.
@@ -217,7 +238,7 @@ public class GameManager : MonoBehaviour
 
     public void CollectResource(ResourceRarity rarity, RequiredResource resource = RequiredResource.None)
     {
-        if (currentState != GameState.Playing)
+        if (currentState != GameState.Playing || !CanCollect(resource))
             return;
         if (resource != RequiredResource.None)
             collectedResourceMask |= 1 << (int)resource;
@@ -257,9 +278,19 @@ public class GameManager : MonoBehaviour
                   " | Rare: " + currentRareResourceCount + "/" + requiredRareResourceAmount +
                   " | Epic: " + currentEpicResourceCount + "/" + requiredEpicResourceAmount);
 
-        if (rarity == ResourceRarity.Common || rarity == ResourceRarity.Rare ||
-            rarity == ResourceRarity.Epic)
-            CheckMissionProgress();
+        CheckSurveyProgress(resource);
+    }
+
+    // Freezes oxygen and toxicity while a system takes over the screen (e.g. a
+    // caution prompt). Every HoldOxygen must be paired with ReleaseOxygen.
+    public void HoldOxygen()
+    {
+        oxygenHoldCount++;
+    }
+
+    public void ReleaseOxygen()
+    {
+        oxygenHoldCount = Mathf.Max(0, oxygenHoldCount - 1);
     }
 
     public void LeaveTutorialZone()
@@ -284,9 +315,10 @@ public class GameManager : MonoBehaviour
         SetOxygenConsumptionRate(normalOxygenConsumptionRate);
     }
 
-    public void SetToxicityExposureRate(float rate)
+    public void SetToxicityExposureRate(float rate, HazardType type = HazardType.Toxic)
     {
         currentToxicityExposureRate = Mathf.Max(0f, rate);
+        currentHazardType = type;
     }
 
     public void LoadLevel(string sceneName)
@@ -316,13 +348,28 @@ public class GameManager : MonoBehaviour
     }
 
     //Mission Progress Check
-    private void CheckMissionProgress()
+    private void CheckSurveyProgress(RequiredResource collected)
     {
-        bool commonRequirementMet = currentCommonResourceCount >= requiredCommonResourceAmount;
-        bool rareRequirementMet = currentRareResourceCount >= requiredRareResourceAmount;
-        bool epicRequirementMet = currentEpicResourceCount >= requiredEpicResourceAmount;
+        if (collected != RequiredResource.None && !AllSamplesReady)
+        {
+            string missing = "";
+            foreach (RequiredResource sample in Enum.GetValues(typeof(RequiredResource)))
+            {
+                int bit = 1 << (int)sample;
+                if ((SurveySampleMask & bit) != 0 && (collectedResourceMask & bit) == 0)
+                    missing += sample + " ";
+            }
+            Debug.Log("Collected " + collected + " | Still missing before the tornado: " +
+                      (missing.Length > 0 ? missing : "nothing"), this);
+        }
 
-        if (commonRequirementMet && rareRequirementMet && epicRequirementMet)
+        if (!AllSamplesReady && (collectedResourceMask & SurveySampleMask) == SurveySampleMask)
+        {
+            AllSamplesReady = true;
+            AllSamplesCollected?.Invoke();
+        }
+
+        if (collected == RequiredResource.EnvironmentalData)
         {
             CompleteMission();
         }
@@ -378,6 +425,13 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
     }
 
+    // Instant death (falling out of the map, etc.), independent of the oxygen level.
+    public void KillPlayer()
+    {
+        ShowDeathEffect();
+        FailMission();
+    }
+
     private void FailMission()
     {
         if (currentState != GameState.Playing)
@@ -385,7 +439,7 @@ public class GameManager : MonoBehaviour
 
         currentState = GameState.Failed;
 
-        Debug.Log("Mission Failed: Oxygen depleted.");
+        Debug.Log("Mission Failed.");
     }
 
     public void PauseGame()
@@ -453,6 +507,7 @@ public class GameManager : MonoBehaviour
         currentRareResourceCount = 0;
         currentEpicResourceCount = 0;
         collectedResourceMask = 0;
+        AllSamplesReady = false;
         IsTutorialOxygenPaused = false;
         HasTutorialPlantBeenScanned = false;
         currentState = GameState.Playing;

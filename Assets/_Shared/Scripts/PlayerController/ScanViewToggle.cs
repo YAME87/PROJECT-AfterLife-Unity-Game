@@ -23,7 +23,13 @@ namespace Afterlife.Player
         [SerializeField, Range(0.05f, 1.5f)] private float transitionDuration = 0.3f;
         [SerializeField] private bool startInScanView;
 
+        [Header("Scanner Reveal")]
+        [Tooltip("Only objects within this distance of the player show the scanner "
+                 + "reveal. 0 = no limit. Applies to every ScannerRevealTarget.")]
+        [SerializeField, Min(0f)] private float revealDistance = 30f;
+
         public bool IsScanViewActive { get; private set; }
+        public float RevealDistance => revealDistance;
         public float NormalFieldOfView => normalFieldOfView;
         public float ScanFieldOfView => scanFieldOfView;
         public float TransitionDuration => transitionDuration;
@@ -66,6 +72,13 @@ namespace Afterlife.Player
 
         private void Update()
         {
+            // Anything that takes over the screen (dialogue, ending, pause, death)
+            // closes scan view; it stays closed until Q is pressed again.
+            if (IsScanViewActive && IsGameOutOfPlay())
+            {
+                SetScanView(false);
+            }
+
             bool scanPressed = false;
 
             if (CanProcessGameplayInput())
@@ -181,6 +194,13 @@ namespace Afterlife.Player
             playerCamera.fieldOfView = value;
         }
 
+        private static bool IsGameOutOfPlay()
+        {
+            global::GameManager manager = global::GameManager.Instance;
+            return manager != null &&
+                   manager.currentState != global::GameManager.GameState.Playing;
+        }
+
         private bool CanProcessGameplayInput()
         {
             if (controlState != null)
@@ -201,7 +221,8 @@ namespace Afterlife.Player
                 return;
             }
 
-            transitionElapsedTime += Time.deltaTime;
+            // Unscaled, so the view still eases back while a dialogue holds Time.timeScale at 0.
+            transitionElapsedTime += Time.unscaledDeltaTime;
             float progress = Mathf.Clamp01(transitionElapsedTime / transitionDuration);
 
             // Smoothstep easing starts and ends gently instead of moving at a constant speed.

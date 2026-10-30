@@ -226,7 +226,7 @@ public static class Project2DemoInstaller
             if (body != null)
             {
                 DialogueTrigger trigger = EnsureComponent<DialogueTrigger>(body);
-                trigger.Configure("dead_body_1", false, true);
+                trigger.Configure("dead_body_1", true);
                 EditorUtility.SetDirty(trigger);
             }
 
@@ -240,7 +240,7 @@ public static class Project2DemoInstaller
             if (body != null)
             {
                 DialogueTrigger trigger = EnsureComponent<DialogueTrigger>(body);
-                trigger.Configure("dead_body_2", false, true);
+                trigger.Configure("dead_body_2", true);
                 EditorUtility.SetDirty(trigger);
             }
 
@@ -263,7 +263,7 @@ public static class Project2DemoInstaller
         collider.isTrigger = true;
         collider.radius = radius;
         DialogueTrigger trigger = EnsureComponent<DialogueTrigger>(zone);
-        trigger.Configure(id, true, false);
+        trigger.Configure(id, true);
         EditorUtility.SetDirty(zone);
         EditorUtility.SetDirty(trigger);
     }

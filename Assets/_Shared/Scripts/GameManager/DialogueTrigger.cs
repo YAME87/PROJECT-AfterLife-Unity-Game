@@ -1,29 +1,19 @@
-using Afterlife.Interaction;
 using UnityEngine;
 
-// Supports either a region trigger or the player's F interaction.
+// Plays a dialogue when the player walks into this trigger region.
 [RequireComponent(typeof(Collider))]
-public sealed class DialogueTrigger : MonoBehaviour, IInteractable
+public sealed class DialogueTrigger : MonoBehaviour
 {
     [SerializeField] private string dialogueId;
     [SerializeField] private bool triggerOnEnter = true;
-    [SerializeField] private bool triggerOnInteract;
     [SerializeField] private bool triggerOnlyOnce = true;
     private bool accepted;
     public bool HasActivated => accepted;
-    public string InteractionPrompt => "Listen";
 
-    public void Configure(string id, bool onEnter, bool onInteract)
+    public void Configure(string id, bool onEnter)
     {
         dialogueId = id;
         triggerOnEnter = onEnter;
-        triggerOnInteract = onInteract;
-    }
-
-    public void Interact(GameObject interactor)
-    {
-        if (triggerOnInteract && interactor.GetComponentInParent<PlayerOxygenConsumption>() != null)
-            TryPlay();
     }
 
     private void OnTriggerStay(Collider other)

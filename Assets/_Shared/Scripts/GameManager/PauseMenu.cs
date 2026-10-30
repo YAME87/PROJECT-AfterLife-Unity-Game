@@ -1,22 +1,29 @@
-using Afterlife.Player;
 using Afterlife.Scanning;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
+// Esc toggles the pause screen. The screen itself is built in the scene:
+// drag its panel and buttons into the fields, no OnClick events needed.
 public class PauseMenu : MonoBehaviour
 {
+    [Header("Pause Screen")]
     [SerializeField] private GameObject pausePanel;
-    [SerializeField] private GameObject controlsPanel;
-    [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameSettingsController gameSettings;
-    [SerializeField] private string mainMenuSceneName;
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
 
-    [Header("Gameplay UI Hidden In Settings")]
+    [Header("Other Screens")]
+    [SerializeField] private GameSettingsController gameSettings;
+    [SerializeField] private string mainMenuSceneName = "StartScene_P";
+
+    [Header("Gameplay UI Hidden While Paused (found automatically if empty)")]
     [SerializeField] private GameObject gameplayHud;
     [SerializeField] private ScanVisorOverlay scanningOverlay;
 
-    private bool settingsPresentationActive;
+    private bool gameplayHidden;
     private bool gameplayHudWasActive;
     private bool scanningOverlayWasEnabled;
 
@@ -31,104 +38,20 @@ public class PauseMenu : MonoBehaviour
             InputSettings.BackgroundBehavior.IgnoreFocus;
 #endif
 
+        if (resumeButton != null) resumeButton.onClick.AddListener(Resume);
+        if (settingsButton != null) settingsButton.onClick.AddListener(OpenSettings);
+        if (restartButton != null) restartButton.onClick.AddListener(Restart);
+        if (mainMenuButton != null) mainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
 
     private void Start()
     {
+        if (gameSettings == null)
+            gameSettings = FindFirstObjectByType<GameSettingsController>(FindObjectsInactive.Include);
         if (gameSettings != null)
             gameSettings.Closed += BackToPauseMenu;
-        FindGameplayPresentationIfNeeded();
-        SetPausedPresentation(false);
-    }
-
-    private void Update()
-    {
-        bool escapePressed = Keyboard.current != null &&
-                             Keyboard.current.escapeKey.wasPressedThisFrame;
-#if ENABLE_LEGACY_INPUT_MANAGER
-        if (Keyboard.current == null)
-            escapePressed = Input.GetKeyDown(KeyCode.Escape);
-#endif
-
-        if (!escapePressed)
-            return;
-
-        // The first Escape press while rebinding cancels the rebind instead of
-        // closing the entire Settings screen.
-        if (PlayerSettingsMenuBridge.EscapeConsumedThisFrame)
-            return;
-
-        if (GameManager.Instance == null)
-        {
-            Debug.LogWarning("PauseMenu could not find a GameManager.");
-            return;
-        }
-
-        switch (GameManager.Instance.currentState)
-        {
-            case GameManager.GameState.Playing:
-                GameManager.Instance.PauseGame();
-                SetPausedPresentation(true);
-                break;
-
-            case GameManager.GameState.Paused:
-                if (gameSettings != null && gameSettings.IsOpen)
-                {
-                    gameSettings.Cancel();
-                }
-                else if (IsSubPanelOpen())
-                {
-                    BackToPauseMenu();
-                }
-                else
-                {
-                    Resume();
-                }
-                break;
-        }
-    }
-
-    public void OpenControls()
-    {
-        if (!IsGamePaused())
-            return;
-
-        if (controlsPanel == null)
-        {
-            Debug.LogWarning("No Controls Panel has been assigned.", this);
-            return;
-        }
-
-        SetPausePanelActive(false);
-        SetPanelActive(controlsPanel, true);
-        SetPanelActive(settingsPanel, false);
-    }
-
-    public void OpenSettings()
-    {
-        if (!IsGamePaused())
-            return;
-
-        if (gameSettings != null)
-        {
-            SetPausePanelActive(false);
-            SetPanelActive(controlsPanel, false);
-            SetPanelActive(settingsPanel, false);
-            HideGameplayPresentationForSettings();
-            gameSettings.Open();
-            return;
-        }
-
-        if (settingsPanel == null)
-        {
-            Debug.LogWarning("No Settings Panel has been assigned.", this);
-            return;
-        }
-
-        SetPausePanelActive(false);
-        SetPanelActive(controlsPanel, false);
-        SetPanelActive(settingsPanel, true);
-        HideGameplayPresentationForSettings();
+        FindGameplayUiIfNeeded();
+        SetPaused(false);
     }
 
     private void OnDestroy()
@@ -137,56 +60,68 @@ public class PauseMenu : MonoBehaviour
             gameSettings.Closed -= BackToPauseMenu;
     }
 
-    public void BackToPauseMenu()
+    private void Update()
     {
-        if (!IsGamePaused())
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
 
-        SetPausePanelActive(true);
-        SetPanelActive(controlsPanel, false);
-        SetPanelActive(settingsPanel, false);
-        RestoreGameplayPresentation();
+        // The first Escape while rebinding a key only cancels the rebind.
+        if (GameSettingsController.EscapeConsumedThisFrame)
+            return;
+
+        GameManager manager = GameManager.Instance;
+        if (manager == null)
+        {
+            Debug.LogWarning("PauseMenu could not find a GameManager.");
+            return;
+        }
+
+        switch (manager.currentState)
+        {
+            case GameManager.GameState.Playing:
+                manager.PauseGame();
+                SetPaused(true);
+                break;
+
+            case GameManager.GameState.Paused:
+                if (gameSettings != null && gameSettings.IsOpen)
+                    gameSettings.Cancel();
+                else
+                    Resume();
+                break;
+        }
     }
 
     public void Resume()
     {
-        if (GameManager.Instance == null)
-        {
-            Debug.LogWarning("PauseMenu could not find a GameManager.");
-            return;
-        }
-
+        if (GameManager.Instance == null) return;
         GameManager.Instance.ResumeGame();
-        SetPausedPresentation(false);
+        SetPaused(false);
+    }
+
+    public void OpenSettings()
+    {
+        if (!IsGamePaused() || gameSettings == null) return;
+        SetActive(pausePanel, false);
+        gameSettings.Open();
     }
 
     public void Restart()
     {
-        if (GameManager.Instance == null)
-        {
-            Debug.LogWarning("PauseMenu could not find a GameManager.");
-            return;
-        }
-
-        SetPausedPresentation(false);
+        if (GameManager.Instance == null) return;
+        SetPaused(false);
         GameManager.Instance.RestartGame();
     }
 
     public void ReturnToMainMenu()
     {
-        if (string.IsNullOrWhiteSpace(mainMenuSceneName))
-        {
-            Debug.LogWarning("No main menu scene has been assigned to PauseMenu.");
-            return;
-        }
-
         if (!Application.CanStreamedLevelBeLoaded(mainMenuSceneName))
         {
-            Debug.LogWarning("The main menu scene is not available in Build Settings: " + mainMenuSceneName);
+            Debug.LogWarning("The main menu scene is not in Build Settings: " + mainMenuSceneName, this);
             return;
         }
 
-        CloseAllPausePanels();
+        SetActive(pausePanel, false);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 1f;
@@ -194,112 +129,65 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
-    private void SetPausedPresentation(bool isPaused)
+    // Called when the settings screen closes.
+    public void BackToPauseMenu()
     {
-        if (isPaused)
-        {
-            BackToPauseMenu();
-        }
-        else
-        {
-            CloseAllPausePanels();
-        }
+        if (IsGamePaused())
+            SetActive(pausePanel, true);
+    }
 
+    private void SetPaused(bool isPaused)
+    {
+        SetActive(pausePanel, isPaused);
+        SetGameplayUiHidden(isPaused);
         Cursor.lockState = isPaused ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = isPaused;
     }
 
-    private bool IsGamePaused()
-    {
-        return GameManager.Instance != null &&
-               GameManager.Instance.currentState == GameManager.GameState.Paused;
-    }
+    private bool IsGamePaused() =>
+        GameManager.Instance != null &&
+        GameManager.Instance.currentState == GameManager.GameState.Paused;
 
-    private bool IsSubPanelOpen()
-    {
-        return (controlsPanel != null && controlsPanel.activeSelf) ||
-               (settingsPanel != null && settingsPanel.activeSelf);
-    }
-
-    private void CloseAllPausePanels()
-    {
-        SetPausePanelActive(false);
-        SetPanelActive(controlsPanel, false);
-        SetPanelActive(settingsPanel, false);
-        RestoreGameplayPresentation();
-    }
-
-    private void FindGameplayPresentationIfNeeded()
+    private void FindGameplayUiIfNeeded()
     {
         if (gameplayHud == null)
         {
-            KingsHudController hudController =
-                FindFirstObjectByType<KingsHudController>(FindObjectsInactive.Include);
-
-            if (hudController != null)
-            {
-                gameplayHud = hudController.gameObject;
-            }
+            KingsHudController hud = FindFirstObjectByType<KingsHudController>(FindObjectsInactive.Include);
+            if (hud != null) gameplayHud = hud.gameObject;
         }
 
         if (scanningOverlay == null)
+            scanningOverlay = FindFirstObjectByType<ScanVisorOverlay>(FindObjectsInactive.Include);
+    }
+
+    private void SetGameplayUiHidden(bool hidden)
+    {
+        if (hidden == gameplayHidden) return;
+        gameplayHidden = hidden;
+
+        if (hidden)
         {
-            scanningOverlay =
-                FindFirstObjectByType<ScanVisorOverlay>(FindObjectsInactive.Include);
+            FindGameplayUiIfNeeded();
+            if (gameplayHud != null)
+            {
+                gameplayHudWasActive = gameplayHud.activeSelf;
+                gameplayHud.SetActive(false);
+            }
+            if (scanningOverlay != null)
+            {
+                scanningOverlayWasEnabled = scanningOverlay.enabled;
+                scanningOverlay.enabled = false;
+            }
+        }
+        else
+        {
+            if (gameplayHud != null) gameplayHud.SetActive(gameplayHudWasActive);
+            if (scanningOverlay != null) scanningOverlay.enabled = scanningOverlayWasEnabled;
         }
     }
 
-    private void HideGameplayPresentationForSettings()
+    private static void SetActive(GameObject target, bool isActive)
     {
-        if (settingsPresentationActive)
-        {
-            return;
-        }
-
-        FindGameplayPresentationIfNeeded();
-        settingsPresentationActive = true;
-
-        if (gameplayHud != null)
-        {
-            gameplayHudWasActive = gameplayHud.activeSelf;
-            gameplayHud.SetActive(false);
-        }
-
-        if (scanningOverlay != null)
-        {
-            scanningOverlayWasEnabled = scanningOverlay.enabled;
-            scanningOverlay.enabled = false;
-        }
-    }
-
-    private void RestoreGameplayPresentation()
-    {
-        if (!settingsPresentationActive)
-        {
-            return;
-        }
-
-        if (gameplayHud != null)
-        {
-            gameplayHud.SetActive(gameplayHudWasActive);
-        }
-
-        if (scanningOverlay != null)
-        {
-            scanningOverlay.enabled = scanningOverlayWasEnabled;
-        }
-
-        settingsPresentationActive = false;
-    }
-
-    private void SetPausePanelActive(bool isActive)
-    {
-        SetPanelActive(pausePanel, isActive);
-    }
-
-    private void SetPanelActive(GameObject panel, bool isActive)
-    {
-        if (panel != null)
-            panel.SetActive(isActive);
+        if (target != null) target.SetActive(isActive);
     }
 }

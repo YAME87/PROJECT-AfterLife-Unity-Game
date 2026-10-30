@@ -66,17 +66,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 0.358
-    - _BandSoftness: 0.343
-    - _Bands: 3
+    - _BandSoftness: 0.32
+    - _Bands: 2.67
     - _BaseDarken: 0.5
-    - _Bias: 0.4
+    - _Bias: 0.372
     - _BumpScale: 1
     - _ColorBlend: 1.67
     - _Cutoff: 0.512
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
-    - _EdgeFade: 0.523
-    - _FadeBottom: 0.072
+    - _EdgeFade: 0.458
+    - _FadeBottom: 0.088
     - _FadeBottomEnd: 0.12
     - _FadeTop: 0.788
     - _FadeTopStart: 1
@@ -88,7 +88,7 @@ Material:
     - _Haze: 0.252
     - _HazeBottom: 0.85
     - _HazeTop: 0.555
-    - _Height: 12.5
+    - _Height: 12
     - _Inflate: 0
     - _LowerBoost: 2.86
     - _LowerDensity: 0.614
@@ -97,15 +97,15 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
-    - _RimWidth: 0.553
-    - _Rise: 0.82
+    - _RimWidth: 0.708
+    - _Rise: 0.96
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _Speed: 0.15
+    - _Speed: 0.29
     - _SrcBlend: 1
-    - _SwayAmount: 0.6
+    - _SwayAmount: 0.63
     - _SwayFrequency: 0.4
-    - _SwaySpeed: 1.46
+    - _SwaySpeed: 1.62
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:

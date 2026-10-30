@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7558809505752582321
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.0071715997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.0071715997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.0071715997
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 40.26
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 13.55
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 54.16
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.71261716
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6971822
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.054681804
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.055892415
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -80.944
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 82.004
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -82.103
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 381c1e44b3640431c9bf27d885dfe12c, type: 2}
+    - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Name
+      value: BatteryAnimation
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1066619470704166738}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 85281970893353740}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5285380136431141781}
+  m_SourcePrefab: {fileID: 100100000, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+--- !u!1 &7216773089885402592 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 83988ad06e250493d842bbcbf8e2760c, type: 3}
+  m_PrefabInstance: {fileID: 7558809505752582321}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &1066619470704166738
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7216773089885402592}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 284.81226
+  m_Height: 569.6245
+  m_Direction: 1
+  m_Center: {x: -0.0005645501, y: -0.000565167, z: 56.02594}
+--- !u!114 &85281970893353740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7216773089885402592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e657af39a2424e64846eacc6a2a3192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceCollectible
+  rarity: 4
+  requiredResource: 0
+--- !u!114 &5285380136431141781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7216773089885402592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc334163b671849baba502958056b3e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlife.Scanning.ScannerRevealTarget
+  scanViewToggle: {fileID: 0}
+  targetRenderers: []
+  overlayMaterial: {fileID: 2100000, guid: 568e1c1435957dc45abab9304aa3c74e, type: 2}
+  fitHeightToBounds: 1
+  scannedMaterial: {fileID: 2100000, guid: ef41352d427d5114187b125219434dff, type: 2}
+  scanEffectObject: {fileID: 0}
+  revealDuration: 1.1
+  concealDuration: 0.45
+  normalRevealProgress: 0
+  scanRevealProgress: 1

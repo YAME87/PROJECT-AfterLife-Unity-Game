@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e9b627d0213e9f2b9626c5158941dc, type: 3}
+  m_Name: ResourceBookData
+  m_EditorClassIdentifier: 
+  frameSprite: {fileID: 21300000, guid: afd727809059d2e4d888755b72968cb1, type: 3}
+  panelSize: {x: 1760, y: 990}
+  contentPadding: {x: 130, y: 110}
+  fadeDuration: 0.15
+  entries:
+  - resource: 3
+    title: MINERAL DEPOSIT
+    description: A chipped, deep blue crystal that is almost see-through, held in
+      a broken ancient socket. Its cool glow gives it the look of a mysterious alien
+      power source.
+    picture: {fileID: 21300000, guid: 83f8472b0d93c3b43ba9392700c5986a, type: 3}
+  - resource: 4
+    title: FOSSILS
+    description: A pale spiral shell in an irregular dark rock matrix. Broken chambers
+      and an angled position make it look like a naturally exposed fossil. The largest,
+      most complete one here.
+    picture: {fileID: 21300000, guid: 1ab55e7ecf53fa64cba86f9b6a77ebe6, type: 3}
+  - resource: 1
+    title: ANCIENT TECH FRAGMENT
+    description: A round, fractured stone core circled by broken, patinated metal
+      rings. Faint turquoise seams suggest that this weathered artifact still holds
+      traces of energy from a lost civilization.
+    picture: {fileID: 21300000, guid: c50acdf58b493424da66768a90ee080d, type: 3}
+  - resource: 2
+    title: ALIEN FLORA SAMPLE
+    description: A thin plant with a bright, glowing bulb on top. Its stem is always
+      wet, as if rain falls on it all day.
+    picture: {fileID: 21300000, guid: c9684da3aa30bf7479a4ef67dea395f5, type: 3}
+  - resource: 5
+    title: ENERGY GENERATOR
+    description: A strange core that gives off a lot of energy. No one can say if
+      it is alive, and only a scanner can show it.
+    picture: {fileID: 21300000, guid: 4efb635d05d0d9c408cf22b007b125a0, type: 3}
+  - resource: 6
+    title: ENVIRONMENTAL DATA
+    description: A three-pointed fragment built around a triangular energy core.
+      Muted teal surfaces and worn gold edges suggest it once belonged to a larger
+      alien device.
+    picture: {fileID: 21300000, guid: 5da1953bb7d304d4e99c92c7f05259fd, type: 3}

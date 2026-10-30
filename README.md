@@ -1,6 +1,8 @@
 # Project AFTERLIFE — Game Design Document
 
-
+<p align="left">
+  <img src="Images/intorClip.png" width="500"><br>
+  </p>
 ## Table of Contents
 
 - [Document Information](#document-information)
@@ -413,7 +415,7 @@ Before the player can respond, Mission Authority remotely activates the implante
 | Move | W / A / S / D |
 | Look around | Mouse move (default sensitivity) |
 | Scan or unlock a resource | Q to switch to scan mode / left mouse button to scan |
-| Interact | F |
+| Resource Book (hold) | E |
 | Pause | ESC |
 | Run | Shift |
 | Jump | Space |

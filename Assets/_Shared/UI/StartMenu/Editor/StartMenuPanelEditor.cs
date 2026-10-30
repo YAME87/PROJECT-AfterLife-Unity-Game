@@ -65,10 +65,10 @@ namespace Kings.Editor.UI
                 Selection.activeGameObject = panel.gameObject;
             }
 
-            HudPanel[] hudPanels = Object.FindObjectsByType<HudPanel>(
+            KingsHudController[] hudPanels = Object.FindObjectsByType<KingsHudController>(
                 FindObjectsInactive.Include,
                 FindObjectsSortMode.None);
-            foreach (HudPanel hud in hudPanels)
+            foreach (KingsHudController hud in hudPanels)
             {
                 if (!hud.gameObject.activeSelf)
                 {

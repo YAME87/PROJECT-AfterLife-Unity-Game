@@ -150,8 +150,8 @@ namespace Afterlife.Player
         public void RebindScanView(string keyName) =>
             Rebind(PlayerInputAction.ScanView, keyName);
 
-        public void RebindInteract(string keyName) =>
-            Rebind(PlayerInputAction.Interact, keyName);
+        public void RebindResourceBook(string keyName) =>
+            Rebind(PlayerInputAction.ResourceBook, keyName);
 
         public void ResetPlayerSettings()
         {
