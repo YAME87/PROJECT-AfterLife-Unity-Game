@@ -953,7 +953,15 @@ To make the fog look substantial without obscuring the scene completely, the clo
 
 The particles vary in initial lifetime, size and rotation, creating variation within the fog. Fixed random seeds keep the resulting pattern reproducible between runs. The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Scripts/SporeFog.cs) also allows the radius, height, density and boundary softness to be adjusted for each location. In the current scenes, the desert fog covers a wider area and uses a higher density than the smaller forest fog areas.
 
-**Gameplay demonstration:** [Insert a GIF from the playable forest or desert scene showing the player approaching and entering the fog.]
+**Gameplay demonstrations**
+
+Forest toxic fog during gameplay:
+
+![Forest toxic fog during gameplay](Images/toxic-fog-forest.gif)
+
+Desert toxic fog during gameplay:
+
+![Desert toxic fog during gameplay](Images/toxic-fog-desert.gif)
 
 ## Summary of Contributions
 
