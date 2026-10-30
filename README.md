@@ -551,7 +551,7 @@ The visual style draws on stylised, low-poly look with less hand-paint texture, 
 | Stylized Environment Shader | 1. Simplified lighting<br>2. Flat colour blocks |
 | Rock / Terrain | 1. Smooth Shading<br>2. Smooth normals + diffuse lighting |
 | Sand | 1. Sand Ripple, or<br>2. Footstep Displacement (TBD) |
-| Water | 1. Specular Sparkle (posterized highlights)<br>2. Vertex Wave Displacement<br>3. Depth-based Foam at object edges<br>4. Depth-based colour gradient (deeper areas appear darker and obscure submerged objects) |
+| Water | 1. Specular sparkle (posterized highlights)<br>2. Animated normal-map waves, with world-space sampling for the ocean and UV-based flow for the river and waterfall<br>3. Depth-based foam at intersections<br>4. Depth-based shallow/deep colour gradient and distance colour fading |
 | Wind Vertex Shader | 1. Vertex animation<br>2. Sways grass/leaves |
 | Bioluminescent Flora Glow | 1. Constant low-intensity emissive glow<br>2. Reinforces the forest's fantastical atmosphere |
 | Shining Device Glow | 1. Scene 3 device<br>2. Glow effect |
@@ -562,7 +562,7 @@ The visual style draws on stylised, low-poly look with less hand-paint texture, 
 | Shader / Effect | Description |
 | --- | --- |
 | Region Colour Grading / Lighting Tint | 1. Shifts overall colour tone by region<br>2. Cool blue tint in the forest, warm red-orange tint in the desert |
-| Distance Fog | 1. Blends fog colour by distance for spatial depth<br>2. Fog tint follows the region (cool blue haze in forest, dusty warm haze in desert) |
+| Distance Fog | 1. Camera-depth-based gradient colours and exponential-squared fog coverage<br>2. Cool forest haze and warm desert dust through separate scene settings<br>3. Scrolling noise for rain haze or dust<br>4. Directional sun glow |
 | Ground Mist / Dust Storm | 1. Low-lying ground fog<br>2. Echoes the Tornado scene |
 | Environmental Particles | 1. Drifting leaves<br>2. Dust particles |
 | Shadow / Lighting Style | 1. Long shadows paired with region-based light colour<br>2. Reinforces solitude in the forest, tension in the desert |
