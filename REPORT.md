@@ -334,7 +334,7 @@ A player is **stuck** when they ask for the hints
 
 **When a participant asks for help**
 
-The facilitator does not answer questions like "where is it?". We answard them: "If you are the gamemaker, where will you put the target?"
+The facilitator does not answer questions like "where is it?". We answer them: "If you are the gamemaker, where will you put the target?"
 
 - The question counts as a **stuck point**. Record the map cell and what the player was asking.
 - Still stuck after **60 seconds**: give one standard hint and record it as an **assist**.
@@ -467,8 +467,8 @@ runs the interview) and one observer (takes notes).
 ## Evaluation Report
 
 This section reports the two groups in order: **Group A (think-aloud and interview, 4 participants so far)** first, then
-**Group B (questionnaire, 5 participants)**. The results of both groups are then combined into one issue log and a list of what
-needs to improve.
+**Group B (questionnaire, 5 participants)**. The results of both groups are then combined into one issue log and a summary of how
+they improved the game.
 
 A fifth Group A session has not been run yet, so every Group A figure is out of 4 and the success targets written "of 5"
 are scaled to percentages (see the notes in each table).
@@ -478,12 +478,12 @@ are scaled to percentages (see the notes in each table).
 Four participants have completed the think-aloud session and interview (n = 4). Participant codes are shortened to
 P1–P4 below.
 
-| Participant | Original code | Date | Session length (as written) |
-|-------------|---------------|------|-----------------------------|
-| P1 | P-1020-001 | 20 Oct 2026 | 11:56 – 12:12 |
-| P2 | A3 | 23 Oct 2026 | 1:34 pm – 1:46 pm |
-| P3 | A4 | 25 Oct 2026 | Start 2:37 pm, end not recorded |
-| P4 | P-1027-002 | 27 Oct 2026 | 15:48 – 16:10 (22 minutes) |
+| Participant | Original code | Age | Play frequency | Date | Session length (as written) |
+|-------------|---------------|-----|----------------|------|-----------------------------|
+| P1 | P-1020-001 | 20–25 | Weekly | 20 Oct 2026 | 11:56 – 12:12 |
+| P2 | A3 | 20–25 | Weekly | 23 Oct 2026 | 1:34 pm – 1:46 pm |
+| P3 | A4 | 20–25 | Weekly | 25 Oct 2026 | Start 2:37 pm, end not recorded |
+| P4 | P-1027-002 | 20–25 | Weekly | 27 Oct 2026 | 15:48 – 16:10 (22 minutes) |
 
 **Data notes.** The observation sheets were checked against the recordings and with the facilitators.
 
@@ -492,7 +492,7 @@ P1–P4 below.
 - **T6** is the instruction "try to complete the mission survey". All four participants tried it on their own; the T6
   time records when they **started** it.
 - **P4 played for 22 minutes**, past the 15-minute limit, because they stayed in the forest for a long time. Their results
-  are recorded as played,
+  are recorded as played.
 - **Assists.** P1 received the standard hint for R6 and, a minute later, a direct hint, as the plan allows; this counts
   as 2 assists. P3's assist at 6:20 was the facilitator telling P3 to restart the game, so it is not linked to a task.
 - **P4's Alien flora sample (R2).** P4 knew where it was but could not scan it in scan mode, so it counts as not found.
@@ -646,7 +646,7 @@ distinct completion code.
 | Comfort with keyboard and mouse (1–5) | 3, 3, 4, 5, 5 |
 | Played a first-person game before | 5 of 5 |
 | Had played or watched this game before | 0 of 5 |
-| Completion codes | **5 of 5 start with T** (did not finish within 15 minutes); |
+| Completion codes | **5 of 5 start with T** (did not finish within 15 minutes) |
 | Reached the desert (C14) | 3 of 5 |
 | Saw the ending (C15) | **0 of 5** |
 | Game build played |Commit 8aa1769|
@@ -779,7 +779,7 @@ backs a missed quantitative target. The team confirms severity in the analysis m
 
 | ID | Issue | Goals | Group A | Group B | Evidence | Severity |
 |----|-------|-------|---------|---------|----------|----------|
-| C1 | The cave to the desert: an early one-way entry makes R2 unreachable or forces a restart, and one player could not find it | G4 | 3 of 4 (2 too early, 1 not found) | — | Observed | **Critical** |
+| C1 | The cave to the desert: an early one-way entry makes R2 unreachable or forces a restart, and one player could not find it | G4 | 3 of 4 (2 too early, 1 not found) | 2 of 5 did not reach the desert (reason not recorded) | Observed | **Critical** |
 | C2 | Players cannot tell what is scannable (no feedback in scan mode) | G1, G4 | 4 of 4 | 1 of 5 ("scanning randomly"); C10 median 3 | Observed | **Critical** |
 | C3 | The Alien flora sample (toxic fog) is not found: 2 of 4 did not scan it, 3 of 4 needed an assist | G4, G5 | 2 of 4 found | 2 of 5 found | Observed, missed target | **Critical** |
 | C4 | R1, R5 and R6 were found by only 2 of 5 unassisted in Group B, and the tornado is not recognised as enterable | G4 | R6 found 3 of 4 (assisted) | R1, R5, R6: 2 of 5 | Missed target | **Critical** (Group B rule) |
@@ -795,21 +795,22 @@ backs a missed quantitative target. The team confirms severity in the analysis m
 | C14 | Pause is not available or not found; Space to skip dialogue is not discoverable | G1 | 1 of 4 (Space) | 1 of 5 (pause) | Self-reported | Minor |
 | C15 | Camera felt too close and map edges look obvious | G5 | — | 1 of 5 | Self-reported | Minor |
 
-### What Needs to Improve
+### How the Results Improved the Game
 
-Combining both groups, these are the main areas to improve, with Critical issues first. The team decides how to approach
-each one.
+Combining both groups, these are the main areas the results pointed to, with Critical issues first. The last column shows
+what we changed in the finished game, and what we chose to keep.
 
-| What we need to improve | Why | Group A | Group B | Issues |
-|-------------------------|-----|---------|---------|--------|
-| **We need to make it clear what can be scanned.** | Players often could not tell whether an object could be scanned, so they scanned at random. | 4 of 4 | Recognising resources: median 3 of 5; 1 of 5 "scanning randomly" | C2, C9 |
-| **We need to make the Alien flora sample easier to find and scan.** | It is the most-missed resource across both groups, and missing it stops players reaching the ending. | 2 of 4 scanned it; 3 of 4 needed help | 2 of 5 found it | C3 |
-| **We need to protect the way from the forest to the desert, and make the cave easier to find.** | Players should not be able to leave the forest with resources still missing: the way back is closed, and the last resource only appears once the other five are found. Some players entered too early, while another could not find the way in. | 2 of 4 too early; 1 of 4 not found | — | C1 |
-| **We need to make the tornado look like somewhere players can go, and make the other hard-to-find resources easier to notice.** | Players took the tornado for something else or thought they could not enter it. Three resources were found by only 2 of 5 in Group B. | Tornado: 2 of 4 | R1, R5, R6: 2 of 5 each | C4 |
-| **We need to give players a clearer sense of where to go next.** | Players usually knew what to do but not where to do it. The objectives do not say which area they belong to, and the tutorial and on-screen information were easy to miss. | 4 of 4 unclear; 3 of 4 missed information | Knowing where to go: median 2 of 5 | C5, C7, C10 |
-| **We need to make running out of oxygen less punishing.** | Players died often and disliked having to start their search again. They need more time to search and a low-oxygen warning that is harder to miss. | Mean 6.5 deaths in the forest and 5.5 in the desert | 4 of 5 ran out 4 or more times | C6, C12 |
-| **We need to make the edge of the map clearer.** | One player fell out of the map, and another asked for a clearer boundary. | 2 of 4 | — | C8 |
-| **We need to make the ending's story easier to understand.** | No one fully understood the ending. The two players who reached it each understood only part of what happened. | 0 of 4 fully; 2 of 4 partly | 0 of 5 saw it | G5 |
+| What the results showed | Why | Group A | Group B | Issues | What we did |
+|-------------------------|-----|---------|---------|--------|-------------|
+| **Players could not tell what can be scanned.** | Players often could not tell whether an object could be scanned, so they scanned at random. | 4 of 4 | Recognising resources: median 3 of 5; 1 of 5 "scanning randomly" | C2, C9 | **Changed.** Resources now stand out with a reveal effect in scan mode and change appearance once scanned. A new resource book shows a picture and description of each one. |
+| **The Alien flora sample was hard to find and scan.** | It is the most-missed resource across both groups, and missing it stops players reaching the ending. | 2 of 4 scanned it; 3 of 4 needed help | 2 of 5 found it | C3 | **Changed.** It now has the same reveal effect, and the resource book shows players what it looks like. |
+| **Players could leave the forest too early, and some could not find the cave.** | The way back is closed, and the last resource only appears once the other five are found. Some players entered too early, while another could not find the way in. | 2 of 4 too early; 1 of 4 not found | 2 of 5 did not reach the desert (reason not recorded) | C1 | **Partly changed.** Players are now stopped with a warning if forest resources are still missing. We kept the cave as it is: only 1 of 4 observed players could not find it, and Group B's answers do not show whether the cave was the reason. |
+| **Players did not see the tornado as somewhere to go, and other resources were hard to notice.** | Players took the tornado for something else or thought they could not enter it. Three resources were found by only 2 of 5 in Group B. | Tornado: 2 of 4 | R1, R5, R6: 2 of 5 each | C4 | **Changed.** The tornado and Environmental Data now appear only after the other five resources are found. Dialogue introduces the moment, the tornado grows, the view turns towards it, and the data rises with a blue glow. |
+| **Players lacked a clear sense of where to go next.** | Players usually knew what to do but not where to do it. The objectives do not say which area they belong to, and the tutorial and on-screen information were easy to miss. | 4 of 4 unclear; 3 of 4 missed information | Knowing where to go: median 2 of 5 | C5, C7, C10 | **Changed.** Tutorial prompts now stay on screen until the player does what they ask, and they point to the resource book and scanning goggles. The book does not give exact locations, but its pictures show what to look for, and some descriptions hint at where or how to find a resource. Players also cannot enter the desert until the forest resources are collected, so they know to finish the forest first. |
+| **Running out of oxygen felt too punishing, and the warning was easy to miss.** | Players died often and disliked having to start their search again. One player sometimes did not notice their oxygen had run out. | Mean 6.5 deaths in the forest and 5.5 in the desert; 1 of 4 missed the warning | 4 of 5 ran out 4 or more times | C6, C12 | **Changed.** Oxygen now drains more slowly, while toxicity stays the same. When oxygen is low, the view now blurs, and fast breathing plays when it is nearly gone. |
+| **The edge of the map was unclear.** | One player fell out of the map, and another asked for a clearer boundary. | 2 of 4 | — | C8 | **Changed.** The desert is larger with a softer edge, and a player who falls out of the map now dies and restarts from the normal death flow. |
+| **The view and controls did not suit every player.** | One player felt the camera was too close, one found mouse look and screen transitions choppy, one asked for a pause, and one did not find how to skip dialogue. | Mouse and transitions: 1 of 4; skipping dialogue: 1 of 4 | Camera: 1 of 5; pause: 1 of 5 | C13, C14, C15 | **Changed.** The default view is now wider, and players can adjust their field of view and mouse sensitivity in the settings. The pause menu, opened with Esc, was also rebuilt. |
+| **Players read the ending in different ways.** | No one gave the full meaning of the ending. The two players who reached it each described a different part of what happened. | 0 of 4 fully; 2 of 4 partly | 0 of 5 saw it | G5 | **Not changed.** We see this as different readings of the story rather than a problem to fix. |
 
 
 
