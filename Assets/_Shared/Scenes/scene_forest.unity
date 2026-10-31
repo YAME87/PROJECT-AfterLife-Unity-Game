@@ -3512,6 +3512,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2234101268503742759, guid: 3cbaa0ceae37b44d6a1888f329cad453, type: 3}
+      propertyPath: Priority
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 2234101268503742759, guid: 3cbaa0ceae37b44d6a1888f329cad453, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 7c3e91a4d2f64b08a15e6c0b9d724f31, type: 3}
+    - target: {fileID: 2234101268503742759, guid: 3cbaa0ceae37b44d6a1888f329cad453, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4471920386615207343, guid: 3cbaa0ceae37b44d6a1888f329cad453, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3754,95 +3770,39 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b2f7789077f69f458e3919626d6ea22, type: 3}
---- !u!1 &1176650377
-GameObject:
+--- !u!1001 &2200000006
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1176650379}
-  - component: {fileID: 1176650378}
-  - component: {fileID: 1176650381}
-  - component: {fileID: 2200000005}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1176650378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1176650377}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed12f772348d44b6b825b4deca03743a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  maxOxygen: 60
-  currentOxygen: 0
-  normalOxygenConsumptionRate: 1
-  currentOxygenConsumptionRate: 0
-  currentToxicity: 0
-  toxicityRecoveryRate: 2
-  currentToxicityExposureRate: 0
-  currentHazardType: 0
-  retryMinimumOxygen: 20
-  tutorialStartingOxygen: 15
-  tutorialPlantOxygenReward: 30
-  filterEffect: {fileID: 1635700473}
-  currentCommonResourceCount: 0
-  currentRareResourceCount: 0
-  currentEpicResourceCount: 0
-  requiredCommonResourceAmount: 2
-  requiredRareResourceAmount: 2
-  requiredEpicResourceAmount: 2
-  commonOxygenReward: 30
-  rareOxygenReward: 60
-  epicOxygenReward: 90
-  currentState: 0
---- !u!4 &1176650379
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1176650377}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 581.05853, y: 174.65855, z: -708.55316}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1176650381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6140520377118650378, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+      propertyPath: filterEffect
+      value: 
+      objectReference: {fileID: 1635700473}
+    - target: {fileID: 6140520377118650381, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+      propertyPath: dialogue
+      value: 
+      objectReference: {fileID: 589574784}
+    - target: {fileID: 6140520377118650381, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+      propertyPath: gameAudio
+      value: 
+      objectReference: {fileID: 1114540055}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6140520377118650377, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2200000005}
+  m_SourcePrefab: {fileID: 100100000, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+--- !u!1 &1176650377 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6140520377118650377, guid: b7d240e6a93f4c1e8f05d27c6ab1e394, type: 3}
+  m_PrefabInstance: {fileID: 2200000006}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1176650377}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f5d0f153d21485a8108d8eeb857ec88, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameFlowController
-  dialogue: {fileID: 589574784}
-  gameAudio: {fileID: 1114540055}
-  playLandingOnStart: 0
-  footstepInterval: 0.48
-  fadeOverlay: {fileID: 0}
-  cabinSceneName: StartScene_P
-  deathHoldTime: 1.5
-  endingFadeTime: 1.2
-  blackHoldTime: 1
 --- !u!1001 &1184903708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7165,6 +7125,14 @@ PrefabInstance:
     - target: {fileID: 7403101593848607393, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7422745847681700061, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: mildRedStrength
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7422745847681700061, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
+      propertyPath: criticalRedStrength
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 7534107246238096427, guid: 3bc9668902802b84f8bc45db5878e25d, type: 3}
       propertyPath: m_AnchorMax.x
@@ -10692,7 +10660,7 @@ SceneRoots:
   - {fileID: 1560647670}
   - {fileID: 1501675065}
   - {fileID: 619366797}
-  - {fileID: 1176650379}
+  - {fileID: 2200000006}
   - {fileID: 2146940335}
   - {fileID: 197755293}
   - {fileID: 509508767}

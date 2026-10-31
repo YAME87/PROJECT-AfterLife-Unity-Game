@@ -156,9 +156,9 @@ namespace Charles.SettingsAudio.Editor
             string[] files={"G-wind.mp3","G- Inside Tornado.mp3","G-Footstep.mp3","G-ScanSound.mp3","G-LowO2.mp3","G-Boom.mp3"};
             var clips=files.Select(f=>AssetDatabase.LoadAssetAtPath<AudioClip>(Root+"/Audio/"+f)).ToArray();
             if(clips.Any(c=>c==null))throw new InvalidOperationException("An imported G- audio clip is missing.");
-            a.wind=clips[0];a.tornado=clips[1];a.footstep=clips[2];a.scan=clips[3];a.lowOxygen=clips[4];a.boom=clips[5];
+            a.wind=clips[0];a.tornado=clips[1];a.footstep=clips[2];a.scan=clips[3];a.lowOxygen=clips[4];a.criticalOxygen=clips[4];a.boom=clips[5];
             AudioSource Source(string name,float volume){var s=new GameObject(name).AddComponent<AudioSource>();s.transform.SetParent(go.transform,false);s.playOnAwake=false;s.spatialBlend=0;s.volume=volume;return s;}
-            a.windSource=Source("Wind",.25f);a.tornadoSource=Source("Tornado",.4f);a.warningSource=Source("Low oxygen",.4f);a.effectsSource=Source("One shot effects",.5f);return a;
+            a.windSource=Source("Wind",.25f);a.tornadoSource=Source("Tornado",.4f);a.warningSource=Source("Low oxygen",.4f);a.criticalSource=Source("Critical oxygen",.4f);a.effectsSource=Source("One shot effects",.5f);return a;
         }
         static void BuildHome(SettingsPanel settings,GameAudio audio)
         {

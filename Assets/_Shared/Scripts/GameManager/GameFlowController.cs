@@ -28,6 +28,7 @@ public sealed class GameFlowController : MonoBehaviour
     private ScanViewToggle scanView;
     private float nextFootstepTime;
     private bool lastLowOxygen;
+    private bool lastCriticalOxygen;
     private bool lastAudioPaused;
     private bool endingStarted;
 
@@ -98,10 +99,12 @@ public sealed class GameFlowController : MonoBehaviour
 
         bool lowOxygen = !gameManager.IsTutorialOxygenPaused &&
                          gameManager.currentOxygen <= 15f;
-        if (lowOxygen != lastLowOxygen)
+        bool criticalOxygen = lowOxygen && gameManager.currentOxygen < 10f;
+        if (lowOxygen != lastLowOxygen || criticalOxygen != lastCriticalOxygen)
         {
-            gameAudio.SetLowOxygen(lowOxygen);
+            gameAudio.SetLowOxygen(lowOxygen, criticalOxygen);
             lastLowOxygen = lowOxygen;
+            lastCriticalOxygen = criticalOxygen;
         }
 
         if (playerController != null && playerController.isGrounded &&

@@ -56,6 +56,8 @@ public sealed class GameSettingsController : MonoBehaviour
     [SerializeField] private AudioSource[] musicSources;
 
     private const string Prefix = "afterlife.settings.";
+    private const float DefaultMusicLevel = 0.6f;
+    private const float DefaultEffectsLevel = 0.8f;
     private const float MinimumFieldOfView = 30f;
     private const float MaximumFieldOfView = 90f;
     private const float MinimumSensitivity = 0.02f;
@@ -66,6 +68,8 @@ public sealed class GameSettingsController : MonoBehaviour
     private PlayerInputAction? listeningAction;
     private readonly System.Collections.Generic.Dictionary<PlayerInputAction, Key> pendingKeys =
         new System.Collections.Generic.Dictionary<PlayerInputAction, Key>();
+    private readonly System.Collections.Generic.Dictionary<AudioSource, float> mixVolumes =
+        new System.Collections.Generic.Dictionary<AudioSource, float>();
 
     public static bool EscapeConsumedThisFrame => escapeConsumedFrame == Time.frameCount;
 
@@ -299,10 +303,11 @@ public sealed class GameSettingsController : MonoBehaviour
         AudioListener.volume = Mathf.Clamp01(master);
         if (gameAudio != null)
         {
-            SetSourceVolume(gameAudio.windSource, effects);
-            SetSourceVolume(gameAudio.tornadoSource, effects);
-            SetSourceVolume(gameAudio.warningSource, effects);
-            SetSourceVolume(gameAudio.effectsSource, effects);
+            SetMixedVolume(gameAudio.windSource, effects, DefaultEffectsLevel);
+            SetMixedVolume(gameAudio.tornadoSource, effects, DefaultEffectsLevel);
+            SetMixedVolume(gameAudio.warningSource, effects, DefaultEffectsLevel);
+            SetMixedVolume(gameAudio.criticalSource, effects, DefaultEffectsLevel);
+            SetMixedVolume(gameAudio.effectsSource, effects, DefaultEffectsLevel);
         }
 
         if (dialogueSystem != null)
@@ -310,7 +315,22 @@ public sealed class GameSettingsController : MonoBehaviour
 
         if (musicSources != null)
             foreach (AudioSource source in musicSources)
-                SetSourceVolume(source, music);
+                SetMixedVolume(source, music, DefaultMusicLevel);
+    }
+
+    // A source's Inspector volume is its loudness at the default slider position,
+    // so the mix is set per source and the slider scales it from there.
+    private void SetMixedVolume(AudioSource source, float level, float defaultLevel)
+    {
+        if (source == null) return;
+
+        if (!mixVolumes.TryGetValue(source, out float mixVolume))
+        {
+            mixVolume = source.volume;
+            mixVolumes[source] = mixVolume;
+        }
+
+        source.volume = Mathf.Clamp01(mixVolume * level / defaultLevel);
     }
 
     // Scene music lives on an object called "Music" (same convention ForestToDesert uses).

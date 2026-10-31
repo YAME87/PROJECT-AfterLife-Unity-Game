@@ -192,6 +192,7 @@ MonoBehaviour:
   mouseSensitivity: 0.08
   maximumPitch: 85
   lockCursorOnStart: 1
+  lookSmoothTime: 0.03
 --- !u!114 &8330748622399503672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,6 +355,23 @@ MonoBehaviour:
   scanViewToggle: {fileID: 2819431815748801976}
   inputBindings: {fileID: 9110000000000000002}
   headBob: {fileID: 9110000000000000003}
+--- !u!114 &5120934876120457704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8300349466119486271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ab85fd03c7e4196b8e14d6a0f93c7e5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LowOxygenBlur
+  filterEffect: {fileID: 7422745847681700061}
+  mildStrength: 0.3
+  criticalStrength: 0.6
+  transitionSpeed: 1
+  maxDownscale: 16
 --- !u!1 &8300349466119486271
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,6 +384,7 @@ GameObject:
   - component: {fileID: 3179898739118403062}
   - component: {fileID: 697856851911380820}
   - component: {fileID: 1823962109219445305}
+  - component: {fileID: 5120934876120457704}
   - component: {fileID: 7422745847681700061}
   m_Layer: 7
   m_Name: PlayerCamera
@@ -523,11 +542,11 @@ MonoBehaviour:
   shader: {fileID: 4800000, guid: eeae0251a80894879aba813ad9f0cc58, type: 3}
   state: 0
   transitionSpeed: 4
-  mildRedStrength: 0.24
-  mildPulseAmount: 0.095
+  mildRedStrength: 0.45
+  mildPulseAmount: 0.15
   mildPulseSpeed: 0.55
-  criticalRedStrength: 0.62
-  criticalPulseAmount: 0.18
+  criticalRedStrength: 0.95
+  criticalPulseAmount: 0.25
   criticalPulseSpeed: 1.05
   bloodTexture: {fileID: 2800000, guid: e8caaa4ac3f4240e68796bb5662cce9b, type: 3}
   isDead: 0
