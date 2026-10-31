@@ -830,31 +830,42 @@ what we changed in the finished game, and what we chose to keep.
 
 **What the shader does**
 
-Our gradient fog shader uses the camera's depth texture to blend distant scenery with colours sampled from a gradient ramp. Fog coverage increases along an exponential-squared curve, creating a gradual transition while preserving more detail nearby. A scrolling noise texture adds animated haze that can suggest forest rain mist or desert dust through different colours and movement settings. The shader also reconstructs the viewing direction to add a warm glow towards the sun, with a separate control for sky fog coverage. These effects are combined as a full-screen post-process to create atmospheric depth and distinct regional moods.
+Our gradient fog shader sets the visual mood of each region. A layer of drifting haze, made from scrolling noise, gives the forest the feel of misty rain and the desert the feel of a dust storm. The fog itself uses the camera's depth texture to fade distant scenery into colours from a gradient ramp, so distance reads as a change in colour and the scene gains a sense of depth. A soft, warm glow towards the sun adds to the atmosphere. All of this runs as a full-screen post-process over the rendered scene.
 
 **How it is used in our game**
 
-The shader is attached through a camera component in both [scene_forest.unity](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_forest.unity) and [scene_desert.unity](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_desert.unity). In the forest, a cool-coloured ramp and pale cyan atmospheric noise create a damp, misty environment. In the desert, a different ramp, orange-brown noise and stronger sun glow create a dusty atmosphere. These regional settings support the game's visual progression from a cool alien forest to a warmer, harsher desert.
+The shader is attached through a camera component in both [scene_forest.unity](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_forest.unity) and [scene_desert.unity](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_desert.unity). Its settings are saved separately in each scene, so no script switches them during gameplay. The forest uses a blue ramp with slow, pale cyan haze, while the desert uses a purple-to-sand ramp with faster orange haze and a stronger sun glow.
 
-The fog gives the low-poly environment a stronger sense of distance and reinforces the isolated atmosphere as the player explores. Its settings are saved separately in each scene; the current implementation does not need a weather-state script to switch them during gameplay.
+This shift in colour marks the player's progress from a cool alien forest to a warmer, harsher desert, and reinforces the sense of isolation as they explore.
+
+**Gameplay GIFs**
+
+<table>
+  <tr>
+    <td><img src="Images/shader-forest-fog.gif" alt="Gradient fog in forest"><br><sub>Forest: cool distance fog softens the trees and scenery in the background.</sub></td>
+    <td><img src="Images/shader-desert-fog.gif" alt="Warm fog and dust in desert"><br><sub>Desert: warm haze creates a dusty atmosphere and separates nearby rocks from distant landmarks.</sub></td>
+  </tr>
+</table>
 
 **Setup and script-controlled parameters**
 
-[GradientFog.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/GradientFog.cs) must be attached to the rendering camera, with the shader, fog ramp and noise texture assigned. It creates a material and sends the configured parameters to it in `OnRenderImage()`, then applies the shader using `Graphics.Blit`. The material is created by the component rather than assigned to environment meshes. This setup uses Unity's Built-in Render Pipeline and its image-effect callback, documented in [Unity's OnRenderImage reference](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnRenderImage.html).
+[GradientFog.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/GradientFog.cs) must be attached to the rendering camera, with the shader, fog ramp and noise texture assigned. A full-screen effect has no mesh to hold a saved material, so the script creates the material itself. Each frame, `OnRenderImage()` sends the parameters to the shader and applies it with `Graphics.Blit`. The parameters are updated every frame because the frustum rays depend on where the camera is looking. This approach relies on Unity's Built-in Render Pipeline.
 
-Both scenes also attach [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs) to the same camera. Its `OnEnable()` adds `DepthTextureMode.Depth` to the camera's depth texture mode. This is required because `GradientFog.cs` samples depth but does not itself enable depth texture generation.
+Both scenes also attach [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs) to the same camera. It is a separate script because the water, ground mist and spore fog shaders need the camera's depth texture too.
+
+The atmospheric layer uses the `_Rain*` uniforms in both scenes, including for the desert dust.
 
 | Uniforms | Purpose and how they are supplied |
 | --- | --- |
-| `_MainTex`, `_CameraDepthTexture` | The camera image supplied through `Graphics.Blit`, and the camera depth texture enabled by `EnableDepthTexture`. |
-| `_FogRamp` | The scene's colour-and-alpha ramp, assigned in the camera component. |
-| `_FogStart`, `_FogEnd` | The depth interval used to map the fog ramp. The script ensures the interval is at least 0.01. |
-| `_FogDensity` | Computed as `2.15 / interval`, linking the exponential coverage to the configured fog range. |
-| `_FogIntensity`, `_SkyFog` | Overall distance-fog strength and a multiplier for its sky coverage. |
-| `_RainNoise`, `_RainColor` | Texture and tint used for the animated atmospheric layer. |
-| `_RainScale`, `_RainSpeed`, `_RainStrength`, `_RainDistance` | Noise size, scrolling direction/speed, blend strength and the depth at which this layer reaches its full depth multiplier. |
-| `_FrustumRays` | World-space camera-frustum corner rays, recalculated by the script so the sun effect follows the camera's view. |
-| `_SunDir`, `_SunColor`, `_SunStrength`, `_SunPower` | Direction towards the assigned sun, glow tint, strength and concentration. The script uses `RenderSettings.sun` if no explicit light is assigned. |
+| `_MainTex`, `_CameraDepthTexture` | Camera image from `Graphics.Blit`, and the depth texture enabled by `EnableDepthTexture`. |
+| `_FogRamp` | Colour-and-alpha ramp assigned on the camera component. |
+| `_FogStart`, `_FogEnd` | Depth range used to map the ramp, kept at least 0.01 apart by the script. |
+| `_FogDensity` | Computed as `2.15 / interval`, so fog coverage reaches about 99% at the fog end. |
+| `_FogIntensity`, `_SkyFog` | Overall fog strength and a multiplier for the sky. |
+| `_RainNoise`, `_RainColor` | Texture and tint of the atmospheric layer. |
+| `_RainScale`, `_RainSpeed`, `_RainStrength`, `_RainDistance` | Noise size, scrolling speed, strength and the depth at which the layer reaches full strength. |
+| `_FrustumRays` | World-space rays through the screen corners, recalculated so the sun glow follows the camera's view. |
+| `_SunDir`, `_SunColor`, `_SunStrength`, `_SunPower` | Direction to the sun, glow colour, strength and concentration. The script uses `RenderSettings.sun` if no light is assigned. |
 
 The saved scene settings illustrate how one shader produces two different environments:
 
@@ -863,24 +874,16 @@ The saved scene settings illustrate how one shader produces two different enviro
 | Fog ramp | [DistanceFog_Forest_001.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fog/DistanceFog_Forest_001.png) | [DistanceFog_Dessert_002.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fog/DistanceFog_Dessert_002.png) |
 | Fog start / end | −1.62 / 85.4 | 1.4 / 109.9 |
 | Fog intensity / sky multiplier | 0.427 / 0.881 | 0.842 / 0.946 |
+| Atmospheric-noise colour | Pale cyan | Orange |
+| Atmospheric-noise texture | `Seamless_Noise_002.png` | `Seamless_Noise_001.png` |
 | Atmospheric-noise scale | 0.05 | 0.07 |
 | Atmospheric-noise speed | (0.01, 0.01) | (0.08, 0.05) |
 | Atmospheric-noise strength / distance | 0.94 / 69 | 1 / 76 |
 | Sun strength / power | 0.137 / 3.6 | 0.386 / 1 |
 
-**Gameplay GIFs**
-
-Forest gameplay: cool distance fog softens the trees and scenery in the background.
-
-![Gradient fog during forest gameplay](Images/shader-forest-fog.gif)
-
-Desert gameplay: warm haze creates a dusty atmosphere and separates nearby rocks from distant landmarks.
-
-![Warm fog and dust during desert gameplay](Images/shader-desert-fog.gif)
-
 **External resources**
 
-The fog's visual design was inspired by [Firewatch](https://www.firewatchgame.com/about/) (Campo Santo, 2016), particularly its use of coloured distance haze to create atmospheric depth. This informed the visual direction of our gradient fog.
+The fog's visual design was inspired by [Firewatch](https://www.firewatchgame.com/about/) (Campo Santo, 2016), particularly its use of coloured distance haze to create atmospheric depth.
 
 Technical references checked for this report are Unity's [camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html) and [OnRenderImage documentation](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/MonoBehaviour.OnRenderImage.html). 
 
@@ -890,61 +893,69 @@ Technical references checked for this report are Unity's [camera depth texture d
 
 **What the shader does**
 
-Our water shader combines depth-based colours, animated normal-map waves and stylised highlights. The depth difference between the water surface and the scene behind it controls shallow-to-deep colouring and a noise-based foam mask. Two scrolling normal-map samples create moving surface detail without displacing mesh vertices, using world-space coordinates for broad water surfaces or mesh UVs for flowing water. Thresholded specular lighting produces sharp sparkles, while a distance fade blends distant water towards the environment palette. Background sampling also supports refraction, although the current materials use opaque colour settings that hide the captured background. Foam visibility depends on the material and scene setup.
+Our water shader combines depth-based colours, animated normal-map waves and stylised highlights. The depth difference between the water surface and the scene behind it controls shallow-to-deep colouring and a noise-based foam mask. Two scrolling normal-map samples create moving surface detail without displacing mesh vertices, using world-space coordinates for broad water surfaces or mesh UVs for flowing water. Thresholded specular lighting produces sharp sparkles, while a distance fade blends distant water towards the environment palette. Background sampling also supports refraction, although the current materials use opaque colour settings that hide the captured background.
 
 **How it is used in our game**
 
-The shader is used by three materials assigned to water meshes in the [forest scene](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_forest.unity):
+The shader is used by five materials. Three are assigned to water meshes in the [forest scene](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_forest.unity):
 
 - [Ocean.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/Ocean.mat) is assigned to the `Ocean` object and uses world-space wave sampling for a broad water surface.
 - [River.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/River.mat) is assigned to the river mesh, including `River (1)`, and enables UV-flow mode so the animated surface follows the mesh's UV layout.
 - [WaterFall.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/WaterFall.mat) is assigned to the `Waterfall` mesh. It uses animated surface patterns to suggest flowing water.
 
-These surfaces add movement and visual variety to the forest environment. Reusing one shader with different material parameters keeps the ocean, river and waterfall visually related while giving them distinct motion. Unity fog macros also blend the water's calculated surface colour with the scene's built-in fog settings.
+Two are assigned to pool surfaces in the [desert scene](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_desert.unity):
 
-**Setup and material parameters**
+- [Acid.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Alison/Acid.mat) is assigned to the `Plane (1)` object and the `Hazadrous region` object. It turns off the normal-map waves, refraction and sparkles, so its yellow-green look comes mainly from the depth colours.
+- [Lava.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Alison/Lava.mat) is assigned to the `Plane` object. It also turns off the waves, refraction and sparkles, and combines orange depth colours with a near-black foam colour that scrolls very slowly.
 
-Assign a material using `Custom/Water` to the water mesh renderer. Supply a seamless foam-noise texture and a normal map imported as a Normal Map, with repeating wrap modes for scrolling. The current river uses `RoughWaves.png`; the ocean and waterfall use `Seamless_Normal_001.png`. The rendering camera must generate a depth texture through [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs). Terrain and opaque objects behind the water must contribute to that texture for depth colour and intersection foam to work, as described in [Unity's camera depth texture documentation](https://docs.unity3d.com/6000.3/Documentation/Manual/SL-CameraDepthTexture.html).
-
-| Parameters | Purpose |
-| --- | --- |
-| `_ShallowColor`, `_DeepColor`, `_Density` | Depth colour gradient and how quickly it changes. Their alpha values also influence the final mix with the captured background. |
-| `_FarColor`, `_FadeStart`, `_FadeEnd` | Camera-depth colour fade for distant water. |
-| `_FoamNoise`, `_FoamSpeed` | Foam pattern and its scrolling motion; the material's noise-texture tiling also affects its appearance. |
-| `_FoamColor`, `_FoamDistance`, `_FoamCutoff` | Foam colour, depth scale and noise threshold. |
-| `_NormalMap`, `_NormalStrength` | Animated surface detail and its contribution to the calculated surface normal. |
-| `_NormalScale`, `_NormalSpeed` | World-space normal-map scale and the two scrolling velocities when UV-flow mode is off. |
-| `_UseUVFlow`, `_FlowTiling`, `_FlowSpeed` | Select mesh-UV flow, set its tiling and control V-direction normal-map scrolling. The toggle enables the `_UVFLOW_ON` shader keyword. |
-| `_SparkleColor`, `_Shininess`, `_SparkleCutoff` | Specular colour, highlight concentration and the threshold for discrete sparkles. |
-| `_RefractionStrength` | Scales normal-based background sampling offsets; background visibility also depends on the colour alpha values. |
-
-The saved materials use these values:
-
-| Setting | Ocean | River | Waterfall |
-| --- | --- | --- | --- |
-| UV-flow mode | Off | On | On |
-| Normal strength | 2 | 0.57 | 0.37 |
-| Flow tiling | Not used | (1, 4) | (1, 0) |
-| Flow speed | Not used | 0.66 | 1 |
-| Foam scroll speed | (0, 0.001) | (0, 0.05) | (0, 0.5) |
-| Depth density | 0.35 | 0.27 | 0 |
-| Foam distance / cutoff | 0.83 / 0.657 | 0.9 / 0.575 | 1.74 / 0.555 |
-| Refraction strength | 0.0652 | 0.013 | 0.0289 |
-| Shininess / sparkle cutoff | 15 / 0.161 | 84 / 0.478 | 41 / 0.744 |
-
-For the river, the mesh's V coordinate must run along the intended flow direction. The saved waterfall material has a V tiling value of 0 for its normal samples, so the normal pattern does not vary along the mesh's V coordinate. The shader also has a separate scrolling-noise calculation for its foam mask; this does not establish that visible foam appears in the waterfall scene. Its density of 0 also disables the depth-driven transition towards the deep colour. These are material choices rather than separate shader implementations.
-
-The shader constructs its lighting normal around world up and reads the main light direction as a directional light, so its lighting approximation is best suited to broadly horizontal water under a directional sun. Applying it to a vertical waterfall reuses the animated visual treatment but does not produce a normal aligned to the waterfall mesh. No C# script updates the water's material parameters during gameplay; motion is driven by Unity's `_Time` and the saved material settings.
+The ocean, river and waterfall make the forest feel less static and give the player a clear sense of its waterways, while the acid and lava pools give the desert a harsher, more hostile look. Reusing one shader with different material parameters gives each surface its own colour and motion without needing a separate shader for each.
 
 **Gameplay GIFs**
 
-Water gameplay: animated surface patterns and stylised highlights on the forest water.
+<table>
+  <tr>
+    <td><img src="Images/shader-water.gif" alt="Animated water surface during gameplay"><br><sub>Ocean</sub></td>
+    <td><img src="Images/shader-waterfall.gif" alt="Waterfall surface animation during gameplay"><br><sub>Waterfall</sub></td>
+  </tr>
+  <tr>
+    <td><img src="Images/shader_acid.gif" alt="Acid pool during gameplay"><br><sub>Acid</sub></td>
+    <td><img src="Images/shader_lava.gif" alt="Lava pool during gameplay"><br><sub>Lava</sub></td>
+  </tr>
+</table>
 
-![Animated water surface during gameplay](Images/shader-water.gif)
+**Setup and material parameters**
 
-Waterfall gameplay: the flowing surface effect on the waterfall and the water below it.
+Each surface needs a material using `Custom/Water`, with a seamless foam-noise texture and a normal map set to repeat so they can scroll. The camera must also generate a depth texture through [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs), which the depth colours and foam rely on.
 
-![Waterfall surface animation during gameplay](Images/shader-waterfall.gif)
+| Parameters | Purpose |
+| --- | --- |
+| `_ShallowColor`, `_DeepColor`, `_Density` | Depth colour gradient and how quickly it changes. |
+| `_FarColor`, `_FadeStart`, `_FadeEnd` | Colour and range of the distance fade. |
+| `_FoamNoise`, `_FoamSpeed` | Foam pattern and scrolling speed. |
+| `_FoamColor`, `_FoamDistance`, `_FoamCutoff` | Foam colour, depth range and noise threshold. |
+| `_NormalMap`, `_NormalStrength` | Surface detail and its strength. |
+| `_NormalScale`, `_NormalSpeed` | World-space wave scale and scrolling speeds, used when UV flow is off. |
+| `_UseUVFlow`, `_FlowTiling`, `_FlowSpeed` | Switch to mesh-UV flow, with its tiling and speed. |
+| `_SparkleColor`, `_Shininess`, `_SparkleCutoff` | Sparkle colour, size and threshold. |
+| `_RefractionStrength` | Strength of the background offset, visible only where the colour alpha is below 1. |
+
+The saved materials use these values:
+
+| Setting | Ocean | River | Waterfall | Acid | Lava |
+| --- | --- | --- | --- | --- | --- |
+| UV-flow mode | Off | On | On | Off | Off |
+| Normal strength | 2 | 0.57 | 0.37 | 0 | 0 |
+| Flow tiling | Not used | (1, 4) | (1, 0) | Not used | Not used |
+| Flow speed | Not used | 0.66 | 1 | Not used | Not used |
+| Foam scroll speed | (0, 0.001) | (0, 0.05) | (0, 0.5) | (0.03, 0.02) | (0.001, 0.002) |
+| Depth density | 0.35 | 0.27 | 0 | 3.74 | 5 |
+| Foam distance / cutoff | 0.83 / 0.657 | 0.9 / 0.575 | 1.74 / 0.555 | 0.01 / 1 | 0.01 / 0.573 |
+| Refraction strength | 0.0652 | 0.013 | 0.0289 | 0 | 0 |
+| Shininess / sparkle cutoff | 15 / 0.161 | 84 / 0.478 | 41 / 0.744 | 1 / 1 | 1 / 1 |
+
+The river mesh's V coordinate must run along the direction of flow, there is no C# script changes the material settings during gameplay.
+
+
 
 **External resources**
 
@@ -952,25 +963,51 @@ Technical references checked for this report are Unity's [GrabPass documentation
 
 ### 3. Particle System: Toxic Spore Fog
 
-The [Toxic Spore Fog prefab](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Generated/Forest%20Spore%20Fog.prefab) is used in both the forest and desert to make toxic areas visible to the player. Three overlapping particle systems combine to create a continuous patch of drifting fog with occasional glowing spores. This gives players a visual warning before they enter the area. The particles provide the visual effect, while a separate hazard trigger handles oxygen consumption and toxicity.
+**Prefab source:** [Forest Spore Fog.prefab](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Generated/Forest%20Spore%20Fog.prefab)
 
-To make the fog look substantial without obscuring the scene completely, the cloud particles are larger and emitted more frequently than the small glowing spores. Their **start speed is zero**, while the **Noise** module adds gentle, irregular movement without a strong directional flow. Longer **particle lifetimes** maintain continuous coverage, and **prewarming** ensures that the fog is visible when the scene starts. **Alpha and size over lifetime** allow individual particles to appear and fade gradually instead of abruptly popping in and out.
+**What the particle system does**
 
-The particles vary in initial lifetime, size and rotation, creating variation within the fog. Fixed random seeds keep the resulting pattern reproducible between runs. The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Scripts/SporeFog.cs) also allows the radius, height, density and boundary softness to be adjusted for each location. In the current scenes, the desert fog covers a wider area and uses a higher density than the smaller forest fog areas.
+The Toxic Spore Fog prefab is used in both the forest and desert to make toxic areas visible to the player. Three overlapping particle systems (`Dense clouds`, `Drifting edges` and `Glowing spores`) combine to create a continuous patch of drifting fog with occasional glowing spores. This gives players a visual warning before they enter the area. The particles provide the visual effect, while a separate hazard trigger, [HazardousArea.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/GameManager/HazardousArea.cs), handles oxygen consumption and toxicity.
 
-**Gameplay demonstrations**
+**Gameplay GIFs**
 
-Forest toxic fog during gameplay:
+<table>
+  <tr>
+    <td><img src="Images/toxic-fog-forest.gif" alt="Forest toxic in gameplay"><br><sub>Forest: magenta toxic fog</sub></td>
+    <td><img src="Images/toxic-fog-desert.gif" alt="Desert toxic in gameplay"><br><sub>Desert: yellow-green toxic fog</sub></td>
+  </tr>
+</table>
 
-![Forest toxic fog during gameplay](Images/toxic-fog-forest.gif)
+**Particle attributes**
 
-Desert toxic fog during gameplay:
+| Attribute | Setting in the prefab | Purpose                                                  |
+| --- | --- |----------------------------------------------------------|
+| Start speed | 0 | The fog stays over the hazard instead of flowing away.   |
+| Noise | Strength 0.22 (clouds), 0.12 (spores) | Adds gentle, irregular drift with no clear direction.    |
+| Start lifetime | 6.3–11 s (clouds), 4.9–7 s (spores) | Particles overlap, so coverage stays continuous.         |
+| Start size | 1.82–4.78 (clouds), 0.05–0.10 (spores) | Large clouds form the body, and small spores add detail. |
+| Emission rate | 30.8 and 11 (clouds), 8.8 (spores) | Clouds look dense, while spores stay occasional.         |
+| Prewarm | On | The fog is already visible when the scene starts.        |
+| Alpha over lifetime | Fades in over the first 18%, fades out at the end | Particles do not pop in or out.                          |
+| Size over lifetime | 0.65× to 1.15× | Each cloud slowly expands as it drifts.                  |
+| Start colour | Random between two tones (clouds)| The fog stands out from its surroundings.                |
 
-![Desert toxic fog during gameplay](Images/toxic-fog-desert.gif)
+The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Scripts/SporeFog.cs) allows the radius, height, density and boundary softness to be adjusted for each location. The desert fog covers a wider area and uses a higher density than the smaller forest fog areas. It also uses yellow-green colours instead of the prefab's magenta.
+
+Particles spawn inside a box, and the [SporeCloud shader](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Shaders/SporeCloud.shader) clips and fades them at the edge, so the patch reads as a loose, rounded cloud.
+
+**Randomness**
+
+Each particle picks a random lifetime, size and rotation between two set values, and spawns at a random position inside a box. Cloud particles also pick a random colour between two tones and spin at a random speed, and the Noise module makes all movement irregular. Fixed random seeds keep the pattern the same between runs.
 
 ## Summary of Contributions
 
-TODO - see specification for details
+| Team Member | Game Development | Evaluation and Report |
+| --- | --- | --- |
+| Jia-Ying Lee | Much of the game implementation and later changes, and most of the shaders. | Ran 1 Group A and 2 Group B sessions. Wrote the evaluation plan and report. |
+| Junlin Yang | Game flow, including the forest-to-desert transition and tutorial oxygen zone. | Facilitated and recorded 2 Group A sessions, and ran 2 Group B sessions. Wrote the evaluation plan and report. |
+| Chenqian Zhao | UI content, the particle systems (toxic spore fog and energy generator), dialogue, and settings and audio. | Ran 1 Group A and 1 Group B session. |
+| Joey Sun | Walking head bob and configurable player controls. | Ran 1 Group A session. |
 
 ## References and External Resources
 
