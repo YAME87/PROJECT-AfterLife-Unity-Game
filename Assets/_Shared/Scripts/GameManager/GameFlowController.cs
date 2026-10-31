@@ -97,9 +97,8 @@ public sealed class GameFlowController : MonoBehaviour
 
         if (audioPaused) return;
 
-        bool lowOxygen = !gameManager.IsTutorialOxygenPaused &&
-                         gameManager.currentOxygen <= 15f;
-        bool criticalOxygen = lowOxygen && gameManager.currentOxygen < 10f;
+        bool lowOxygen = !gameManager.IsTutorialOxygenPaused && gameManager.IsOxygenLow;
+        bool criticalOxygen = lowOxygen && gameManager.IsOxygenCritical;
         if (lowOxygen != lastLowOxygen || criticalOxygen != lastCriticalOxygen)
         {
             gameAudio.SetLowOxygen(lowOxygen, criticalOxygen);

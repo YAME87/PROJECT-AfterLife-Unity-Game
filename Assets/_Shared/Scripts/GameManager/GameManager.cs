@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,13 +18,21 @@ public class GameManager : MonoBehaviour
     public HazardType currentHazardType;
 
     [Header("Retry")]
-    [SerializeField, Min(0f)] private float retryMinimumOxygen = 20f;
+    [SerializeField, Min(0f)] private float retryMinimumOxygen = 30f;
 
     [Header("Forest Tutorial")]
     [SerializeField, Min(0f)] private float tutorialStartingOxygen = 15f;
     [SerializeField, Min(0f)] private float tutorialPlantOxygenReward = 30f;
     public bool IsTutorialOxygenPaused { get; private set; }
     public bool HasTutorialPlantBeenScanned { get; private set; }
+    // True when this scene continues a run (a retry or a level change) rather than starting one.
+    public bool HasCarriedProgress { get; private set; }
+
+    // The one definition of low oxygen, shared by the camera filter, blur and warning sounds.
+    private const float LowOxygenLevel = 15f;
+    private const float CriticalOxygenLevel = 10f;
+    public bool IsOxygenLow => currentOxygen < LowOxygenLevel;
+    public bool IsOxygenCritical => currentOxygen < CriticalOxygenLevel;
 
     [SerializeField] private FilterEffect filterEffect;
 
@@ -106,8 +115,14 @@ public class GameManager : MonoBehaviour
     private bool deathEffectRequested;
     private int oxygenHoldCount;
     private static MissionProgress? pendingProgress;
-    // Progress this scene was entered with; null when it began as a fresh run.
-    private static MissionProgress? sceneEntryProgress;
+    // Scene objects already used this run (pickups, one-time dialogue), so a retry can skip them.
+    private static readonly HashSet<string> rememberedObjects = new HashSet<string>();
+    // The part of rememberedObjects a retry undoes: oxygen canisters used since the last checkpoint.
+    private static readonly HashSet<string> objectsSinceCheckpoint = new HashSet<string>();
+    // What a retry returns to: the last scanned resource, or how this level was entered.
+    private MissionProgress checkpoint;
+    private CharacterController playerBody;
+    private Vector3 lastGroundedPosition;
 
     private struct MissionProgress
     {
@@ -117,6 +132,10 @@ public class GameManager : MonoBehaviour
         public int rare;
         public int epic;
         public int collectedMask;
+        public bool tutorialPlantScanned;
+        public bool hasRespawnPoint;
+        public Vector3 respawnPosition;
+        public float respawnYaw;
     }
 
     private void Awake()
@@ -127,6 +146,13 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+
+        HasCarriedProgress = pendingProgress.HasValue;
+        if (!HasCarriedProgress)
+        {
+            rememberedObjects.Clear();
+            objectsSinceCheckpoint.Clear();
+        }
 
         // A previous Pause/Failed/Ending screen may have left the global clock stopped.
         // Every fresh gameplay scene must always begin in a playable state.
@@ -141,12 +167,12 @@ public class GameManager : MonoBehaviour
             filterEffect = FindFirstObjectByType<FilterEffect>();
         }
 
+        playerBody = FindFirstObjectByType<CharacterController>();
+
         if (pendingProgress.HasValue)
         {
             MissionProgress progress = pendingProgress.Value;
             pendingProgress = null;
-            // Remember what this scene started with, so Retry can replay it.
-            sceneEntryProgress = progress;
             currentOxygen = Mathf.Clamp(progress.oxygen, 0f, maxOxygen);
             currentToxicity = Mathf.Clamp(progress.toxicity, 0f, maxOxygen - currentOxygen);
             currentCommonResourceCount = progress.common;
@@ -154,17 +180,41 @@ public class GameManager : MonoBehaviour
             currentEpicResourceCount = progress.epic;
             collectedResourceMask = progress.collectedMask;
             AllSamplesReady = (collectedResourceMask & SurveySampleMask) == SurveySampleMask;
+            HasTutorialPlantBeenScanned = progress.tutorialPlantScanned;
+            checkpoint = progress;
+            if (progress.hasRespawnPoint)
+            {
+                MovePlayerToRespawnPoint(progress);
+            }
         }
         else
         {
-            // A fresh run: nothing carried over, so Retry also starts fresh.
-            sceneEntryProgress = null;
             if (SceneManager.GetActiveScene().name == "scene_forest")
             {
                 currentOxygen = Mathf.Clamp(tutorialStartingOxygen, 0f, maxOxygen);
                 IsTutorialOxygenPaused = true;
             }
+
+            checkpoint = CaptureProgress();
         }
+
+        if (playerBody != null)
+        {
+            lastGroundedPosition = playerBody.transform.position;
+        }
+    }
+
+    private void MovePlayerToRespawnPoint(MissionProgress progress)
+    {
+        if (playerBody == null)
+            return;
+
+        // A CharacterController ignores direct position changes while enabled.
+        playerBody.enabled = false;
+        playerBody.transform.SetPositionAndRotation(
+            progress.respawnPosition,
+            Quaternion.Euler(0f, progress.respawnYaw, 0f));
+        playerBody.enabled = true;
     }
 
     private void Update()
@@ -199,14 +249,20 @@ public class GameManager : MonoBehaviour
 
     private void LateUpdate()
     {
+        // A scan can happen mid-jump, so checkpoints use the last solid ground instead.
+        if (playerBody != null && playerBody.isGrounded)
+        {
+            lastGroundedPosition = playerBody.transform.position;
+        }
+
         if (filterEffect == null)
             return;
 
         filterEffect.SetDead(deathEffectRequested || currentState == GameState.MissionComplete || currentOxygen <= 0f);
 
         filterEffect.SetState(
-            currentOxygen < 10f ? FilterEffect.EffectState.Critical :
-            currentOxygen < 15f ? FilterEffect.EffectState.Mild :
+            IsOxygenCritical ? FilterEffect.EffectState.Critical :
+            IsOxygenLow ? FilterEffect.EffectState.Mild :
             FilterEffect.EffectState.Off
         );
     }
@@ -279,6 +335,25 @@ public class GameManager : MonoBehaviour
                   " | Epic: " + currentEpicResourceCount + "/" + requiredEpicResourceAmount);
 
         CheckSurveyProgress(resource);
+
+        // Canisters only add a little air, so saving on one could lock in a nearly empty bar.
+        if (rarity != ResourceRarity.OxygenCanister)
+        {
+            SaveCheckpoint();
+        }
+    }
+
+    private void SaveCheckpoint()
+    {
+        checkpoint = CaptureProgress();
+        if (playerBody != null)
+        {
+            checkpoint.hasRespawnPoint = true;
+            checkpoint.respawnPosition = lastGroundedPosition;
+            checkpoint.respawnYaw = playerBody.transform.eulerAngles.y;
+        }
+
+        objectsSinceCheckpoint.Clear();
     }
 
     // Freezes oxygen and toxicity while a system takes over the screen (e.g. a
@@ -330,21 +405,59 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        pendingProgress = new MissionProgress
-        {
-            oxygen = currentOxygen,
-            toxicity = currentToxicity,
-            common = currentCommonResourceCount,
-            rare = currentRareResourceCount,
-            epic = currentEpicResourceCount,
-            collectedMask = collectedResourceMask
-        };
+        pendingProgress = CaptureProgress();
         SceneManager.LoadScene(sceneName);
     }
 
     public static void ClearSavedProgress()
     {
         pendingProgress = null;
+        rememberedObjects.Clear();
+        objectsSinceCheckpoint.Clear();
+    }
+
+    public static void RememberObject(string key)
+    {
+        rememberedObjects.Add(key);
+    }
+
+    // Remembered like any other object, but comes back if the player dies before the next checkpoint.
+    public static void RememberUntilRetry(string key)
+    {
+        rememberedObjects.Add(key);
+        objectsSinceCheckpoint.Add(key);
+    }
+
+    public static bool IsObjectRemembered(string key)
+    {
+        return rememberedObjects.Contains(key);
+    }
+
+    // Identifies a scene object across reloads of the same scene. Sibling indexes
+    // keep same-named objects apart.
+    public static string GetSceneObjectKey(Transform target)
+    {
+        string path = target.GetSiblingIndex() + ":" + target.name;
+        for (Transform parent = target.parent; parent != null; parent = parent.parent)
+        {
+            path = parent.GetSiblingIndex() + ":" + parent.name + "/" + path;
+        }
+
+        return target.gameObject.scene.name + "/" + path;
+    }
+
+    private MissionProgress CaptureProgress()
+    {
+        return new MissionProgress
+        {
+            oxygen = currentOxygen,
+            toxicity = currentToxicity,
+            common = currentCommonResourceCount,
+            rare = currentRareResourceCount,
+            epic = currentEpicResourceCount,
+            collectedMask = collectedResourceMask,
+            tutorialPlantScanned = HasTutorialPlantBeenScanned
+        };
     }
 
     //Mission Progress Check
@@ -465,18 +578,25 @@ public class GameManager : MonoBehaviour
         Debug.Log("GAME RESUMED");
     }
 
-    // Retry after dying: reload this scene and restore the status it was entered
-    // with (forest: tutorial start; desert: as it was at the cave entrance).
-    // The desert restart never starts below retryMinimumOxygen, so a player who
-    // entered almost out of air is not stuck in a death loop.
+    // Retry after dying: back to the last checkpoint's position and world state.
+    // Toxicity clears and retryMinimumOxygen applies, so the player cannot be stuck
+    // repeating a checkpoint that was saved with too little air.
     public void RetryCurrentScene()
     {
-        pendingProgress = sceneEntryProgress;
-        if (pendingProgress.HasValue)
+        // Nothing scanned yet in a new run, so the tutorial has not been passed: replay it.
+        if (!HasCarriedProgress && !checkpoint.hasRespawnPoint)
         {
-            MissionProgress progress = pendingProgress.Value;
+            ClearSavedProgress();
+        }
+        else
+        {
+            MissionProgress progress = checkpoint;
             progress.oxygen = Mathf.Max(progress.oxygen, retryMinimumOxygen);
+            progress.toxicity = 0f;
             pendingProgress = progress;
+
+            rememberedObjects.ExceptWith(objectsSinceCheckpoint);
+            objectsSinceCheckpoint.Clear();
         }
 
         Time.timeScale = 1f;
@@ -488,12 +608,6 @@ public class GameManager : MonoBehaviour
         ClearSavedProgress();
         Time.timeScale = 1f;
         SceneManager.LoadScene("scene_forest");
-    }
-
-    //Reset game
-    public void ResetGame()
-    {
-        RestartGame();
     }
 
     private void InitialiseGameState()

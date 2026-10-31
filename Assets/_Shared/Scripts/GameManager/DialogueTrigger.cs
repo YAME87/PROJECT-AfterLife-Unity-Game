@@ -8,7 +8,14 @@ public sealed class DialogueTrigger : MonoBehaviour
     [SerializeField] private bool triggerOnEnter = true;
     [SerializeField] private bool triggerOnlyOnce = true;
     private bool accepted;
+    private string sceneKey;
     public bool HasActivated => accepted;
+
+    private void Awake()
+    {
+        sceneKey = GameManager.GetSceneObjectKey(transform);
+        accepted = triggerOnlyOnce && GameManager.IsObjectRemembered(sceneKey);
+    }
 
     public void Configure(string id, bool onEnter)
     {
@@ -26,6 +33,10 @@ public sealed class DialogueTrigger : MonoBehaviour
     {
         if (accepted && triggerOnlyOnce) return;
         GameFlowController flow = GameFlowController.Instance;
-        if (flow != null && flow.PlayDialogue(dialogueId)) accepted = true;
+        if (flow != null && flow.PlayDialogue(dialogueId))
+        {
+            accepted = true;
+            GameManager.RememberObject(sceneKey);
+        }
     }
 }

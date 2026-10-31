@@ -12,10 +12,26 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         GameManager.RequiredResource.None;
 
     private bool collected;
+    private string sceneKey;
 
     public GameManager.ResourceRarity Rarity => rarity;
     public GameManager.RequiredResource RequiredResource => requiredResource;
     public bool IsCollected => collected;
+
+    private void Awake()
+    {
+        sceneKey = GameManager.GetSceneObjectKey(transform);
+    }
+
+    // Collected before the last checkpoint: looks collected again, without paying out a second time.
+    private void Start()
+    {
+        if (GameManager.IsObjectRemembered(sceneKey))
+        {
+            collected = true;
+            ShowCollected();
+        }
+    }
 
     public void Scan(GameObject scanner)
     {
@@ -45,7 +61,17 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         }
 
         collected = true;
+        if (rarity == GameManager.ResourceRarity.OxygenCanister) GameManager.RememberUntilRetry(sceneKey);
+        else GameManager.RememberObject(sceneKey);
+
         manager.CollectResource(rarity, requiredResource);
+        ShowCollected();
+
+        Debug.Log("Successfully scanned " + rarity + " resource: " + name, this);
+    }
+
+    private void ShowCollected()
+    {
         // The scanned material and effect live on ScannerRevealTarget.
         if (TryGetComponent(out ScannerRevealTarget revealTarget))
         {
@@ -53,8 +79,6 @@ public sealed class ResourceCollectible : MonoBehaviour, IScannable
         }
 
         if (rarity == GameManager.ResourceRarity.Tutorial) ShowTutorialPlantGlow();
-
-        Debug.Log("Successfully scanned " + rarity + " resource: " + name, this);
     }
 
     private void ShowTutorialPlantGlow()

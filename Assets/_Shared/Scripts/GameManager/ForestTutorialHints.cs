@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// The forest's only teaching: how to check what to collect (resource book) and how
-// to put on the scanning goggles. Movement, run and jump are left for players to find
+// The forest's only teaching: how to check what to collect (resource book), how to
+// put on the scanning goggles and how to scan. Movement, run and jump are left for players to find
 // themselves. Each prompt stays until the player has done what it asks.
 public sealed class ForestTutorialHints : MonoBehaviour
 {
@@ -33,6 +33,10 @@ public sealed class ForestTutorialHints : MonoBehaviour
         }
 
         panel.alpha = 0f;
+
+        // A retry continues the run, so the player has already been taught.
+        if (GameManager.Instance != null && GameManager.Instance.HasCarriedProgress)
+            enabled = false;
     }
 
     private void Update()
@@ -78,6 +82,9 @@ public sealed class ForestTutorialHints : MonoBehaviour
         if (!scanOpened || (!scanView.IsScanViewActive && !manager.HasTutorialPlantBeenScanned))
             return Prompt("Press \"" + KeyLabel(PlayerInputAction.ScanView) + "\"",
                 "open your scanning goggles");
+
+        if (!manager.HasTutorialPlantBeenScanned)
+            return Prompt("Left Click", "scan what you are looking at");
 
         return null;
     }

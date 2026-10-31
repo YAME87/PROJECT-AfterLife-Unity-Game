@@ -53,7 +53,7 @@ MonoBehaviour:
   toxicityRecoveryRate: 0.8
   currentToxicityExposureRate: 0
   currentHazardType: 0
-  retryMinimumOxygen: 20
+  retryMinimumOxygen: 30
   tutorialStartingOxygen: 15
   tutorialPlantOxygenReward: 30
   filterEffect: {fileID: 0}
