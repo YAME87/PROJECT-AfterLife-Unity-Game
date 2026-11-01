@@ -12,11 +12,11 @@ using UnityEngine.SceneManagement;
 public static class Project2DemoInstaller
 {
     private const string SceneRoot = "Assets/_Shared/Scenes/";
-    private const string DialoguePrefab = "Assets/Charles/Dialogue/Prefabs/DialogueUI.prefab";
-    private const string AudioPrefab = "Assets/Charles/SettingsAudio/Prefabs/GameAudio.prefab";
-    private const string SettingsPrefab = "Assets/Charles/SettingsAudio/Prefabs/SettingsPanel.prefab";
-    private const string ResultPrefab = "Assets/_Shared/UI/ResultController.prefab";
-    private const string FogPrefab = "Assets/Charles/SporeFog/Generated/Forest Spore Fog.prefab";
+    private const string DialoguePrefab = "Assets/_Shared/Prefabs/UIs/DialogueUI.prefab";
+    private const string AudioPrefab = "Assets/_Shared/Prefabs/GameAudio.prefab";
+    private const string SettingsPrefab = "Assets/_Shared/Prefabs/UIs/SettingsPanel.prefab";
+    private const string ResultPrefab = "Assets/_Shared/Prefabs/UIs/ResultController.prefab";
+    private const string FogPrefab = "Assets/_Shared/Prefabs/SporeFogs/Forest Spore Fog.prefab";
 
     [MenuItem("Tools/Project 2/Connect Demo Systems")]
     public static void Install()
@@ -108,7 +108,7 @@ public static class Project2DemoInstaller
         // Alison's start scene plays landing before entering the forest.
         SetBool(flow, "playLandingOnStart", false);
 
-        EnsurePrefab<SceneFadeIn>(scene, "Assets/_Shared/UI/FadeCanvas_FadeIn.prefab");
+        EnsurePrefab<SceneFadeIn>(scene, "Assets/_Shared/Prefabs/UIs/FadeCanvas_FadeIn.prefab");
 
         GameSettingsController bridge = EnsureComponent<GameSettingsController>(manager.gameObject);
         SetReference(bridge, "settingsPanel", settings);
@@ -117,7 +117,7 @@ public static class Project2DemoInstaller
 
         PauseMenu pause = FindInScene<PauseMenu>(scene);
         if (pause == null)
-            pause = EnsurePrefab<PauseMenu>(scene, "Assets/_Shared/UI/PauseMenu Canva.prefab");
+            pause = EnsurePrefab<PauseMenu>(scene, "Assets/_Shared/Prefabs/UIs/PauseMenu Canva.prefab");
         if (pause != null)
         {
             SetReference(pause, "gameSettings", bridge);

@@ -849,9 +849,9 @@ This shift in colour marks the player's progress from a cool alien forest to a w
 
 **Setup and script-controlled parameters**
 
-[GradientFog.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/GradientFog.cs) must be attached to the rendering camera, with the shader, fog ramp and noise texture assigned. A full-screen effect has no mesh to hold a saved material, so the script creates the material itself. Each frame, `OnRenderImage()` sends the parameters to the shader and applies it with `Graphics.Blit`. The parameters are updated every frame because the frustum rays depend on where the camera is looking. This approach relies on Unity's Built-in Render Pipeline.
+[GradientFog.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Renderings/GradientFog.cs) must be attached to the rendering camera, with the shader, fog ramp and noise texture assigned. A full-screen effect has no mesh to hold a saved material, so the script creates the material itself. Each frame, `OnRenderImage()` sends the parameters to the shader and applies it with `Graphics.Blit`. The parameters are updated every frame because the frustum rays depend on where the camera is looking. This approach relies on Unity's Built-in Render Pipeline.
 
-Both scenes also attach [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs) to the same camera. It is a separate script because the water, ground mist and spore fog shaders need the camera's depth texture too.
+Both scenes also attach [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Renderings/EnableDepthTexture.cs) to the same camera. It is a separate script because the water, ground mist and spore fog shaders need the camera's depth texture too.
 
 The atmospheric layer uses the `_Rain*` uniforms in both scenes, including for the desert dust.
 
@@ -871,7 +871,7 @@ The saved scene settings illustrate how one shader produces two different enviro
 
 | Setting | Forest | Desert |
 | --- | --- | --- |
-| Fog ramp | [DistanceFog_Forest_001.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fog/DistanceFog_Forest_001.png) | [DistanceFog_Dessert_002.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fog/DistanceFog_Dessert_002.png) |
+| Fog ramp | [DistanceFog_Forest_001.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fogs/DistanceFog_Forest_001.png) | [DistanceFog_Dessert_002.png](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Textures/Fogs/DistanceFog_Dessert_002.png) |
 | Fog start / end | −1.62 / 85.4 | 1.4 / 109.9 |
 | Fog intensity / sky multiplier | 0.427 / 0.881 | 0.842 / 0.946 |
 | Atmospheric-noise colour | Pale cyan | Orange |
@@ -899,14 +899,14 @@ Our water shader combines depth-based colours, animated normal-map waves and sty
 
 The shader is used by five materials. Three are assigned to water meshes in the [forest scene](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_forest.unity):
 
-- [Ocean.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/Ocean.mat) is assigned to the `Ocean` object and uses world-space wave sampling for a broad water surface.
-- [River.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/River.mat) is assigned to the river mesh, including `River (1)`, and enables UV-flow mode so the animated surface follows the mesh's UV layout.
-- [WaterFall.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Water/WaterFall.mat) is assigned to the `Waterfall` mesh. It uses animated surface patterns to suggest flowing water.
+- [Ocean.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Waters/Ocean.mat) is assigned to the `Ocean` object and uses world-space wave sampling for a broad water surface.
+- [River.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Waters/River.mat) is assigned to the river mesh, including `River (1)`, and enables UV-flow mode so the animated surface follows the mesh's UV layout.
+- [WaterFall.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Waters/WaterFall.mat) is assigned to the `Waterfall` mesh. It uses animated surface patterns to suggest flowing water.
 
 Two are assigned to pool surfaces in the [desert scene](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scenes/scene_desert.unity):
 
-- [Acid.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Alison/Acid.mat) is assigned to the `Plane (1)` object and the `Hazadrous region` object. It turns off the normal-map waves, refraction and sparkles, so its yellow-green look comes mainly from the depth colours.
-- [Lava.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Alison/Lava.mat) is assigned to the `Plane` object. It also turns off the waves, refraction and sparkles, and combines orange depth colours with a near-black foam colour that scrolls very slowly.
+- [Acid.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Acid.mat) is assigned to the `Plane (1)` object and the `Hazadrous region` object. It turns off the normal-map waves, refraction and sparkles, so its yellow-green look comes mainly from the depth colours.
+- [Lava.mat](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Materials/Lava.mat) is assigned to the `Plane` object. It also turns off the waves, refraction and sparkles, and combines orange depth colours with a near-black foam colour that scrolls very slowly.
 
 The ocean, river and waterfall make the forest feel less static and give the player a clear sense of its waterways, while the acid and lava pools give the desert a harsher, more hostile look. Reusing one shader with different material parameters gives each surface its own colour and motion without needing a separate shader for each.
 
@@ -925,7 +925,7 @@ The ocean, river and waterfall make the forest feel less static and give the pla
 
 **Setup and material parameters**
 
-Each surface needs a material using `Custom/Water`, with a seamless foam-noise texture and a normal map set to repeat so they can scroll. The camera must also generate a depth texture through [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Rendering/EnableDepthTexture.cs), which the depth colours and foam rely on.
+Each surface needs a material using `Custom/Water`, with a seamless foam-noise texture and a normal map set to repeat so they can scroll. The camera must also generate a depth texture through [EnableDepthTexture.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/Renderings/EnableDepthTexture.cs), which the depth colours and foam rely on.
 
 | Parameters | Purpose |
 | --- | --- |
@@ -963,11 +963,11 @@ Technical references checked for this report are Unity's [GrabPass documentation
 
 ### 3. Particle System: Toxic Spore Fog
 
-**Prefab source:** [Forest Spore Fog.prefab](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Generated/Forest%20Spore%20Fog.prefab)
+**Prefab source:** [Forest Spore Fog.prefab](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Prefabs/SporeFogs/Forest%20Spore%20Fog.prefab)
 
 **What the particle system does**
 
-The Toxic Spore Fog prefab is used in both the forest and desert to make toxic areas visible to the player. Three overlapping particle systems (`Dense clouds`, `Drifting edges` and `Glowing spores`) combine to create a continuous patch of drifting fog with occasional glowing spores. This gives players a visual warning before they enter the area. The particles provide the visual effect, while a separate hazard trigger, [HazardousArea.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/GameManager/HazardousArea.cs), handles oxygen consumption and toxicity.
+The Toxic Spore Fog prefab is used in both the forest and desert to make toxic areas visible to the player. Three overlapping particle systems (`Dense clouds`, `Drifting edges` and `Glowing spores`) combine to create a continuous patch of drifting fog with occasional glowing spores. This gives players a visual warning before they enter the area. The particles provide the visual effect, while a separate hazard trigger, [HazardousArea.cs](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/GameManagers/HazardousArea.cs), handles oxygen consumption and toxicity.
 
 **Gameplay GIFs**
 
@@ -992,9 +992,9 @@ The Toxic Spore Fog prefab is used in both the forest and desert to make toxic a
 | Size over lifetime | 0.65× to 1.15× | Each cloud slowly expands as it drifts.                  |
 | Start colour | Random between two tones (clouds)| The fog stands out from its surroundings.                |
 
-The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Scripts/SporeFog.cs) allows the radius, height, density and boundary softness to be adjusted for each location. The desert fog covers a wider area and uses a higher density than the smaller forest fog areas. It also uses yellow-green colours instead of the prefab's magenta.
+The [SporeFog script](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Scripts/SporeFogs/SporeFog.cs) allows the radius, height, density and boundary softness to be adjusted for each location. The desert fog covers a wider area and uses a higher density than the smaller forest fog areas. It also uses yellow-green colours instead of the prefab's magenta.
 
-Particles spawn inside a box, and the [SporeCloud shader](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/Charles/SporeFog/Shaders/SporeCloud.shader) clips and fades them at the edge, so the patch reads as a loose, rounded cloud.
+Particles spawn inside a box, and the [SporeCloud shader](https://github.com/feit-comp30019/2026s2-project-2-kings/blob/main/Assets/_Shared/Shaders/SporeCloud.shader) clips and fades them at the edge, so the patch reads as a loose, rounded cloud.
 
 **Randomness**
 

@@ -20,15 +20,15 @@ Kept and used:
 
 | Pack | Folder | Used for | Source / licence |
 | --- | --- | --- | --- |
-| Alien Flora Set (OlegWER) | `Assets/OlegWER/AlienFloraSet` | Alien flora scenery (`SM_asset_205`, one texture) | To be confirmed by the team |
-| Rocks Stylized (PolyOne) | `Assets/PolyOne/Rocks Stylized` | Desert and forest rocks | To be confirmed by the team |
+| Alien Flora Set (OlegWER) | `Assets/_Shared/Prefabs/AlienFloras` | Alien flora scenery (`SM_asset_205`, one texture) | To be confirmed by the team |
+| Rocks Stylized (PolyOne) | `Assets/_Shared/Prefabs/Rocks` | Desert and forest rocks | To be confirmed by the team |
 
 ## Fonts
 
 | Font | Licence | Licence text |
 | --- | --- | --- |
-| Cascadia Mono | SIL Open Font License 1.1 | `Assets/_Shared/UI/StartMenu/Font/Cascadia-OFL.txt` |
-| IBM Plex Mono | SIL Open Font License 1.1 | `Assets/_Shared/UI/StartMenu/Font/IBM-Plex-OFL.txt` |
+| Cascadia Mono | SIL Open Font License 1.1 | `Assets/_Shared/Fonts/Cascadia-OFL.txt` |
+| IBM Plex Mono | SIL Open Font License 1.1 | `Assets/_Shared/Fonts/IBM-Plex-OFL.txt` |
 | Liberation Sans (TextMesh Pro default) | SIL Open Font License 1.1 | `Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt` |
 
 ## Sound

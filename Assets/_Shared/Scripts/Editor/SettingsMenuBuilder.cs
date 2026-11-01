@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // prefab is plain UI that can be restyled by hand.
 public static class SettingsMenuBuilder
 {
-    private const string PrefabPath = "Assets/_Shared/UI/SettingsMenu.prefab";
+    private const string PrefabPath = "Assets/_Shared/Prefabs/UIs/SettingsMenu.prefab";
     private const string FontGuid = "6ccb99c7bdd5b412da840071d21c0a68"; // Cascadia Mono SDF
 
     private static readonly Color Bright = new Color32(87, 255, 120, 255);

@@ -65,11 +65,11 @@ hud.SetProgress(currentOxygen / maxOxygen);
 
 The progress-bar colour deliberately does not change according to oxygen level. Please preserve this behaviour unless the UI design is revised.
 
-### `Assets/_Shared/HUD/Scripts/RoundedRectangleGraphic.cs`
+### `Assets/_Shared/Scripts/HUDs/RoundedRectangleGraphic.cs`
 
 Reusable rounded-rectangle graphic helper. It belongs to the HUD package and should remain in the project even if the current progress-bar implementation does not directly require changes to it.
 
-### `Assets/_Shared/StartMenu/Scripts/StartMenuPanel.cs`
+### `Assets/_Shared/Scripts/StartMenus/StartMenuPanel.cs`
 
 Runtime component that builds the Figma-matched start-menu text:
 
@@ -92,7 +92,7 @@ Provides Unity Editor tooling:
 - Component context menu: `Rebuild HUD`
 - Automatic TextMeshPro SDF font generation
 
-### `Assets/_Shared/StartMenu/Editor/StartMenuPanelEditor.cs`
+### `Assets/_Shared/Scripts/Editor/StartMenuPanelEditor.cs`
 
 Provides Unity Editor tooling:
 
@@ -108,8 +108,8 @@ Files in an `Editor` folder are development utilities and are excluded from runt
 Keep the complete folders and all `.meta` files:
 
 ```text
-Assets/_Shared/HUD/Font/
-Assets/_Shared/StartMenu/Font/
+Assets/_Shared/Fonts/
+Assets/_Shared/Fonts/
 ```
 
 Important assets include:

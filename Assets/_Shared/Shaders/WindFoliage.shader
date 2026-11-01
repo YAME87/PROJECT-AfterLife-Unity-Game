@@ -80,7 +80,7 @@ Shader "Unlit/Foildge"
             
         
             #include "UnityCG.cginc"
-            #include "cgic/WindDisplacement.cginc"
+            #include "Cgics/WindDisplacement.cginc"
             
             //Reciving Shadow
             #include "AutoLight.cginc" // This is to make the code more easy to measure the shadow for different light type
@@ -181,7 +181,7 @@ Shader "Unlit/Foildge"
             #pragma multi_compile_shadowcaster
 
             #include "UnityCG.cginc"
-            #include "cgic/WindDisplacement.cginc"
+            #include "Cgics/WindDisplacement.cginc"
 
             //Gradien Color
             float4 _BaseColor;
