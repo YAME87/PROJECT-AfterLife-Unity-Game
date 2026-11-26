@@ -35,7 +35,7 @@ Kept and used:
 
 Sound effects are from [Freesound](https://freesound.org) under the licences
 listed with each source. The full list (authors, links and licences) is in the
-*Sound and Music* table of [README.md](README.md), including:
+*Sound and Music* table of [GDD.md](GDD.md), including:
 
 - *Inside a Tornado.wav* — RogerBoyX69 (Attribution 4.0)
 - *lg wind2.wav* — lgarrett (Attribution 3.0)
@@ -48,7 +48,7 @@ listed with each source. The full list (authors, links and licences) is in the
 - *Right Gravel Footstep 5* — Ali_6868 (CC0)
 
 Background music: *Dusty Frontier - Opening background* and *Mossblind Evidence -
-Second scene* — source and licence to be confirmed by the team (see README).
+Second scene* — source and licence to be confirmed by the team (see GDD.md).
 
 ## Engine and packages
 
