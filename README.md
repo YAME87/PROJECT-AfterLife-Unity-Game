@@ -14,8 +14,7 @@
 - [Art and Audio](#art-and-audio)
 - [User Interface (UI)](#user-interface-ui)
 - [Technology and Tools](#technology-and-tools)
-- [Team Communication, Timelines and Task Assignment](#team-communication-timelines-and-task-assignment)
-- [Possible Challenges](#possible-challenges)
+- [Team and Roles](#team-and-roles)
 - [Revision History](#revision-history)
 
 ---
@@ -640,192 +639,33 @@ The gameplay requires the player to understand their remaining oxygen, current r
 
 ---
 
-## Team Communication, Timelines and Task Assignment
+## Team and Roles
 
 <p align="left">
-  <img src="Images/brainstorming.png" width="500
-  "><br>
+  <img src="Images/brainstorming.png" width="500"><br>
   <em>Brainstorming</em>
 </p>
 
 ### Responsibilities
 
-| Team Member | Primary Responsibilities | Secondary Responsibilities |
-| --- | --- | --- | 
-| Joey Sun | Player Feature Lead: player movement, mouse-look, scanning objects, object interaction | N/A |
-| Jia-Ying Lee | Art lead, in charge of most of the visuals in the game | Project and file management and Git repo |
-| Junlin Yang | Gameplay Systems Lead: resource data, rarity levels, oxygen calculation, mission quota, success and failure states (via GameManager) | GameManager system design |
+| Team Member   | Primary Responsibilities | Secondary Responsibilities |
+| ------------- | ------------------------ | -------------------------- |
+| Joey Sun      | Player Feature Lead: player movement, mouse-look, scanning objects, object interaction | N/A |
+| Jia-Ying Lee  | Art lead, in charge of most of the visuals in the game | Project and file management and Git repo |
+| Junlin Yang   | Gameplay Systems Lead: resource data, rarity levels, oxygen calculation, mission quota, success and failure states (via GameManager) | GameManager system design |
 | Chenqian Zhao | UI, Narrative: oxygen HUD, resource progress, mission messages, ending placeholder, shader-demonstration controls | Story and visual style design; documentation |
 
-### Team Members and Shader in Charge (Milestone 3)
+### Shaders by Team Member
 
-| Team Member | Primary Responsibilities | 
-| --- | --- | 
-| Joey Sun | Scanner Reveal Shader|
-| Jia-Ying Lee |  Vegetation Wind Shader| 
-| Junlin Yang | Resource Lighting Shader|
-| Chenqian Zhao | Low-Oxygen Visor Shader
-### Meeting Schedule
-
-- **Meeting type:** In-person
-- **Meeting Time**Every Friday 3:00pm – 5:00pm
-- **General discussion:** Instagram group
-
-### Timeline
-
-The table below is a big-picture view of the schedule for each phase. Detailed per-member tasks are designed from it.
-
-| Period / Milestone | Planned Work | Responsible Team Member(s) | Deliverable |
-| --- | --- | --- | --- |
-| **Milestone 3: Working Prototype and Shaders** | Basic Player — implement basic first-person movement | Joey Sun | Player can move. |
-| | Basic Game Management System — core system and basic oxygen calculation | Junlin Yang | Functional GameManager with working oxygen logic. |
-| | 1. Main Level blocking — basic greybox scene, no texturing needed.<br>2. Shading showcase scene — entry-block triggers to demonstrate each shader. | Jia-Ying Lee | 1. Playable greybox level.<br>2. Member's shader can be demonstrated. |
-| | Implement Oxygen system on player — connect Player to GameManager oxygen data. | Joey Sun | Player responds correctly to oxygen state. |
-| | 1. Demo UI / HUD — simple placeholder blocks showing HUD element positions.<br>2. Dialogue Design — draft mission authority and narrative dialogue. | Chenqian Zhao | 1. Placeholder HUD layout in scene.<br>2. Draft dialogue / narrative text. |
-| **Project 2: Final Prototype and Report (Milestone 4)** | Scanning and interaction need to actually work together with the level, not just be tested in isolation. | Joey Sun | Player can scan and interact with objects seamlessly within the level. |
-| | 1. Mission quota checks, game states, resource rarity logic all wired together.<br>2. Game restart and pause mechanism. | Junlin Yang | Mission success / failure states trigger correctly; game can restart and pause properly. |
-| | 1. Finished environment, lighting, shader.<br>2. Integrate everyone's system into a finished build. | Jia-Ying Lee | 1. Level is visually complete with lighting and shaders applied, difficulty is well-balanced.<br>2. Full game runs as one integrated build. |
-| | Actual HUD layout, well connected with the game system. | Chenqian Zhao | HUD displays live, accurate player / game state. |
-| | Complete narrative and dialogue that can be used in the dialogue box. | Chenqian Zhao | Dialogue box shows complete, finalized narrative text. |
-
-### Project 2 Timeline
-
-> Rows marked 🔹 are internal team checkpoints (suggested). All other dates are official deadlines (11:59 pm Melbourne time).
-
-| Date | Week | Milestone | Deliverable | Responsible |
-| --- | --- | --- | --- | --- |
-| Wed 23 Sep | Week 9 | **M0 — Project Setup** (team) | Submit `metadata.json` to Gradescope; copy GDD into the new Project 2 repo; everyone clones and runs a WebGL build | Team leader, all verify |
-| 28 Sep – 2 Oct | Mid-sem break | 🔹 Evaluation plan meeting | Agree on evaluation techniques, tasks, recruitment, data collection and analysis | All |
-| 28 Sep – 2 Oct | Mid-sem break | 🔹 Playable start to finish | Merge desert scene, ending, audio and HUD into `main` | All, integration by Jia-Ying Lee |
-| Mon 5 Oct | Week 10 | 🔹 Test submission | Trial Gradescope submission, check WebGL link and full-screen mode | Jia-Ying Lee |
-| Fri 9 Oct | Week 10 | **M1 — User Evaluation Launch** (team) | Playable WebGL demo (environment, mechanics, UI and sounds); Evaluation Plan in `REPORT.md`; add `gameTitle` and `gameBlurb` to `metadata.json` | All, team leader submits |
-| 12 – 23 Oct | Week 11 – 12 | **M2 — Interactive Oral Assessment** (individual) | 5-minute IOA in tutorial: explain the demo and evaluation plan, walk the tutor through as a test user | Each member |
-| 10 – 21 Oct | Week 10 – 12 | 🔹 Run user evaluation | Collect data from 10+ participants (5+ per technique) | All |
-| Fri 16 Oct | Week 11 | **M3 — Gameplay Video** (team) | 1:00 – 1:30 YouTube video; add `videoUrl` to `metadata.json` | TBD |
-| Fri 23 Oct | Week 12 | 🔹 Evaluation analysis done | Analyse results and agree on the list of improvements | All |
-| Wed 28 Oct | SWOTVAC | 🔹 Feature freeze | Improvements applied; 2 shaders + 1 particle system integrated; bug fixing only after this | All |
-| Sun 1 Nov | SWOTVAC | 🔹 Report draft complete | Evaluation Report, Shader and Particle reports, Summary of Contributions, References | All |
-| Wed 4 Nov | Exam Week 1 | **M4 — Finished Game and Report** (team) | Final bug-free WebGL build and completed `REPORT.md`. Repo locks at the deadline; late penalty is 6 marks per day | All, team leader submits |
-| Fri 6 Nov | Exam Week 1 | **M5 — Team Member Evaluation** (individual) | FeedbackFruits peer evaluation | Each member |
-
-
----
-
-## Possible Challenges
-
-### Gameplay Risks
-
-<details>
-<summary><strong>Risk 1.</strong> Keeping the scanning loop engaging</summary>
-
-**Reason:** Repeatedly locating and scanning objects may become repetitive without meaningful decisions or variation.
-
-**Response:**
-1. Introduce different object types.
-2. Distribute story pieces throughout the gameplay.
-
-</details>
-
-<details>
-<summary><strong>Risk 2.</strong> Balancing oxygen and resource scarcity</summary>
-
-**Reason:** Poorly balanced timings could make the game either frustrating or remove all tension.
-
-**Response:**
-1. Conduct frequent playtests and adjust oxygen consumption.
-2. Provide clear warnings before oxygen reaches a critical level.
-3. Use visual effects to provide a hint of each object's oxygen reward.
-
-</details>
-
-<details>
-<summary><strong>Risk 3.</strong> Communicating the narrative clearly</summary>
-
-**Reason:** The player must understand the promise, mission and final betrayal within a short playtime.
-
-**Response:**
-1. Use both dialogue and a chat box for narrative delivery.
-2. Use UI to navigate the game's progress.
-3. Since the story is a hidden layer, we prefer to deliver it indirectly. It is acceptable if the player does not fully understand the story background.
-
-</details>
-
-<details>
-<summary><strong>Risk 4.</strong> First-person player comfort</summary>
-
-**Reason:** Camera movement and visual effects may cause discomfort if they are not configurable and tested.
-
-**Response:**
-1. Use a proper FOV (60, based on testing) and player height.
-2. Decrease the camera's shake amplitude during movement.
-3. Provide adjustment options for camera shake, mouse sensitivity, and FOV.
-
-</details>
-
-### Production Risks
-
-<details>
-<summary><strong>Risk 5.</strong>Creating and integrating shaders</summary>
-
-**Reason:** The shaders must be clearly visible, serve the game's design and remain practical for the team's experience level.
-
-**Response:**
-1. Prioritise shader production; if a shader proves too difficult to complete, postpone it or use online assets, once each member has finished their own shader.
-2. Categorise the shaders and determine which dimension is the most important part of our visual effects.
-
-</details>
-
-<details>
-<summary><strong>Risk 6.</strong> WebGL performance</summary>
-
-**Reason:** A complex environment, large assets or expensive visual effects may perform poorly in a browser.
-
-**Response:**
-1. Reduce the scale of the scene by separating the landscape into two distinct scenes.
-2. Reuse assets where possible.
-3. Avoid a photorealistic visual style.
-4. Use fewer dynamic visual effects, keeping only the necessary ones (e.g. sine wave for water waves/wind).
-5. Keep track of particle effects (only use if needed).
-6. Use small textures (512×512) rather than 2K or 4K texture maps.
-7. Optimise scripts properly; avoid putting too many functions inside Update().
-
-</details>
-
-<details>
-<summary><strong>Risk 7.</strong> Showing every feature within ten minutes</summary>
-
-**Reason:** Tutors must be able to encounter all mechanics, effects and the ending during a short assessment session.
-
-**Response:**
-1. Limit map size and the number of resources in the game.
-2. Provide tutors with a FastPass feature using a special code.
-
-</details>
-
-<details>
-<summary><strong>Risk 8.</strong> Git merge conflicts in Unity</summary>
-
-**Reason:** Unity scenes, prefabs and project files can be difficult to merge when edited simultaneously.
-
-**Response:** Allocate a branch to each team member.
-
-</details>
-
-<details>
-<summary><strong>Risk 9.</strong> Single point of failure on each position</summary>
-
-**Reason:** Each team member is responsible for a specific domain of tasks, and there is no backup system — meaning that if one person fails to complete a task on time, no one else can cover it.
-
-**Response:**
-1. Ensure everyone knows what others are doing during production.
-2. Honestly report the current situation at every meeting.
-3. Report issues as soon as they occur.
-
-</details>
+| Team Member   | Shader                    |
+| ------------- | ------------------------- |
+| Joey Sun      | Scanner Reveal Shader     |
+| Jia-Ying Lee  | Vegetation Wind Shader    |
+| Junlin Yang   | Resource Lighting Shader  |
+| Chenqian Zhao | Low-Oxygen Visor Shader   |
 
 <p align="left">
-  <img src="Images/us2.jpg" width="500
-  "><br>
+  <img src="Images/us2.jpg" width="500"><br>
   <em>This is us doing the meeting :D</em>
 </p>
 
@@ -833,8 +673,8 @@ The table below is a big-picture view of the schedule for each phase. Detailed p
 
 ## Revision History
 
-| Version | Date | Author(s) | Changes |
-| --- | --- | --- | --- |
-| 0.1 | 02/09/2026 |Jia-Ying Lee | Optimize GDD from draft |
-| 0.2 | 03/09/2026 |Jia-Ying Lee | Optimizing infomraitons |
-| 0.3 | 29/09/2026 |Jia-Ying Lee | Ending simplified: the player dies immediately after collecting the final resource (no return to spawn); added Todo and Project 2 timeline |
+| Version | Date       | Author(s)    | Changes |
+| ------- | ---------- | ------------ | ------- |
+| 0.1     | 02/09/2026 | Jia-Ying Lee | Optimise GDD from draft |
+| 0.2     | 03/09/2026 | Jia-Ying Lee | Refine information |
+| 0.3     | 29/09/2026 | Jia-Ying Lee | Ending simplified: the player dies immediately after collecting the final resource (no return to spawn) |
